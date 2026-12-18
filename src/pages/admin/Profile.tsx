@@ -118,7 +118,7 @@ export function AdminProfile() {
             </div>
           </button>
           <h2 className={cn('text-lg font-black font-display tracking-wide mt-3', isDark ? 'text-white' : 'text-[#0D1A12]')}>{user.name}</h2>
-          <p className="text-xs font-semibold font-body text-[#1A5E3A]">{extra.position} · {adminClub.name}</p>
+          <p className="text-xs font-semibold font-body text-[#1A5E3A]">{extra.position} · {adminClub?.name ?? '—'}</p>
           <p className={cn('text-[10px] mt-0.5 font-mono font-body', isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]')}>{user.gucId}</p>
         </motion.div>
 

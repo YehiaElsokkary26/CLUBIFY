@@ -218,8 +218,8 @@ export function Onboarding() {
                   isDark ? 'bg-[#23323F] border border-[#2d3d4a]' : 'bg-[#FFFFFF] border border-[#C8E0D0] shadow-sm'
                 )}
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${{ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#1A5E3A] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' }[club.category] ?? 'from-[#1A5E3A] to-[#2E7D52]'} select-none`}>
-                  {{ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' }[club.category] ?? '🎓'}
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#1A5E3A] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' } as Record<string, string>)[club.category] ?? 'from-[#1A5E3A] to-[#2E7D52]'} select-none`}>
+                  {({ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' } as Record<string, string>)[club.category] ?? '🎓'}
                 </div>
                 <div className="flex-1">
                   <h4 className={cn('text-sm font-bold font-display tracking-wide', isDark ? 'text-white' : 'text-[#0D1A12]')}>{club.name}</h4>
