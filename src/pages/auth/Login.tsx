@@ -42,6 +42,8 @@ export function Login() {
           setError('Incorrect email or password')
         }
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
     } finally {
       setLoading(false)
     }

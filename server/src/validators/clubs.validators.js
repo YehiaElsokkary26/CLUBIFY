@@ -1,55 +1,57 @@
-const { body } = require('express-validator')
+const { body, param } = require('express-validator')
+
+const CATEGORIES = ['Technology', 'Business', 'Arts', 'Sports', 'Academic', 'Media', 'Community']
+const EVENT_TYPES = ['Workshop', 'Social', 'Competition', 'Meeting', 'Talk']
+
+const str = (field, max) => body(field).optional({ values: 'null' }).isString().isLength({ max }).withMessage(`${field} is too long`)
+
+const clubId = param('id').isUUID().withMessage('Invalid club id')
 
 const updateClubValidator = [
-  body('name').optional().notEmpty().withMessage('Name cannot be empty'),
-  body('description').optional().isString(),
-  body('category').optional().isString(),
+  clubId,
+  body('name').optional().trim().notEmpty().isLength({ max: 120 }),
+  body('category').optional().isIn(CATEGORIES).withMessage('Unknown category'),
+  str('logo', 2000), str('coverImage', 2000),
+  str('description', 5000), str('mission', 5000), str('whoShouldJoin', 5000),
+  body('contactEmail').optional({ values: 'falsy' }).isEmail().withMessage('Contact email is not valid'),
+  body('socialLinks').optional().isObject(),
+  body('socialLinks.*').optional({ values: 'falsy' }).isString().isLength({ max: 500 }),
+  body('tags').optional().isArray({ max: 30 }),
+  body('tags.*').isString().isLength({ max: 40 }),
+  body('isRecruiting').optional().isBoolean({ strict: true }),
+  body('recruitmentDeadline').optional({ values: 'null' }).isISO8601().withMessage('Deadline must be a date'),
+  body('spotsLeft').optional({ values: 'null' }).isInt({ min: 0, max: 10000 }),
+  body('founded').optional({ values: 'null' }).isInt({ min: 1900, max: 2100 }),
+  body('spotlightContent').optional().isObject(),
 ]
 
-const recruitingValidator = [
-  body('isRecruiting').isBoolean().withMessage('isRecruiting must be a boolean'),
+const recruitingValidator = [clubId, body('isRecruiting').isBoolean({ strict: true }).withMessage('isRecruiting must be true or false')]
+
+const eventFields = (required) => [
+  required
+    ? body('title').trim().notEmpty().withMessage('Title is required').isLength({ max: 200 })
+    : body('title').optional().trim().notEmpty().isLength({ max: 200 }),
+  required
+    ? body('date').isISO8601().withMessage('Date is required (YYYY-MM-DD)')
+    : body('date').optional().isISO8601(),
+  body('type').optional().isIn(EVENT_TYPES).withMessage('Unknown event type'),
+  str('time', 40), str('location', 200), str('description', 5000), str('image', 2000),
 ]
 
-const eventValidator = [
-  body('title').notEmpty().withMessage('Event title is required'),
-  body('date').notEmpty().withMessage('Event date is required').isISO8601().withMessage('Date must be ISO 8601'),
-  body('time').notEmpty().withMessage('Event time is required'),
-  body('location').notEmpty().withMessage('Event location is required'),
-  body('type').notEmpty().withMessage('Event type is required'),
-]
+const addEventValidator = [clubId, body('id').optional().isUUID(), ...eventFields(true)]
+const updateEventValidator = [clubId, param('eventId').isUUID(), ...eventFields(false)]
+const eventIdValidator = [clubId, param('eventId').isUUID()]
 
-const announcementValidator = [
-  body('title').notEmpty().withMessage('Title is required'),
-  body('body').notEmpty().withMessage('Body is required'),
-  body('pinned').optional().isBoolean(),
+const addSlotValidator = [
+  clubId,
+  body('id').optional().isUUID(),
+  body('datetime').isISO8601().withMessage('datetime must be an ISO date-time'),
+  body('committeeId').optional({ values: 'falsy' }).isUUID(),
 ]
-
-const socialLinksValidator = [
-  body('instagram').optional().isURL().withMessage('Instagram must be a valid URL'),
-  body('facebook').optional().isURL().withMessage('Facebook must be a valid URL'),
-  body('linkedin').optional().isURL().withMessage('LinkedIn must be a valid URL'),
-  body('tiktok').optional().isURL().withMessage('TikTok must be a valid URL'),
-  body('website').optional().isURL().withMessage('Website must be a valid URL'),
-]
-
-const slotValidator = [
-  body('date').notEmpty().withMessage('Date is required').isISO8601().withMessage('Must be ISO 8601'),
-  body('time').notEmpty().withMessage('Time is required'),
-  body('location').notEmpty().withMessage('Location is required'),
-  body('capacity').isInt({ min: 1 }).withMessage('Capacity must be a positive integer'),
-]
-
-const committeeValidator = [
-  body('name').notEmpty().withMessage('Committee name is required'),
-  body('head').optional().isString(),
-]
+const slotIdValidator = [clubId, param('slotId').isUUID()]
 
 module.exports = {
-  updateClubValidator,
-  recruitingValidator,
-  eventValidator,
-  announcementValidator,
-  socialLinksValidator,
-  slotValidator,
-  committeeValidator,
+  clubId, updateClubValidator, recruitingValidator,
+  addEventValidator, updateEventValidator, eventIdValidator,
+  addSlotValidator, slotIdValidator,
 }

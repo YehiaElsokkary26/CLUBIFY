@@ -1,10 +1,15 @@
 /**
- * Clubify local database — wraps localStorage so every change is persisted.
- * Swap the read/write helpers to Supabase calls when the backend is ready.
+ * Clubify data layer. Pages read from a localStorage cache synchronously.
+ *
+ * Offline (no VITE_API_URL): the cache is seeded from src/data and is the
+ * only copy. With the API: the cache is filled from the server (see
+ * replaceAll and AuthContext), and each change below is also sent to the
+ * API through syncWrite.
  */
 
 import type { Club, ClubEvent, Committee } from '../data/types'
 import { clubs as SEED_CLUBS } from '../data/clubs'
+import { syncWrite } from './backend'
 
 // ─── Extra types not in types.ts yet ──────────────────────────────────────────
 
@@ -63,6 +68,17 @@ function write<T>(key: string, value: T): void {
   localStorage.setItem(key, JSON.stringify(value))
 }
 
+/** A new record id. UUIDs, so the API can store records the app creates. */
+export function newId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  // crypto.randomUUID needs a secure origin; plain-http LAN testing falls back
+  const b = Array.from({ length: 16 }, () => Math.floor(Math.random() * 256))
+  b[6] = (b[6] & 0x0f) | 0x40
+  b[8] = (b[8] & 0x3f) | 0x80
+  const h = b.map((x) => x.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}
+
 // ─── Seed data ────────────────────────────────────────────────────────────────
 
 const SEED_ADMINS: AdminUser[] = [
@@ -99,14 +115,50 @@ export function initDB(): void {
   localStorage.setItem(K.seeded, '1')
 }
 
+/** Replaces the cached data with what the server sent (GET /api/bootstrap). */
+export function replaceAll(data: {
+  clubs: Club[]
+  events: ClubEvent[]
+  slots: InterviewSlot[]
+  applications: Application[]
+}): void {
+  write(K.clubs, data.clubs)
+  write(K.events, data.events)
+  write(K.slots, data.slots)
+  write(K.applications, data.applications)
+  localStorage.setItem(K.seeded, '1')
+}
+
+/** Drops cached applications (on sign-out, so the next user can't see them). */
+export function clearPrivateData(): void {
+  write(K.applications, [] as Application[])
+}
+
 // ─── Clubs ────────────────────────────────────────────────────────────────────
+
+// Club fields the API accepts from an admin
+const CLUB_SYNC_FIELDS = [
+  'name', 'category', 'logo', 'coverImage', 'description', 'mission', 'contactEmail',
+  'socialLinks', 'tags', 'isRecruiting', 'recruitmentDeadline', 'spotsLeft',
+  'spotlightContent', 'whoShouldJoin', 'founded',
+] as const
 
 export function getClubs(): Club[] {
   return read<Club[]>(K.clubs, SEED_CLUBS)
 }
 
 export function getClub(id: string): Club | undefined {
-  return getClubs().find((c) => c.id === id)
+  const clubs = getClubs()
+  return clubs.find((c) => c.id === id) ?? clubs.find((c) => `guc-${c.slug}` === id)
+}
+
+/**
+ * The cached id for a club id. Built-in sample posts use the offline ids
+ * ("guc-inspire"); with the API, clubs have database ids, so this maps one
+ * to the other by slug.
+ */
+export function resolveClubId(id: string): string {
+  return getClub(id)?.id ?? id
 }
 
 export function getClubBySlug(slug: string): Club | undefined {
@@ -119,6 +171,10 @@ export function updateClub(id: string, updates: Partial<Club>): void {
   if (idx === -1) return
   clubs[idx] = { ...clubs[idx], ...updates }
   write(K.clubs, clubs)
+
+  const body: Record<string, unknown> = {}
+  for (const f of CLUB_SYNC_FIELDS) if (updates[f] !== undefined) body[f] = updates[f]
+  if (Object.keys(body).length) syncWrite('PATCH', `/clubs/${id}`, body)
 }
 
 export function toggleRecruitment(clubId: string, open: boolean): void {
@@ -132,14 +188,24 @@ export function getEvents(clubId?: string): ClubEvent[] {
   return clubId ? all.filter((e) => e.clubId === clubId) : all
 }
 
+function eventBody(e: Partial<ClubEvent>) {
+  const { title, date, time, location, description, type, image } = e
+  return Object.fromEntries(
+    Object.entries({ title, date, time, location, description, type, image }).filter(([, v]) => v !== undefined)
+  )
+}
+
 export function addEvent(event: ClubEvent): void {
   const events = read<ClubEvent[]>(K.events, [])
   write(K.events, [...events, event])
+  syncWrite('POST', `/clubs/${event.clubId}/events`, { id: event.id, ...eventBody(event) })
 }
 
 export function removeEvent(eventId: string): void {
   const events = read<ClubEvent[]>(K.events, [])
+  const event = events.find((e) => e.id === eventId)
   write(K.events, events.filter((e) => e.id !== eventId))
+  if (event) syncWrite('DELETE', `/clubs/${event.clubId}/events/${eventId}`)
 }
 
 export function updateEvent(eventId: string, updates: Partial<ClubEvent>): void {
@@ -148,6 +214,7 @@ export function updateEvent(eventId: string, updates: Partial<ClubEvent>): void 
   if (idx === -1) return
   events[idx] = { ...events[idx], ...updates }
   write(K.events, events)
+  syncWrite('PATCH', `/clubs/${events[idx].clubId}/events/${eventId}`, eventBody(updates))
 }
 
 // ─── Interview Slots ──────────────────────────────────────────────────────────
@@ -159,14 +226,21 @@ export function getSlots(clubId?: string): InterviewSlot[] {
 
 export function addSlot(slot: Omit<InterviewSlot, 'id' | 'isBooked'>): InterviewSlot {
   const slots = read<InterviewSlot[]>(K.slots, [])
-  const newSlot: InterviewSlot = { ...slot, id: `slot-${Date.now()}`, isBooked: false }
+  const newSlot: InterviewSlot = { ...slot, id: newId(), isBooked: false }
   write(K.slots, [...slots, newSlot])
+  syncWrite('POST', `/clubs/${slot.clubId}/slots`, {
+    id: newSlot.id,
+    datetime: slot.datetime,
+    ...(slot.committeeId ? { committeeId: slot.committeeId } : {}),
+  })
   return newSlot
 }
 
 export function removeSlot(slotId: string): void {
   const slots = read<InterviewSlot[]>(K.slots, [])
+  const slot = slots.find((s) => s.id === slotId)
   write(K.slots, slots.filter((s) => s.id !== slotId))
+  if (slot) syncWrite('DELETE', `/clubs/${slot.clubId}/slots/${slotId}`)
 }
 
 export function bookSlot(slotId: string, studentId: string): boolean {
@@ -202,11 +276,12 @@ export function submitApplication(app: Omit<Application, 'id' | 'appliedAt' | 's
 
   const newApp: Application = {
     ...app,
-    id: `app-${Date.now()}`,
+    id: newId(),
     status: 'pending',
     appliedAt: new Date().toISOString(),
   }
   write(K.applications, [...applications, newApp])
+  syncWrite('POST', `/applications/club/${app.clubId}`, { id: newApp.id, committeeId: app.committeeId })
   return newApp
 }
 
@@ -220,6 +295,7 @@ export function assignSlotToApplication(applicationId: string, slotId: string, s
 
   applications[idx] = { ...applications[idx], slotId, status: 'interview_scheduled' }
   write(K.applications, applications)
+  syncWrite('POST', `/applications/${applicationId}/select-slot`, { slotId })
 }
 
 export function updateApplicationStatus(applicationId: string, status: ApplicationStatus): void {
@@ -228,6 +304,7 @@ export function updateApplicationStatus(applicationId: string, status: Applicati
   if (idx === -1) return
   applications[idx] = { ...applications[idx], status }
   write(K.applications, applications)
+  syncWrite('PATCH', `/applications/${applicationId}/status`, { status })
 }
 
 // ─── Admin Users ──────────────────────────────────────────────────────────────

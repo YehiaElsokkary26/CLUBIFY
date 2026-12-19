@@ -14,33 +14,71 @@ A mobile-first student activities hub for the German University in Cairo (GUC), 
 
 ## Setup & Run
 
+The app runs in one of two modes:
+
+- **Offline** (default): all data lives in the browser's localStorage, seeded from `src/data/`. Nothing else to run.
+- **Connected**: the app talks to the Express API in `server/`, which stores everything in Supabase (Postgres + Auth). Set `VITE_API_URL` to switch.
+
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev          # http://localhost:5173 (offline mode)
+npm run build        # production build
+npm run preview      # serve the build
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+## Connect the database
+
+You need Docker (for the local database) and Node 22+.
+
+```bash
+# 1. Start a local Supabase and load the tables + demo data
+npm run db:up
+npm run db:reset
+
+# 2. Configure and start the API
+cp server/.env.example server/.env
+#    fill in server/.env:
+#      SUPABASE_URL=http://localhost:54321
+#      SUPABASE_SERVICE_ROLE_KEY=<service_role key from supabase/local/README.md>
+#      JWT_SECRET / JWT_REFRESH_SECRET = any two long random strings
+npm --prefix server install
+npm run server       # http://localhost:5000/api
+
+# 3. Point the app at the API and start it
+echo "VITE_API_URL=http://localhost:5000/api" > .env.local
+npm run dev
+```
+
+**Using a hosted Supabase project instead:** in the Supabase SQL editor run the files in
+`supabase/migrations/` in order, then `supabase/seed.sql`. Put the project's URL and
+`service_role` key (Project Settings → API) in `server/.env`. The service role key is a
+server secret: never put it in the app's `.env` or commit it.
+
+How it fits together:
+
+- `supabase/migrations/` holds the schema. `supabase/seed.sql` is generated from
+  `src/data/clubs.ts` by `npm run db:seed:generate`; re-run it after changing the built-in clubs.
+- At start-up and after sign-in the app loads clubs, events, interview slots and your
+  applications from `GET /api/bootstrap` into its local cache. Changes (follow, apply, book
+  a slot, accept/reject, edit a club, add/remove events) are saved locally at once and sent
+  to the API in order. If the server refuses one (say, a slot someone else just booked),
+  you get a message and the app reloads the server's data.
+- Club admins can only change their own club; the API checks this on every request.
+- Not yet stored in the database: feed posts, notifications inbox, onboarding answers and
+  settings. These still live in the browser in both modes.
 
 ## Demo Credentials
 
-### Student Login
-- **Email:** `youssef.mahmoud@guc.edu.eg`
-- **Password:** any value
-- Or use any `@guc.edu.eg` email
+Every demo account uses the password **`demo1234`**.
 
-### Admin Login (Club Officer)
-- Switch to "Club Officer" tab on login screen
-- **Email:** any `@guc.edu.eg` email
-- **Password:** any value
+### Student
+- `youssef.mahmoud@guc.edu.eg`
+- Or create an account on the Sign Up screen with any `@guc.edu.eg` email
+
+### Club admin
+- Switch to the "Admin" tab on the login screen
+- `sara.ahmed@guc.edu.eg` (INSIDER), or `<club>.admin@guc.edu.eg` for each club:
+  `inspire`, `mun`, `revive`, `ieee`, `vgs`, `athar`, `cura`, `ayb`, `tedx`, `insider`
 
 ### Guest Access
 - Click "Continue as Guest" to browse without an account
@@ -93,16 +131,17 @@ src/
 └── lib/              # utils (cn, formatDate, daysUntil, getTimeOfDay)
 ```
 
-## Mock Data
+## Built-in Data
 
-All data is mocked in `src/data/` — 18 GUC clubs with full details, 20+ events, 10 notifications, and 2 demo users (student + admin). No backend required.
+`src/data/` holds the 10 GUC clubs (committees, events, leadership boards), sample feed posts
+and notifications. Offline mode uses it directly; `supabase/seed.sql` is generated from it.
 
-## Color Theme
+## Brand Colours
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| Maroon | `#8B1A1A` | Primary brand, CTAs, active states |
-| Orange | `#E07B39` | Accent, urgency, highlights |
-| Cream | `#FAF8F5` | Light surface background |
-| Charcoal | `#1C1C1E` | Dark surface, text |
-| Muted | `#8E8E93` | Secondary text, placeholders |
+| Token | Light | Job |
+|-------|-------|-----|
+| `--brand` (indigo) | `#4B2BEE` | Clubify itself: logo, navigation, primary buttons |
+| `--accent` (lime) | `#C8F23A` | You: Join/Joined, your clubs |
+| `--signal` (orange) | `#FF7A2F` | Happening now: Live/Today tags, closing-soon deadlines, badges (small pills and dots only) |
+
+All tokens, with dark-mode values, are in `src/styles/tokens.css`.

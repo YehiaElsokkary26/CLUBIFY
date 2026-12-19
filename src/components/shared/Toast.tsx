@@ -1,7 +1,8 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle, X, AlertCircle, Info } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { SYNC_ERROR_EVENT } from '../../lib/backend'
 
 type ToastType = 'success' | 'error' | 'info'
 
@@ -28,6 +29,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     }, 3000)
   }, [])
 
+  // Changes the server refused (see lib/backend.ts syncWrite)
+  useEffect(() => {
+    const onSyncError = (e: Event) => toast((e as CustomEvent<string>).detail, 'error')
+    window.addEventListener(SYNC_ERROR_EVENT, onSyncError)
+    return () => window.removeEventListener(SYNC_ERROR_EVENT, onSyncError)
+  }, [toast])
+
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
@@ -41,7 +49,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               className={cn(
                 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl pointer-events-auto font-body',
-                t.type === 'success' && 'bg-surface text-white',
+                t.type === 'success' && 'bg-surface text-ink border border-border',
                 t.type === 'error'   && 'bg-danger text-white',
                 t.type === 'info'    && 'bg-brand text-white'
               )}

@@ -5,8 +5,7 @@ import { ArrowLeft, Check, ChevronRight, Calendar, Users, CheckCircle } from 'lu
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
-import { getClubById } from '../../data/clubs'
-import { submitApplication, getSlots, assignSlotToApplication } from '../../lib/db'
+import { submitApplication, getSlots, assignSlotToApplication, getClub } from '../../lib/db'
 import type { InterviewSlot } from '../../lib/db'
 import { cn, formatDate } from '../../lib/utils'
 import type { Committee } from '../../data/types'
@@ -34,7 +33,7 @@ export function Apply() {
   const { isDark } = useTheme()
   const { toast } = useToast()
   const { user } = useAuth()
-  const club = getClubById(clubId || '')
+  const club = getClub(clubId || '')
 
   const slots = (() => {
     const dbSlots = club ? getSlots(club.id).filter((s) => !s.isBooked) : []

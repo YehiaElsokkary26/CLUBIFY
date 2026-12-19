@@ -31,8 +31,14 @@ export function Signup() {
       return
     }
     setLoading(true)
-    await new Promise((r) => setTimeout(r, 900))
-    const created = await registerUser(name, email, password)
+    let created: boolean
+    try {
+      created = await registerUser(name, email, password)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+      setLoading(false)
+      return
+    }
     setLoading(false)
     if (!created) {
       setError('An account with this email already exists. Sign in instead.')

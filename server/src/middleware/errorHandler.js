@@ -8,7 +8,9 @@ module.exports = function errorHandler(err, req, res, next) {
   }
 
   const status = err.status || err.statusCode || 500
-  const message = err.message || 'Internal server error'
+  // Don't leak internal details of unexpected errors outside development
+  const message = status >= 500 && NODE_ENV !== 'development' ? 'Internal server error' : err.message || 'Internal server error'
+  if (status >= 500) console.error(err)
 
   const body = { success: false, message }
   if (NODE_ENV === 'development') body.stack = err.stack

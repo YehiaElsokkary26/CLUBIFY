@@ -28,11 +28,16 @@ async function getById(userId) {
   }
 }
 
+// Columns a user may change on their own profile (never role, email, warnings)
+const PROFILE_COLUMNS = ['name', 'nickname', 'bio', 'avatar_url', 'guc_id', 'faculty', 'year']
+
 async function update(userId, data) {
   try {
+    const row = Object.fromEntries(Object.entries(data || {}).filter(([k]) => PROFILE_COLUMNS.includes(k)))
+    if (!Object.keys(row).length) throw new Error('Nothing to update')
     const { data: updated, error } = await supabase
       .from('profiles')
-      .update(data)
+      .update(row)
       .eq('id', userId)
       .select()
       .single()

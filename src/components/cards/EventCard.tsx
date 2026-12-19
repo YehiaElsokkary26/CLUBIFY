@@ -1,7 +1,7 @@
 import { MapPin, Clock } from 'lucide-react'
 import { cn, formatDateShort } from '../../lib/utils'
 import type { ClubEvent } from '../../data/types'
-import { clubs } from '../../data/clubs'
+import { getClub } from '../../lib/db'
 
 const typeCardBg: Record<string, string> = {
   Meeting:     'bg-[#7B2D33]',
@@ -33,7 +33,7 @@ interface EventCardProps {
 }
 
 export function EventCard({ event, compact }: EventCardProps) {
-  const club = clubs.find((c) => c.id === event.clubId)
+  const club = getClub(event.clubId)
   const cardBg = typeCardBg[event.type] ?? 'bg-[#7B2D33]'
   const accentText = typeTextAccent[event.type] ?? 'text-[#e8a0a6]'
 

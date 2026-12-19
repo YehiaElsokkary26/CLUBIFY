@@ -1,273 +1,127 @@
 const supabase = require('../config/supabase')
-const { createNotification } = require('./notifications.service')
+const { toApplication, toSlot } = require('../utils/mappers')
+const { httpError, dbError } = require('../utils/httpError')
 
-async function applyToClub(userId, clubId, { committeeId, motivationNote } = {}) {
-  try {
-    const { data: club, error: clubErr } = await supabase
-      .from('clubs')
-      .select('name, is_recruiting')
-      .eq('id', clubId)
-      .single()
-    if (clubErr || !club) throw new Error('Club not found')
-    if (!club.is_recruiting) {
-      const err = new Error('RECRUITMENT_CLOSED')
-      err.statusCode = 409
-      throw err
-    }
+const APP_SELECT = '*, profiles!applications_user_id_fkey(name, email), committees(name)'
+const STATUSES = ['pending', 'interview_scheduled', 'accepted', 'rejected', 'waitlisted']
 
-    const { data: committee, error: commErr } = await supabase
-      .from('committees')
-      .select('name')
-      .eq('id', committeeId)
-      .single()
-    if (commErr || !committee) throw new Error('Committee not found')
+// Applications in app shape, each with the id of the slot it booked (if any).
+async function withSlots(rows) {
+  if (!rows.length) return []
+  const { data: slots, error } = await supabase
+    .from('interview_slots').select('id, application_id').in('application_id', rows.map((r) => r.id))
+  if (error) throw dbError(error)
+  const slotByApp = new Map((slots || []).map((s) => [s.application_id, s.id]))
+  return rows.map((r) => toApplication(r, slotByApp.get(r.id)))
+}
 
-    const { data: existing } = await supabase
-      .from('applications')
-      .select('id')
-      .eq('user_id', userId)
-      .eq('entity_id', clubId)
-      .eq('entity_type', 'club')
-    if (existing && existing.length > 0) {
-      const err = new Error('ALREADY_APPLIED')
-      err.statusCode = 409
-      throw err
-    }
+async function listForStudent(userId) {
+  const { data, error } = await supabase
+    .from('applications').select(APP_SELECT).eq('user_id', userId).order('created_at', { ascending: false })
+  if (error) throw dbError(error)
+  return withSlots(data)
+}
 
-    const { data: application, error: appErr } = await supabase
-      .from('applications')
-      .insert({
-        user_id: userId,
-        entity_id: clubId,
-        entity_type: 'club',
-        entity_name: club.name || null,
-        committee: committee.name,
-        motivation_note: motivationNote,
-        status: 'pending',
-      })
-      .select()
-      .single()
-    if (appErr) throw new Error(appErr.message)
+async function listForClubs(clubIds) {
+  if (!clubIds.length) return []
+  const { data, error } = await supabase
+    .from('applications').select(APP_SELECT).in('club_id', clubIds).order('created_at', { ascending: false })
+  if (error) throw dbError(error)
+  return withSlots(data)
+}
 
-    createNotification({
-      userId,
-      message: `Your application to ${club.name || 'the club'} has been submitted successfully!`,
-      type: 'application_update',
-      clubId,
-    }).catch(() => {})
+async function getOne(id) {
+  const { data, error } = await supabase.from('applications').select(APP_SELECT).eq('id', id).maybeSingle()
+  if (error) throw dbError(error)
+  if (!data) throw httpError(404, 'Application not found')
+  return (await withSlots([data]))[0]
+}
 
-    return application
-  } catch (err) {
-    if (err.statusCode) throw err
-    throw new Error(err.message)
+async function apply(userId, clubId, { id, committeeId }) {
+  const { data: club, error: clubErr } = await supabase
+    .from('clubs').select('id, name, is_recruiting').eq('id', clubId).maybeSingle()
+  if (clubErr) throw dbError(clubErr)
+  if (!club) throw httpError(404, 'Club not found')
+  if (!club.is_recruiting) throw httpError(409, 'RECRUITMENT_CLOSED')
+
+  const { data: committee } = await supabase
+    .from('committees').select('id, name').eq('id', committeeId).eq('club_id', clubId).maybeSingle()
+  if (!committee) throw httpError(400, 'Committee does not belong to this club')
+
+  const row = {
+    user_id: userId,
+    club_id: clubId,
+    committee_id: committee.id,
+    entity_type: 'committee',
+    entity_id: committee.id,
+    status: 'pending',
   }
+  if (id) row.id = id
+  const { data, error } = await supabase.from('applications').insert(row).select('id').single()
+  if (error) throw dbError(error, 'ALREADY_APPLIED')
+
+  notify(userId, club, 'Application received', `Your application to ${club.name} (${committee.name}) was submitted.`)
+  return getOne(data.id)
 }
 
-async function selectSlot(applicationId, userId, slotId) {
-  try {
-    const { data: application, error: appErr } = await supabase
-      .from('applications')
-      .select('*')
-      .eq('id', applicationId)
-      .single()
-    if (appErr || !application) throw new Error('Application not found')
-    if (application.user_id !== userId) {
-      const err = new Error('Not your application')
-      err.statusCode = 403
-      throw err
-    }
-    if (application.entity_type !== 'club') {
-      const err = new Error('Slot selection only applies to club applications')
-      err.statusCode = 400
-      throw err
-    }
-
-    const { data: slot, error: slotErr } = await supabase
-      .from('interview_slots')
-      .select('*')
-      .eq('id', slotId)
-      .single()
-    if (slotErr || !slot) throw new Error('Slot not found')
-    if (slot.club_id !== application.entity_id) {
-      const err = new Error('Slot does not belong to this club')
-      err.statusCode = 400
-      throw err
-    }
-    if (slot.is_booked) {
-      const err = new Error('SLOT_TAKEN')
-      err.statusCode = 409
-      throw err
-    }
-
-    const { error: bookErr } = await supabase
-      .from('interview_slots')
-      .update({ is_booked: true, booked_by: userId })
-      .eq('id', slotId)
-    if (bookErr) throw new Error(bookErr.message)
-
-    const { data: updatedApplication, error: updateErr } = await supabase
-      .from('applications')
-      .update({ interview_slot: slot.datetime })
-      .eq('id', applicationId)
-      .select()
-      .single()
-    if (updateErr) throw new Error(updateErr.message)
-
-    createNotification({
-      userId,
-      message: `Your interview slot for ${application.entity_name || 'your application'} is confirmed for ${slot.datetime}.`,
-      type: 'application_update',
-      clubId: application.entity_id,
-    }).catch(() => {})
-
-    return { ...updatedApplication, slot: { ...slot, is_booked: true, booked_by: userId } }
-  } catch (err) {
-    if (err.statusCode) throw err
-    throw new Error(err.message)
+async function selectSlot(userId, applicationId, slotId) {
+  const { data, error } = await supabase.rpc('book_interview_slot', {
+    p_slot_id: slotId,
+    p_application_id: applicationId,
+    p_user_id: userId,
+  })
+  if (error) {
+    if (/SLOT_TAKEN/.test(error.message)) throw httpError(409, 'SLOT_TAKEN')
+    if (/NOT_FOUND/.test(error.message)) throw httpError(404, 'Application not found')
+    if (/FORBIDDEN/.test(error.message)) throw httpError(403, 'Not your application')
+    throw dbError(error)
   }
+  return { application: await getOne(applicationId), slot: toSlot(data) }
 }
 
-async function applyToVolunteer(userId, activityId, { motivationNote } = {}) {
-  try {
-    const { data: existing } = await supabase
-      .from('applications')
-      .select('id')
-      .eq('user_id', userId)
-      .eq('entity_id', activityId)
-      .eq('entity_type', 'volunteer')
-    if (existing && existing.length > 0) {
-      const err = new Error('ALREADY_APPLIED')
-      err.statusCode = 409
-      throw err
-    }
+async function clubIdOf(applicationId) {
+  const { data, error } = await supabase.from('applications').select('club_id').eq('id', applicationId).maybeSingle()
+  if (error) throw dbError(error)
+  if (!data) throw httpError(404, 'Application not found')
+  return data.club_id
+}
 
-    const { data: activity } = await supabase
-      .from('volunteer_activities')
-      .select('title')
-      .eq('id', activityId)
-      .single()
+async function updateStatus(applicationId, status, reviewerId) {
+  if (!STATUSES.includes(status)) throw httpError(400, 'Invalid status')
+  const { data: app, error } = await supabase
+    .from('applications')
+    .update({ status, reviewed_by: reviewerId, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+    .eq('id', applicationId)
+    .select('id, user_id, club_id, committee_id, clubs(name)')
+    .single()
+  if (error) throw dbError(error)
 
-    const { data: application, error } = await supabase
-      .from('applications')
-      .insert({
-        user_id: userId,
-        entity_id: activityId,
-        entity_type: 'volunteer',
-        entity_name: activity?.title || null,
-        motivation_note: motivationNote,
-        status: 'pending',
-      })
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-
-    createNotification({
-      userId,
-      message: `You have signed up for ${activity?.title || 'a volunteer activity'}!`,
-      type: 'application_update',
-    }).catch(() => {})
-
-    return application
-  } catch (err) {
-    throw new Error(err.message)
+  // Accepted students become club members; the member_count trigger follows.
+  if (status === 'accepted') {
+    const { error: mErr } = await supabase
+      .from('club_members')
+      .upsert(
+        { club_id: app.club_id, user_id: app.user_id, committee_id: app.committee_id },
+        { onConflict: 'club_id,user_id', ignoreDuplicates: true }
+      )
+    if (mErr) throw dbError(mErr)
+  } else {
+    await supabase.from('club_members').delete().eq('club_id', app.club_id).eq('user_id', app.user_id)
   }
+
+  const clubName = app.clubs?.name || 'the club'
+  if (status === 'accepted') notify(app.user_id, { id: app.club_id, name: clubName }, 'You are in!', `Your application to ${clubName} was accepted.`)
+  if (status === 'rejected') notify(app.user_id, { id: app.club_id, name: clubName }, 'Application update', `Your application to ${clubName} was not successful this time.`)
+
+  return getOne(applicationId)
 }
 
-async function getMyApplications(userId) {
-  try {
-    const { data, error } = await supabase
-      .from('applications')
-      .select('*')
-      .eq('user_id', userId)
-      .order('applied_at', { ascending: false })
-    if (error) throw new Error(error.message)
-    return { applications: data, total: data.length }
-  } catch (err) {
-    throw new Error(err.message)
-  }
+// Best effort: a failed notification never fails the request.
+function notify(userId, club, title, body) {
+  supabase
+    .from('notifications')
+    .insert({ user_id: userId, club_id: club.id, club_name: club.name, type: 'application_update', title, body })
+    .then(({ error }) => { if (error) console.error('[notify]', error.message) })
 }
 
-async function getClubApplications(clubId, status) {
-  try {
-    let query = supabase
-      .from('applications')
-      .select('*, profiles(name, avatar_url)')
-      .eq('entity_id', clubId)
-      .eq('entity_type', 'club')
-    if (status) query = query.eq('status', status)
-    const { data, error } = await query
-    if (error) throw new Error(error.message)
-    return { applications: data, total: data.length }
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function getVolunteerApplications(activityId, status) {
-  try {
-    let query = supabase
-      .from('applications')
-      .select('*, profiles(name, avatar_url)')
-      .eq('entity_id', activityId)
-      .eq('entity_type', 'volunteer')
-    if (status) query = query.eq('status', status)
-    const { data, error } = await query
-    if (error) throw new Error(error.message)
-    return { applications: data, total: data.length }
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function updateStatus(applicationId, status) {
-  try {
-    const { data: app, error } = await supabase
-      .from('applications')
-      .update({ status, reviewed_at: new Date().toISOString() })
-      .eq('id', applicationId)
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-
-    if (status === 'accepted' && app.entity_type === 'club') {
-      await supabase
-        .from('club_members')
-        .upsert(
-          { club_id: app.entity_id, user_id: app.user_id },
-          { onConflict: 'club_id,user_id', ignoreDuplicates: true }
-        )
-      const { data: club } = await supabase
-        .from('clubs')
-        .select('member_count')
-        .eq('id', app.entity_id)
-        .single()
-      if (club) {
-        await supabase
-          .from('clubs')
-          .update({ member_count: (club.member_count || 0) + 1 })
-          .eq('id', app.entity_id)
-      }
-    }
-
-    const message =
-      status === 'accepted'
-        ? `Your application to ${app.entity_name || 'the club'} has been accepted! Welcome aboard!`
-        : `Your application to ${app.entity_name || 'the club'} was not successful this time.`
-
-    createNotification({
-      userId: app.user_id,
-      message,
-      type: 'application_update',
-      clubId: app.entity_type === 'club' ? app.entity_id : null,
-    }).catch(() => {})
-
-    return app
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-module.exports = {
-  applyToClub, applyToVolunteer, getMyApplications, selectSlot,
-  getClubApplications, getVolunteerApplications, updateStatus,
-}
+module.exports = { listForStudent, listForClubs, getOne, apply, selectSlot, clubIdOf, updateStatus }
