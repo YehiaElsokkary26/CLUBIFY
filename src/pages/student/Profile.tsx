@@ -102,12 +102,12 @@ export function Profile() {
     : 0
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
       {/* Header */}
-      <div className={cn('pt-12 pb-4 px-5 flex items-center justify-between', isDark ? 'bg-[#0D1A12]' : 'bg-[#F4FBF6]')}>
-        <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>Profile</h1>
-        <button onClick={() => navigate('/student/settings')} className={cn('w-9 h-9 rounded-full flex items-center justify-center', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}>
-          <Settings size={18} className={isDark ? 'text-[#C0D4C8]' : 'text-[#5C5650]'} />
+      <div className={cn('pt-12 pb-4 px-5 flex items-center justify-between', isDark ? 'bg-background' : 'bg-background')}>
+        <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-ink')}>Profile</h1>
+        <button onClick={() => navigate('/student/settings')} className={cn('w-9 h-9 rounded-full flex items-center justify-center', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+          <Settings size={18} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
         </button>
       </div>
 
@@ -116,7 +116,7 @@ export function Profile() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={cn('rounded-2xl p-5', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}
+          className={cn('rounded-2xl p-5', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}
         >
           <div className="flex items-start gap-4">
             <button onClick={() => setShowPhotoMenu(true)} className="relative group" aria-label="Change photo">
@@ -124,38 +124,38 @@ export function Profile() {
               <div className="absolute inset-0 rounded-2xl bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                 <Camera size={20} className="text-white opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#1A5E3A] flex items-center justify-center">
+              <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-brand flex items-center justify-center">
                 <span className="text-white text-[10px] font-bold">{user.year}</span>
               </div>
-              <div className="absolute -top-1 -left-1 w-6 h-6 rounded-full bg-[#FFFFFF] shadow-md flex items-center justify-center border border-[#C8E0D0]">
-                <Camera size={11} className="text-[#1A5E3A]" />
+              <div className="absolute -top-1 -left-1 w-6 h-6 rounded-full bg-[#FFFFFF] shadow-md flex items-center justify-center border border-border">
+                <Camera size={11} className="text-brand-text" />
               </div>
             </button>
             <div className="flex-1">
-              <h2 className={cn('text-lg font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>{user.name}</h2>
+              <h2 className={cn('text-lg font-black', isDark ? 'text-white' : 'text-ink')}>{user.name}</h2>
               <button
                 onClick={openNicknameModal}
                 className={cn(
                   'mt-0.5 flex items-center gap-1.5 text-xs rounded-md px-1.5 py-0.5 -mx-1.5 transition-colors',
-                  isDark ? 'hover:bg-[#EEF7F2]' : 'hover:bg-[#EEF7F2]'
+                  isDark ? 'hover:bg-surface-2' : 'hover:bg-surface-2'
                 )}
               >
                 {user.nickname ? (
-                  <span className={cn('italic', isDark ? 'text-[#C0D4C8]' : 'text-[#5C5650]')}>"{user.nickname}"</span>
+                  <span className={cn('italic', isDark ? 'text-ink-muted' : 'text-ink-muted')}>"{user.nickname}"</span>
                 ) : (
-                  <span className={cn('font-semibold', isDark ? 'text-[#A52020]' : 'text-[#1A5E3A]')}>+ Add nickname</span>
+                  <span className={cn('font-semibold', 'text-brand-text')}>+ Add nickname</span>
                 )}
-                <Edit3 size={10} className={isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]'} />
+                <Edit3 size={10} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />
               </button>
-              <p className={cn('text-xs font-mono mt-0.5', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{user.gucId}</p>
+              <p className={cn('text-xs font-mono mt-0.5', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{user.gucId}</p>
               {user.emailPrefix && (
-                <p className={cn('text-xs mt-0.5', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{user.emailPrefix}@student.guc.edu.eg</p>
+                <p className={cn('text-xs mt-0.5', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{user.emailPrefix}@student.guc.edu.eg</p>
               )}
-              <p className={cn('text-xs mt-1', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{user.faculty}</p>
-              <p className={cn('text-xs', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Year {user.year}</p>
+              <p className={cn('text-xs mt-1', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{user.faculty}</p>
+              <p className={cn('text-xs', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Year {user.year}</p>
               <button
                 onClick={openInfoEdit}
-                className={cn('mt-1.5 flex items-center gap-1 text-[10px] font-semibold', isDark ? 'text-[#A52020]' : 'text-[#1A5E3A]')}
+                className={cn('mt-1.5 flex items-center gap-1 text-[10px] font-semibold', 'text-brand-text')}
               >
                 <UserCog size={10} /> Edit info
               </button>
@@ -170,24 +170,24 @@ export function Profile() {
                   value={bioText}
                   onChange={(e) => setBioText(e.target.value)}
                   rows={3}
-                  className={cn('w-full text-sm rounded-xl p-3 outline-none resize-none border', isDark ? 'bg-[#3A3A3C] text-white border-[#4A4A4C]' : 'bg-[#FFFFFF] text-[#0D1A12] border-[#C8E0D0]')}
+                  className={cn('w-full text-sm rounded-xl p-3 outline-none resize-none border', isDark ? 'bg-surface-2 text-white border-border-strong' : 'bg-[#FFFFFF] text-ink border-border')}
                 />
                 <div className="flex gap-2 mt-2">
-                  <button onClick={saveBio} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1A5E3A] text-white text-xs font-semibold">
+                  <button onClick={saveBio} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand text-white text-xs font-semibold">
                     <Check size={12} /> Save
                   </button>
-                  <button onClick={() => { setEditingBio(false); setBioText(user.bio) }} className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold', isDark ? 'bg-[#3A3A3C] text-[#C0D4C8]' : 'bg-[#EEF7F2] text-[#5C5650]')}>
+                  <button onClick={() => { setEditingBio(false); setBioText(user.bio) }} className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold', isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}>
                     <X size={12} /> Cancel
                   </button>
                 </div>
               </div>
             ) : (
               <div className="flex items-start gap-2">
-                <p className={cn('flex-1 text-sm leading-relaxed', isDark ? 'text-[#C0D4C8]' : 'text-[#5C5650]')}>
+                <p className={cn('flex-1 text-sm leading-relaxed', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
                   {user.bio || 'Add a bio to tell others about yourself...'}
                 </p>
                 <button onClick={() => setEditingBio(true)}>
-                  <Edit3 size={15} className={isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]'} />
+                  <Edit3 size={15} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />
                 </button>
               </div>
             )}
@@ -196,15 +196,15 @@ export function Profile() {
           {/* Profile completion bar */}
           <div className="mt-4">
             <div className="flex justify-between text-xs mb-1">
-              <span className={isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]'}>Profile completion</span>
-              <span className="font-bold text-[#1A5E3A]">{user.profileCompletion}%</span>
+              <span className={isDark ? 'text-ink-subtle' : 'text-ink-muted'}>Profile completion</span>
+              <span className="font-bold text-brand-text">{user.profileCompletion}%</span>
             </div>
-            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#3A3A3C]' : 'bg-[#EEF7F2]')}>
+            <div className={cn('h-2 rounded-full overflow-hidden', 'bg-brand-tint')}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${user.profileCompletion}%` }}
                 transition={{ duration: 0.8 }}
-                className="h-full rounded-full bg-[#1A5E3A]"
+                className="h-full rounded-full bg-brand"
               />
             </div>
           </div>
@@ -212,55 +212,55 @@ export function Profile() {
 
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3">
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#122018]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(13,26,18,0.08)' }}>
-            <p className="text-3xl font-black font-display text-[#1A5E3A] leading-none">{user.joinedClubs.length}</p>
-            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Clubs Joined</p>
+          <div className="rounded-2xl p-4 bg-accent">
+            <p className="text-3xl font-black font-display leading-none text-ink-fixed">{user.joinedClubs.length}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest mt-1 font-body text-ink-fixed">Clubs Joined</p>
           </div>
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#122018]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(13,26,18,0.08)' }}>
-            <p className="text-3xl font-black font-display leading-none" style={{ color: '#FF5230' }}>{user.attendedSessions}</p>
-            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Events Attended</p>
+          <div className={cn('rounded-2xl p-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(21,18,43,0.08)' }}>
+            <p className="text-3xl font-black font-display leading-none" style={{ color: 'var(--ink)' }}>{user.attendedSessions}</p>
+            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Events Attended</p>
           </div>
         </div>
 
         {/* Attendance tracker */}
-        <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}>
-          <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Attendance</p>
+        <div className={cn('rounded-2xl p-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+          <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Attendance</p>
           <div className="flex items-center gap-4">
             <div className="relative w-16 h-16">
               <svg viewBox="0 0 36 36" className="w-16 h-16 -rotate-90">
-                <circle cx="18" cy="18" r="15.9" fill="none" stroke={isDark ? '#3A3A3C' : '#F0EDE8'} strokeWidth="3" />
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke={isDark ? '#2A2547' : '#EFEDF5'} strokeWidth="3" />
                 <circle
                   cx="18" cy="18" r="15.9" fill="none"
-                  stroke="#1A5E3A" strokeWidth="3"
+                  stroke="var(--brand)" strokeWidth="3"
                   strokeDasharray={`${attendancePercent} 100`}
                   strokeLinecap="round"
                 />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className={cn('text-xs font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>{attendancePercent}%</span>
+                <span className={cn('text-xs font-black', isDark ? 'text-white' : 'text-ink')}>{attendancePercent}%</span>
               </div>
             </div>
             <div>
-              <p className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+              <p className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-ink')}>
                 {user.attendedSessions}
-                <span className={cn('text-base font-medium', isDark ? 'text-[#9AB0A0]' : 'text-[#9AB0A0]')}>/{user.totalSessions}</span>
+                <span className={cn('text-base font-medium', isDark ? 'text-ink-subtle' : 'text-ink-subtle')}>/{user.totalSessions}</span>
               </p>
-              <p className={cn('text-xs', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>sessions attended</p>
+              <p className={cn('text-xs', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>sessions attended</p>
             </div>
           </div>
         </div>
 
         {/* My Clubs */}
         {myClubs.length > 0 && (
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#122018]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(13,26,18,0.08)' }}>
-            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>My Clubs</p>
+          <div className={cn('rounded-2xl p-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(21,18,43,0.08)' }}>
+            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>My Clubs</p>
             <div className="flex flex-wrap gap-2">
               {myClubs.map((club) => (
-                <div key={club.id} className="flex items-center gap-1.5 pl-1 pr-3 py-1 rounded-full bg-[#1A5E3A]/10">
-                  <div className="w-6 h-6 rounded-full bg-[#C8E8D4] flex items-center justify-center text-xs flex-shrink-0">
+                <div key={club.id} className="flex items-center gap-1.5 pl-1 pr-3 py-1 rounded-full bg-accent-tint">
+                  <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center text-xs flex-shrink-0">
                     {clubEmoji(club.category)}
                   </div>
-                  <span className="text-xs font-semibold text-[#1A5E3A] font-body">{club.name.replace('GUC ', '')}</span>
+                  <span className="text-xs font-semibold font-body text-ink">{club.name.replace('GUC ', '')}</span>
                 </div>
               ))}
             </div>
@@ -269,13 +269,13 @@ export function Profile() {
 
         {/* Warnings */}
         {user.warnings.length > 0 && (
-          <div className={cn('rounded-2xl p-4 border', isDark ? 'bg-[#1A0810] border-[#4A1020]' : 'bg-[#FFF5F6] border-[#F5C0C8]')}>
+          <div className={cn('rounded-2xl p-4 border', 'bg-danger/10 border-danger/30')}>
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle size={16} className="text-[#D63B52]" />
-              <p className={cn('text-sm font-bold font-body', isDark ? 'text-[#F08090]' : 'text-[#D63B52]')}>Warnings ({user.warnings.length})</p>
+              <AlertTriangle size={16} className="text-danger" />
+              <p className={cn('text-sm font-bold font-body', 'text-danger')}>Warnings ({user.warnings.length})</p>
             </div>
             {user.warnings.map((w, i) => (
-              <p key={i} className={cn('text-xs leading-relaxed font-body', isDark ? 'text-[#F08090]' : 'text-[#A0202E]')}>{w}</p>
+              <p key={i} className={cn('text-xs leading-relaxed font-body', 'text-danger')}>{w}</p>
             ))}
           </div>
         )}
@@ -301,31 +301,31 @@ export function Profile() {
         <motion.button
           whileTap={{ scale: 0.98 }}
           onClick={() => navigate('/terms')}
-          className={cn('w-full flex items-center gap-3 rounded-2xl p-4', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}
+          className={cn('w-full flex items-center gap-3 rounded-2xl p-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}
         >
-          <div className={cn('w-9 h-9 rounded-xl flex items-center justify-center', isDark ? 'bg-[#3A3A3C]' : 'bg-[#EEF7F2]')}>
-            <FileText size={16} className={isDark ? 'text-[#C0D4C8]' : 'text-[#5C5650]'} />
+          <div className={cn('w-9 h-9 rounded-xl flex items-center justify-center', isDark ? 'bg-surface-2' : 'bg-surface-2')}>
+            <FileText size={16} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
           </div>
-          <span className={cn('flex-1 text-sm font-semibold text-left', isDark ? 'text-white' : 'text-[#0D1A12]')}>Terms & Conditions</span>
+          <span className={cn('flex-1 text-sm font-semibold text-left', isDark ? 'text-white' : 'text-ink')}>Terms & Conditions</span>
           {localStorage.getItem('clubify_terms_accepted') === 'true'
-            ? <CheckCircle size={16} className="text-[#2E7D52]" />
-            : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1A5E3A]/10 text-[#1A5E3A]">Review</span>
+            ? <CheckCircle size={16} className="text-success" />
+            : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand/10 text-brand-text">Review</span>
           }
         </motion.button>
 
         {/* Upcoming activities */}
         {upcomingForMe.length > 0 && (
           <div>
-            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Upcoming Activities</p>
+            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Upcoming Activities</p>
             <div className="space-y-2">
               {upcomingForMe.map((event) => (
-                <div key={event.id} className={cn('flex items-center gap-3 p-3 rounded-xl', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}>
-                  <div className="w-10 h-10 rounded-xl bg-[#1A5E3A]/10 flex items-center justify-center">
-                    <Calendar size={16} className="text-[#1A5E3A]" />
+                <div key={event.id} className={cn('flex items-center gap-3 p-3 rounded-xl', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+                  <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center">
+                    <Calendar size={16} className="text-brand-text" />
                   </div>
                   <div className="flex-1">
-                    <p className={cn('text-xs font-semibold', isDark ? 'text-white' : 'text-[#0D1A12]')}>{event.title}</p>
-                    <p className={cn('text-[10px] font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{event.date} · {event.time}</p>
+                    <p className={cn('text-xs font-semibold', isDark ? 'text-white' : 'text-ink')}>{event.title}</p>
+                    <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{event.date} · {event.time}</p>
                   </div>
                 </div>
               ))}
@@ -352,21 +352,21 @@ export function Profile() {
               transition={{ type: 'spring', damping: 30, stiffness: 320 }}
               className={cn(
                 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] max-w-sm rounded-3xl p-6 z-50 shadow-2xl',
-                isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF]'
+                isDark ? 'bg-surface' : 'bg-[#FFFFFF]'
               )}
             >
               <div className="flex items-start justify-between mb-1">
                 <div className="flex-1">
-                  <h3 className={cn('text-lg font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+                  <h3 className={cn('text-lg font-black', isDark ? 'text-white' : 'text-ink')}>
                     Choose your nickname
                   </h3>
-                  <p className={cn('text-xs mt-1', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+                  <p className={cn('text-xs mt-1', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
                     A catchy short name your friends can recognize — shown on your profile.
                   </p>
                 </div>
                 <button
                   onClick={() => setShowNicknameModal(false)}
-                  className={cn('w-8 h-8 rounded-full flex items-center justify-center -mt-1 -mr-1', isDark ? 'hover:bg-[#EEF7F2] text-[#9AB0A0]' : 'hover:bg-[#EEF7F2] text-[#6A7870]')}
+                  className={cn('w-8 h-8 rounded-full flex items-center justify-center -mt-1 -mr-1', isDark ? 'hover:bg-surface-2 text-ink-subtle' : 'hover:bg-surface-2 text-ink-muted')}
                 >
                   <X size={16} />
                 </button>
@@ -383,11 +383,11 @@ export function Profile() {
                   className={cn(
                     'w-full px-4 py-3.5 rounded-2xl text-sm outline-none border-2 transition-colors',
                     isDark
-                      ? 'bg-[#3A3A3C] border-[#4A4A4C] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
-                      : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]'
+                      ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand'
+                      : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand'
                   )}
                 />
-                <p className={cn('text-[10px] mt-1.5 text-right', isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]')}>
+                <p className={cn('text-[10px] mt-1.5 text-right', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
                   {nicknameText.length}/24
                 </p>
               </div>
@@ -397,14 +397,14 @@ export function Profile() {
                   onClick={() => setShowNicknameModal(false)}
                   className={cn(
                     'flex-1 py-3 rounded-2xl text-sm font-bold',
-                    isDark ? 'bg-[#3A3A3C] text-[#C0D4C8]' : 'bg-[#EEF7F2] text-[#42403C]'
+                    isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted'
                   )}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={saveNickname}
-                  className="flex-1 py-3 rounded-2xl bg-[#1A5E3A] text-white text-sm font-bold"
+                  className="flex-1 py-3 rounded-2xl bg-brand text-white text-sm font-bold"
                 >
                   Save
                 </button>
@@ -428,11 +428,11 @@ export function Profile() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-              className={cn('fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] max-w-sm rounded-3xl p-6 z-50 shadow-2xl', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF]')}
+              className={cn('fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] max-w-sm rounded-3xl p-6 z-50 shadow-2xl', isDark ? 'bg-surface' : 'bg-[#FFFFFF]')}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className={cn('text-lg font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>Edit Info</h3>
-                <button onClick={() => setShowInfoEdit(false)} className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'hover:bg-[#EEF7F2] text-[#9AB0A0]' : 'hover:bg-[#EEF7F2] text-[#6A7870]')}>
+                <h3 className={cn('text-lg font-black', isDark ? 'text-white' : 'text-ink')}>Edit Info</h3>
+                <button onClick={() => setShowInfoEdit(false)} className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'hover:bg-surface-2 text-ink-subtle' : 'hover:bg-surface-2 text-ink-muted')}>
                   <X size={16} />
                 </button>
               </div>
@@ -440,38 +440,38 @@ export function Profile() {
               <div className="space-y-3">
                 {/* Preferred name */}
                 <div>
-                  <label className={cn('text-xs font-semibold mb-1 block', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Preferred Name</label>
+                  <label className={cn('text-xs font-semibold mb-1 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Preferred Name</label>
                   <input
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
                     placeholder="e.g. Youssef"
-                    className={cn('w-full px-4 py-3 rounded-2xl text-sm outline-none border-2 transition-colors', isDark ? 'bg-[#3A3A3C] border-[#4A4A4C] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
+                    className={cn('w-full px-4 py-3 rounded-2xl text-sm outline-none border-2 transition-colors', isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand' : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand')}
                   />
                 </div>
 
                 {/* GUC ID */}
                 <div>
-                  <label className={cn('text-xs font-semibold mb-1 block', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>GUC ID</label>
+                  <label className={cn('text-xs font-semibold mb-1 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>GUC ID</label>
                   <input
                     value={editGucId}
                     onChange={(e) => { setEditGucId(e.target.value); setGucIdError('') }}
                     placeholder="xx-xxxxx (e.g. 49-12345)"
-                    className={cn('w-full px-4 py-3 rounded-2xl text-sm outline-none border-2 transition-colors font-mono', isDark ? 'bg-[#3A3A3C] border-[#4A4A4C] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]', gucIdError ? 'border-red-500' : '')}
+                    className={cn('w-full px-4 py-3 rounded-2xl text-sm outline-none border-2 transition-colors font-mono', isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand' : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand', gucIdError ? 'border-red-500' : '')}
                   />
                   {gucIdError && <p className="text-[10px] text-red-500 mt-1">{gucIdError}</p>}
                 </div>
 
                 {/* Email prefix */}
                 <div>
-                  <label className={cn('text-xs font-semibold mb-1 block', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>GUC Email</label>
+                  <label className={cn('text-xs font-semibold mb-1 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>GUC Email</label>
                   <div className="flex items-center gap-0">
                     <input
                       value={editEmailPrefix}
                       onChange={(e) => setEditEmailPrefix(e.target.value)}
                       placeholder="ahmed.kabil"
-                      className={cn('flex-1 px-4 py-3 rounded-l-2xl text-sm outline-none border-2 border-r-0 transition-colors', isDark ? 'bg-[#3A3A3C] border-[#4A4A4C] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
+                      className={cn('flex-1 px-4 py-3 rounded-l-2xl text-sm outline-none border-2 border-r-0 transition-colors', isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand' : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand')}
                     />
-                    <span className={cn('px-3 py-3 rounded-r-2xl text-xs border-2 border-l-0', isDark ? 'bg-[#3A3A3C] border-[#4A4A4C] text-[#9AB0A0]' : 'bg-[#EEF7F2] border-[#C8E0D0] text-[#9AB0A0]')}>
+                    <span className={cn('px-3 py-3 rounded-r-2xl text-xs border-2 border-l-0', isDark ? 'bg-surface-2 border-border-strong text-ink-subtle' : 'bg-surface-2 border-border text-ink-subtle')}>
                       @student.guc.edu.eg
                     </span>
                   </div>
@@ -479,10 +479,10 @@ export function Profile() {
               </div>
 
               <div className="flex gap-2 mt-5">
-                <button onClick={() => setShowInfoEdit(false)} className={cn('flex-1 py-3 rounded-2xl text-sm font-bold', isDark ? 'bg-[#3A3A3C] text-[#C0D4C8]' : 'bg-[#EEF7F2] text-[#42403C]')}>
+                <button onClick={() => setShowInfoEdit(false)} className={cn('flex-1 py-3 rounded-2xl text-sm font-bold', isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}>
                   Cancel
                 </button>
-                <button onClick={saveInfo} className="flex-1 py-3 rounded-2xl bg-[#1A5E3A] text-white text-sm font-bold">
+                <button onClick={saveInfo} className="flex-1 py-3 rounded-2xl bg-brand text-white text-sm font-bold">
                   Save
                 </button>
               </div>
@@ -509,52 +509,52 @@ export function Profile() {
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
               className={cn(
                 'fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] rounded-t-3xl z-50 px-5 pb-10 pt-5',
-                isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF]'
+                isDark ? 'bg-surface' : 'bg-[#FFFFFF]'
               )}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0D1A12]')}>Profile photo</h3>
-                <button onClick={() => setShowPhotoMenu(false)} className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-[#3A3A3C]' : 'bg-[#EEF7F2]')}>
-                  <X size={16} className={isDark ? 'text-[#C0D4C8]' : 'text-[#5C5650]'} />
+                <h3 className={cn('text-base font-bold', isDark ? 'text-white' : 'text-ink')}>Profile photo</h3>
+                <button onClick={() => setShowPhotoMenu(false)} className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-surface-2' : 'bg-surface-2')}>
+                  <X size={16} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
                 </button>
               </div>
 
               <button
                 onClick={() => cameraInputRef.current?.click()}
-                className={cn('w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl mb-2', isDark ? 'bg-[#3A3A3C]' : 'bg-[#FFFFFF]')}
+                className={cn('w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl mb-2', isDark ? 'bg-surface-2' : 'bg-[#FFFFFF]')}
               >
-                <div className="w-9 h-9 rounded-xl bg-[#1A5E3A]/10 flex items-center justify-center">
-                  <Camera size={16} className="text-[#1A5E3A]" />
+                <div className="w-9 h-9 rounded-xl bg-brand/10 flex items-center justify-center">
+                  <Camera size={16} className="text-brand-text" />
                 </div>
                 <div className="text-left">
-                  <p className={cn('text-sm font-semibold', isDark ? 'text-white' : 'text-[#0D1A12]')}>Take photo</p>
-                  <p className={cn('text-[10px]', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Use your camera</p>
+                  <p className={cn('text-sm font-semibold', isDark ? 'text-white' : 'text-ink')}>Take photo</p>
+                  <p className={cn('text-[10px]', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Use your camera</p>
                 </div>
               </button>
 
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className={cn('w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl mb-2', isDark ? 'bg-[#3A3A3C]' : 'bg-[#FFFFFF]')}
+                className={cn('w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl mb-2', isDark ? 'bg-surface-2' : 'bg-[#FFFFFF]')}
               >
-                <div className="w-9 h-9 rounded-xl bg-[#1A5E3A]/10 flex items-center justify-center">
-                  <Upload size={16} className="text-[#1A5E3A]" />
+                <div className="w-9 h-9 rounded-xl bg-brand/10 flex items-center justify-center">
+                  <Upload size={16} className="text-brand-text" />
                 </div>
                 <div className="text-left">
-                  <p className={cn('text-sm font-semibold', isDark ? 'text-white' : 'text-[#0D1A12]')}>Upload from device</p>
-                  <p className={cn('text-[10px]', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Choose an image from your files</p>
+                  <p className={cn('text-sm font-semibold', isDark ? 'text-white' : 'text-ink')}>Upload from device</p>
+                  <p className={cn('text-[10px]', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Choose an image from your files</p>
                 </div>
               </button>
 
               <button
                 onClick={removePhoto}
-                className={cn('w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl', isDark ? 'bg-[#3A3A3C]' : 'bg-[#FFFFFF]')}
+                className={cn('w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl', isDark ? 'bg-surface-2' : 'bg-[#FFFFFF]')}
               >
                 <div className="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center">
                   <Trash2 size={16} className="text-red-500" />
                 </div>
                 <div className="text-left">
                   <p className="text-sm font-semibold text-red-500">Reset to default</p>
-                  <p className={cn('text-[10px]', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Use a generated avatar</p>
+                  <p className={cn('text-[10px]', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Use a generated avatar</p>
                 </div>
               </button>
             </motion.div>

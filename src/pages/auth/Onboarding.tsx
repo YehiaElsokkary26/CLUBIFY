@@ -76,16 +76,16 @@ export function Onboarding() {
   const recommended = getRecommendedClubs()
 
   return (
-    <div className="min-h-[844px] flex flex-col" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>
+    <div className="min-h-[844px] flex flex-col" style={{ background: 'var(--background)' }}>
       {!showResults ? (
         <>
           {/* Header */}
           <div className="pt-14 pb-6 px-6">
             <div className="flex items-center justify-between mb-4">
-              <span className={cn('text-xs font-semibold font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+              <span className={cn('text-xs font-semibold font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
                 Step {step + 1} of 3
               </span>
-              <button onClick={handleFinish} className={cn('text-xs font-semibold font-body', isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]')}>
+              <button onClick={handleFinish} className={cn('text-xs font-semibold font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
                 Skip
               </button>
             </div>
@@ -96,7 +96,7 @@ export function Onboarding() {
                   key={s}
                   className={cn(
                     'h-1.5 rounded-full flex-1 transition-all duration-300',
-                    s <= step ? 'bg-[#1A5E3A]' : isDark ? 'bg-[#2d3d4a]' : 'bg-[#D4D4D8]'
+                    s <= step ? 'bg-brand' : isDark ? 'bg-surface-2' : 'bg-border-strong'
                   )}
                 />
               ))}
@@ -111,10 +111,10 @@ export function Onboarding() {
               exit={{ opacity: 0, x: -40 }}
               className="flex-1 px-6"
             >
-              <h2 className={cn('text-2xl font-black mb-1 font-display tracking-wide', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+              <h2 className={cn('text-2xl font-black mb-1 font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>
                 {steps[step].title}
               </h2>
-              <p className={cn('text-sm mb-6 font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+              <p className={cn('text-sm mb-6 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
                 {steps[step].subtitle}
               </p>
 
@@ -128,8 +128,8 @@ export function Onboarding() {
                       className={cn(
                         'px-5 py-2.5 rounded-2xl text-sm font-semibold font-body border-2 transition-all',
                         selectedInterests.includes(i)
-                          ? 'bg-[#1A5E3A] border-[#1A5E3A] text-white'
-                          : isDark ? 'border-[#2d3d4a] text-[#C0D4C8] bg-[#23323F]' : 'border-[#C8E0D0] text-[#5C5650] bg-[#FFFFFF]'
+                          ? 'bg-brand border-brand text-white'
+                          : isDark ? 'border-surface-2 text-ink-muted bg-surface' : 'border-border text-ink-muted bg-[#FFFFFF]'
                       )}
                     >
                       {i}
@@ -148,8 +148,8 @@ export function Onboarding() {
                       className={cn(
                         'w-full px-4 py-4 rounded-2xl text-left text-sm font-semibold font-body border-2 transition-all',
                         selectedActivity === level
-                          ? 'bg-[#1A5E3A] border-[#1A5E3A] text-white'
-                          : isDark ? 'border-[#2d3d4a] text-[#C0D4C8] bg-[#23323F]' : 'border-[#C8E0D0] text-[#5C5650] bg-[#FFFFFF]'
+                          ? 'bg-brand border-brand text-white'
+                          : isDark ? 'border-surface-2 text-ink-muted bg-surface' : 'border-border text-ink-muted bg-[#FFFFFF]'
                       )}
                     >
                       {level}
@@ -168,8 +168,8 @@ export function Onboarding() {
                       className={cn(
                         'px-4 py-2.5 rounded-2xl text-sm font-semibold font-body border-2 transition-all',
                         selectedGoals.includes(g)
-                          ? 'bg-[#1A5E3A] border-[#1A5E3A] text-white'
-                          : isDark ? 'border-[#2d3d4a] text-[#C0D4C8] bg-[#23323F]' : 'border-[#C8E0D0] text-[#5C5650] bg-[#FFFFFF]'
+                          ? 'bg-brand border-brand text-white'
+                          : isDark ? 'border-surface-2 text-ink-muted bg-surface' : 'border-border text-ink-muted bg-[#FFFFFF]'
                       )}
                     >
                       {g}
@@ -185,7 +185,7 @@ export function Onboarding() {
               whileTap={{ scale: 0.97 }}
               onClick={handleNext}
               disabled={!canNext}
-              className="w-full py-4 rounded-2xl bg-[#1A5E3A] text-white font-bold text-base font-body shadow-[0_4px_20px_rgba(111,47,51,0.30)] disabled:opacity-45 flex items-center justify-center gap-2 hover:bg-[#154B2E] transition-colors"
+              className="w-full py-4 rounded-2xl bg-brand text-white font-bold text-base font-body shadow-[0_4px_20px_rgba(75,43,238,0.30)] disabled:opacity-45 flex items-center justify-center gap-2 hover:bg-brand-strong transition-colors"
             >
               {step < 2 ? 'Next' : 'See My Clubs'}
               <ChevronRight size={18} />
@@ -195,13 +195,13 @@ export function Onboarding() {
       ) : (
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="flex-1 flex flex-col px-6 pt-14">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-3xl bg-[#E6F4EC] flex items-center justify-center mx-auto mb-4">
-              <Sparkles size={28} className="text-[#1A5E3A]" />
+            <div className="w-16 h-16 rounded-3xl bg-brand-tint flex items-center justify-center mx-auto mb-4">
+              <Sparkles size={28} className="text-brand-text" />
             </div>
-            <h2 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+            <h2 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>
               Your Top Picks!
             </h2>
-            <p className={cn('text-sm mt-1 font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+            <p className={cn('text-sm mt-1 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
               Based on your interests, we think you'll love these clubs
             </p>
           </div>
@@ -214,26 +214,26 @@ export function Onboarding() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.15 }}
                 className={cn(
-                  'flex items-center gap-4 p-4 rounded-2xl border-l-4 border-l-[#1A5E3A]',
-                  isDark ? 'bg-[#23323F] border border-[#2d3d4a]' : 'bg-[#FFFFFF] border border-[#C8E0D0] shadow-sm'
+                  'flex items-center gap-4 p-4 rounded-2xl border-l-4 border-l-brand',
+                  isDark ? 'bg-surface border border-surface-2' : 'bg-[#FFFFFF] border border-border shadow-sm'
                 )}
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${{ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#1A5E3A] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' }[club.category] ?? 'from-[#1A5E3A] to-[#2E7D52]'} select-none`}>
-                  {{ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' }[club.category] ?? '🎓'}
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' } as Record<string, string>)[club.category] ?? 'from-brand to-brand-strong'} select-none`}>
+                  {({ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' } as Record<string, string>)[club.category] ?? '🎓'}
                 </div>
                 <div className="flex-1">
-                  <h4 className={cn('text-sm font-bold font-display tracking-wide', isDark ? 'text-white' : 'text-[#0D1A12]')}>{club.name}</h4>
-                  <p className={cn('text-xs mt-0.5 font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{club.memberCount} members · {club.category}</p>
+                  <h4 className={cn('text-sm font-bold font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>{club.name}</h4>
+                  <p className={cn('text-xs mt-0.5 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{club.memberCount} members · {club.category}</p>
                 </div>
                 {club.isRecruiting && (
-                  <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-[#6E8B5A]/10 text-[#6E8B5A] text-[10px] font-bold font-body">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#6E8B5A] pulse-dot" />
+                  <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-signal text-ink-fixed text-[10px] font-bold font-body">
+                    <span className="w-1.5 h-1.5 rounded-full bg-ink-fixed pulse-dot" />
                     Recruiting
                   </span>
                 )}
               </motion.div>
             )) : (
-              <p className={cn('text-center text-sm font-body', isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]')}>
+              <p className={cn('text-center text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
                 Explore all clubs to find your match!
               </p>
             )}
@@ -243,7 +243,7 @@ export function Onboarding() {
             <motion.button
               whileTap={{ scale: 0.97 }}
               onClick={handleFinish}
-              className="w-full py-4 rounded-2xl bg-[#1A5E3A] text-white font-bold text-base font-body shadow-[0_4px_20px_rgba(111,47,51,0.30)] hover:bg-[#154B2E] transition-colors"
+              className="w-full py-4 rounded-2xl bg-brand text-white font-bold text-base font-body shadow-[0_4px_20px_rgba(75,43,238,0.30)] hover:bg-brand-strong transition-colors"
             >
               Get Started 🎉
             </motion.button>

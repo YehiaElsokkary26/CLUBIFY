@@ -1,154 +1,47 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
-/* ── Tailwind v4 theme tokens ─────────────────────────────────────────────── */
-@theme {
-  /* Surfaces */
-  --color-bg:            #F4FBF6;
-  --color-surface:       #FFFFFF;
-  --color-surface-2:     #EEF7F2;
-  --color-border:        #C8E0D0;
-  --color-border-soft:   #DDEEE6;
+/* dark: utilities follow the in-app toggle (ThemeContext adds .dark to <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Dark-mode surface variants */
-  --color-bg-dk:         #0C1810;
-  --color-surface-dk:    #122018;
-  --color-surface-2-dk:  #1A2E20;
-  --color-border-dk:     #2A4035;
+/* ── Brand tokens (Indigo = Clubify, Lime = you, Orange = happening now) ── */
+/* ── Tailwind v4 theme: utilities read the brand tokens ─────────────────── */
+@theme inline {
+  --color-brand:        var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-text:   var(--brand-text);
+  --color-brand-tint:   var(--brand-tint);
+  --color-accent:       var(--accent);
+  --color-accent-tint:  var(--accent-tint);
+  --color-signal:       var(--signal);
+  --color-signal-tint:  var(--signal-tint);
+  --color-ink:          var(--ink);
+  --color-ink-muted:    var(--ink-muted);
+  --color-ink-subtle:   var(--ink-subtle);
+  --color-ink-fixed:    var(--ink-fixed);
+  --color-on-brand:     var(--on-brand);
+  --color-background:   var(--background);
+  --color-surface:      var(--surface);
+  --color-surface-2:    var(--surface-2);
+  --color-border:       var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success:      var(--success);
+  --color-danger:       var(--danger);
 
-  /* Text */
-  --color-text-primary:   #0D1A12;
-  --color-text-secondary: #6A7870;
-  --color-text-inverted:  #FFFFFF;
-
-  /* Forest Green — primary brand */
-  --color-primary:       #1A5E3A;
-  --color-primary-dark:  #154B2E;
-  --color-primary-light: #E6F4EC;
-  --color-primary-muted: #C8E8D4;
-
-  /* Coral — urgency accent */
-  --color-accent:        #FF5230;
-  --color-accent-light:  #FFEDE9;
-
-  /* Semantic */
-  --color-success:  #2E7D52;
-  --color-warning:  #B8820A;
-  --color-error:    #D63B52;
-
-  /* Extended palette */
-  --color-terracotta: #E06040;
-  --color-navy:       #1A3A5C;
-  --color-lavender:   #7B6EBC;
-  --color-mustard:    #C09A28;
-  --color-butter:     #E8CE6A;
-  --color-sky:        #3A7CB8;
-  --color-rose:       #D63B52;
-  --color-sage:       #4A8B62;
-
-  /* Event-type card colors */
-  --color-event-meeting:     #1A5E3A;
-  --color-event-social:      #E05030;
-  --color-event-workshop:    #1A3A5C;
-  --color-event-competition: #2A5E70;
-  --color-event-talk:        #4A3870;
-
-  /* Zinc scale — cool-green-tinted equivalents */
-  --color-zinc-50:  #F8FBF9;
-  --color-zinc-100: #EEF4F0;
-  --color-zinc-200: #DDEAE2;
-  --color-zinc-300: #C0D4C8;
-  --color-zinc-400: #9AB0A0;
-  --color-zinc-500: #6A7870;
-  --color-zinc-600: #526058;
-  --color-zinc-700: #3A4840;
-  --color-zinc-800: #263028;
-  --color-zinc-900: #161E18;
-
-  /* Typography — Tailwind v4 font utility names */
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body:    'Plus Jakarta Sans', sans-serif;
-  --font-sans:    'Plus Jakarta Sans', sans-serif;
-  --font-mono:    'Plus Jakarta Sans', sans-serif;
+  --font-display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --font-body:    Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:    Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* ── Design tokens as CSS custom properties ─────────────────────────────── */
 :root {
-  /* Surfaces */
-  --color-bg:            #F4FBF6;
-  --color-surface:       #FFFFFF;
-  --color-surface-2:     #EEF7F2;
-  --color-border:        #C8E0D0;
-  --color-border-soft:   #DDEEE6;
-
-  /* Text */
-  --color-text-primary:   #0D1A12;
-  --color-text-secondary: #6A7870;
-  --color-text-inverted:  #FFFFFF;
-
-  /* Forest Green — primary brand */
-  --color-primary:       #1A5E3A;
-  --color-primary-dark:  #154B2E;
-  --color-primary-light: #E6F4EC;
-  --color-primary-muted: #C8E8D4;
-
-  /* Coral — urgency accent */
-  --color-accent:        #FF5230;
-  --color-accent-light:  #FFEDE9;
-
-  /* Semantic */
-  --color-success: #2E7D52;
-  --color-warning: #B8820A;
-  --color-error:   #D63B52;
-  --color-info:    #3A7CB8;
-
-  /* Extended palette */
-  --color-terracotta: #E06040;
-  --color-navy:       #1A3A5C;
-  --color-lavender:   #7B6EBC;
-  --color-butter:     #E8CE6A;
-  --color-sky:        #3A7CB8;
-
-  /* Zinc scale — cool-green-tinted */
-  --zinc-50:  #F8FBF9;
-  --zinc-100: #EEF4F0;
-  --zinc-200: #DDEAE2;
-  --zinc-300: #C0D4C8;
-  --zinc-400: #9AB0A0;
-  --zinc-500: #6A7870;
-  --zinc-600: #526058;
-  --zinc-700: #3A4840;
-  --zinc-800: #263028;
-  --zinc-900: #161E18;
-
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body:    'Plus Jakarta Sans', sans-serif;
-
-  /* Shape */
-  --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-lg:   16px;
-  --radius-xl:   22px;
-  --radius-full: 9999px;
-
-  /* Shadows */
-  --shadow-sm:        0 1px 3px rgba(13,26,18,0.08), 0 1px 2px rgba(13,26,18,0.04);
-  --shadow-md:        0 4px 12px rgba(13,26,18,0.10), 0 2px 6px rgba(13,26,18,0.06);
-  --shadow-lg:        0 12px 32px rgba(13,26,18,0.12), 0 4px 12px rgba(13,26,18,0.08);
-  --shadow-primary:   0 4px 20px rgba(26,94,58,0.22);
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-sm: 0 1px 3px rgba(21,18,43,0.08), 0 1px 2px rgba(21,18,43,0.04);
+  --shadow-md: 0 4px 12px rgba(21,18,43,0.10), 0 2px 6px rgba(21,18,43,0.06);
+  --shadow-lg: 0 12px 32px rgba(21,18,43,0.12), 0 4px 12px rgba(21,18,43,0.08);
+  --shadow-primary: 0 4px 20px rgba(75,43,238,0.22);
 }
-
-/* ── Dark mode overrides ────────────────────────────────────────────────── */
 .dark {
-  --color-bg:            #0C1810;
-  --color-surface:       #122018;
-  --color-surface-2:     #1A2E20;
-  --color-border:        #2A4035;
-  --color-border-soft:   #223530;
-  --color-text-primary:  #E2F0E8;
-  --color-text-secondary:#7A9080;
-  --color-primary-light: rgba(26,94,58,0.18);
-  --color-primary-muted: rgba(26,94,58,0.28);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
 }
@@ -162,8 +55,8 @@ body {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.6;
-  color: var(--color-text-primary);
-  background-color: #CBE0D4;
+  color: var(--ink);
+  background-color: var(--page);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -175,7 +68,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: #CBE0D4;
+  background: var(--page);
 }
 
 /* ── Typography utility classes ─────────────────────────────────────────── */
@@ -185,7 +78,7 @@ body {
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  color: var(--color-text-primary);
+  color: var(--ink);
 }
 
 .type-title {
@@ -202,7 +95,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.10em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--ink-muted);
 }
 
 .type-label {
@@ -211,7 +104,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.10em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--ink-muted);
 }
 
 .type-body {
@@ -219,14 +112,14 @@ body {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.65;
-  color: var(--color-text-primary);
+  color: var(--ink);
 }
 
 .type-caption {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 400;
-  color: var(--color-text-secondary);
+  color: var(--ink-muted);
 }
 
 .type-stat {
@@ -234,16 +127,16 @@ body {
   font-size: clamp(28px, 5vw, 40px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--color-text-primary);
+  color: var(--ink);
 }
 
 .type-mono {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--ink-muted);
 }
 
 /* ── Scrollbar ─────────────────────────────────────────────────────────── */
@@ -265,7 +158,7 @@ body {
 
 .events-hscroll {
   scrollbar-width: thin;
-  scrollbar-color: #1A5E3A transparent;
+  scrollbar-color: var(--brand) transparent;
 }
 
 .events-hscroll::-webkit-scrollbar {
@@ -280,12 +173,12 @@ body {
 }
 
 .events-hscroll::-webkit-scrollbar-thumb {
-  background: #1A5E3A;
+  background: var(--brand);
   border-radius: 10px;
 }
 
 .events-hscroll::-webkit-scrollbar-thumb:hover {
-  background: #154B2E;
+  background: var(--brand-strong);
 }
 
 /* ── Animations ─────────────────────────────────────────────────────────── */
@@ -295,13 +188,13 @@ body {
 }
 
 .shimmer {
-  background: linear-gradient(90deg, #DDEEE6 25%, #C8E0D0 50%, #DDEEE6 75%);
+  background: linear-gradient(90deg, #EFEDF5 25%, #E4E2EC 50%, #EFEDF5 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
 .dark .shimmer {
-  background: linear-gradient(90deg, #1A2E20 25%, #223530 50%, #1A2E20 75%);
+  background: linear-gradient(90deg, #1E1A36 25%, #2A2547 50%, #1E1A36 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -313,6 +206,10 @@ body {
 
 .pulse-dot {
   animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot, .shimmer, .confetti-piece { animation: none; }
 }
 
 @keyframes confetti-fall {

@@ -4,11 +4,11 @@ import type { ClubCategory } from '../../data/types'
 const categoryColors: Record<ClubCategory, string> = {
   Media:      'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
   Business:   'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
-  Academic:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+  Academic:   'bg-slate-200 text-slate-800 dark:bg-slate-700/50 dark:text-slate-200',
   Arts:       'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300',
-  Sports:     'bg-[#6E8B5A]/10 text-[#6E8B5A] dark:bg-[#6E8B5A]/20 dark:text-[#6E8B5A]',
-  Community:  'bg-[#E6F4EC] text-[#1A5E3A] dark:bg-[#1A5E3A]/20 dark:text-[#C8E8D4]',
-  Technology: 'bg-[#1A5E3A]/10 text-[#1A5E3A] dark:bg-[#1A5E3A]/20 dark:text-[#1A5E3A]',
+  Sports:     'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+  Community:  'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
+  Technology: 'bg-brand/10 text-brand-text dark:bg-brand/20 dark:text-brand-text',
 }
 
 interface StatusBadgeProps {
@@ -27,8 +27,8 @@ export function StatusBadge({ label, variant = 'category', category, className }
 
   if (variant === 'recruiting') {
     return (
-      <span className={cn(baseClass, 'bg-[#6E8B5A]/10 text-[#6E8B5A] dark:bg-[#6E8B5A]/20', className)}>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#6E8B5A] pulse-dot" />
+      <span className={cn(baseClass, 'bg-signal text-ink-fixed', className)}>
+        <span className="w-1.5 h-1.5 rounded-full bg-ink-fixed pulse-dot" />
         {label}
       </span>
     )
@@ -36,19 +36,19 @@ export function StatusBadge({ label, variant = 'category', category, className }
 
   if (variant === 'closed') {
     return (
-      <span className={cn(baseClass, 'bg-[#C75A6B]/10 text-[#C75A6B] dark:bg-[#C75A6B]/20', className)}>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#C75A6B]" />
+      <span className={cn(baseClass, 'bg-danger/10 text-danger dark:bg-danger/20', className)}>
+        <span className="w-1.5 h-1.5 rounded-full bg-danger" />
         {label}
       </span>
     )
   }
 
   if (variant === 'success') {
-    return <span className={cn(baseClass, 'bg-[#6E8B5A]/10 text-[#6E8B5A]', className)}>{label}</span>
+    return <span className={cn(baseClass, 'bg-success/10 text-success', className)}>{label}</span>
   }
 
   if (variant === 'warning') {
-    return <span className={cn(baseClass, 'bg-[#C99B2E]/10 text-[#C99B2E]', className)}>{label}</span>
+    return <span className={cn(baseClass, 'bg-signal-tint text-ink', className)}>{label}</span>
   }
 
   return <span className={cn(baseClass, className)}>{label}</span>

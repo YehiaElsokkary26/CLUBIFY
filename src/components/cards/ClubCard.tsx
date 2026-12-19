@@ -22,14 +22,14 @@ const CATEGORY_EMOJI: Record<string, string> = {
 
 const CATEGORY_GRADIENT: Record<string, string> = {
   Technology: 'from-[#1A3A5C] to-[#2A5E70]',
-  Sports: 'from-[#1A5E3A] to-[#2E7D52]',
+  Sports: 'from-[#226B45] to-[#2E7D52]',
   Academic: 'from-[#4A3870] to-[#7B6EBC]',
   Community: 'from-[#2A5E70] to-[#3A7CB8]',
   Media: 'from-[#5C2A3A] to-[#D63B52]',
   Arts: 'from-[#7B6EBC] to-[#4A3870]',
   Music: 'from-[#E05030] to-[#C09A28]',
-  Engineering: 'from-[#263028] to-[#1A5E3A]',
-  Business: 'from-[#1A3A5C] to-[#263028]',
+  Engineering: 'from-border to-brand',
+  Business: 'from-[#1A3A5C] to-border',
 }
 
 export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: ClubCardProps) {
@@ -38,7 +38,7 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
   const { toast } = useToast()
 
   const emoji = CATEGORY_EMOJI[club.category] ?? '🎓'
-  const gradient = CATEGORY_GRADIENT[club.category] ?? 'from-[#1A5E3A] to-[#2E7D52]'
+  const gradient = CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'
 
   const handleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -57,9 +57,9 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
       className={cn(
         'rounded-2xl overflow-hidden cursor-pointer border',
         isDark
-          ? 'bg-[#23323F] border-[#2d3d4a]'
-          : 'bg-[#FFFFFF] border-[#C8E0D0]',
-        'shadow-[0_1px_3px_rgba(30,27,22,0.08)] hover:shadow-[0_4px_12px_rgba(30,27,22,0.10)] transition-shadow duration-200'
+          ? 'bg-surface border-surface-2'
+          : 'bg-[#FFFFFF] border-border',
+        'shadow-[0_1px_3px_rgba(21,18,43,0.08)] hover:shadow-[0_4px_12px_rgba(21,18,43,0.10)] transition-shadow duration-200'
       )}
     >
       {/* Cover — gradient + emoji */}
@@ -86,7 +86,7 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
         {club.isRecruiting && (
           <div className="absolute bottom-2 left-2">
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/30 backdrop-blur-sm text-white text-[10px] font-bold font-body">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] pulse-dot" />
+              <span className="w-1.5 h-1.5 rounded-full bg-signal pulse-dot" />
               Recruiting
             </span>
           </div>
@@ -96,14 +96,14 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
       {/* Emoji icon + info */}
       <div className="p-3">
         <div className="flex items-start gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#E6F4EC] flex items-center justify-center flex-shrink-0 text-lg">
+          <div className="w-9 h-9 rounded-xl bg-brand-tint flex items-center justify-center flex-shrink-0 text-lg">
             {emoji}
           </div>
           <div className="flex-1 min-w-0">
             <h3
               className={cn(
                 'text-sm font-bold leading-tight truncate font-display tracking-wide',
-                isDark ? 'text-white' : 'text-[#0D1A12]'
+                isDark ? 'text-white' : 'text-ink'
               )}
             >
               {club.name}
@@ -115,8 +115,8 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
         </div>
 
         <div className="flex items-center gap-1 mt-2.5">
-          <Users size={12} className="text-[#9AB0A0]" />
-          <span className={cn('text-xs font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+          <Users size={12} className="text-ink-subtle" />
+          <span className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
             {club.memberCount.toLocaleString()} members
           </span>
         </div>

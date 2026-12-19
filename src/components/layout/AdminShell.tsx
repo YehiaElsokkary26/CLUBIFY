@@ -8,7 +8,7 @@ export function AdminShell() {
   return (
     <div
       className="relative flex flex-col h-full min-h-[844px]"
-      style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}
+      style={{ background: 'var(--background)' }}
     >
       <div className="flex-1 overflow-hidden">
         <Outlet />

@@ -1,0 +1,71 @@
+/* CLUBIFY — generated from the design system tokens.json (light on :root, dark on .dark). */
+/* App-only extensions are listed at the end of each block. */
+/* Fonts from the design system (SIL Open Font License), served from /public/fonts. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --brand: #4B2BEE;
+  --brand-strong: #3A1ED0;
+  --brand-text: #4B2BEE;
+  --brand-tint: #DCD5FF;
+  --accent: #C8F23A;
+  --signal: #FF7A2F;
+  --signal-tint: #FFE4D4;
+  --ink: #15122B;
+  --ink-muted: #4A4660;
+  --ink-fixed: #15122B;
+  --on-brand: #FFFFFF;
+  --background: #F6F5F0;
+  --surface: #FFFFFF;
+  --border: #E4E2EC;
+  --success: #1E7A44;
+  --danger: #C42B2B;
+  --ink-subtle: #6B6785; /* app: Placeholders, inactive icons, tertiary meta. */
+  --surface-2: #EFEDF5; /* app: Inputs, inactive chips, quiet fills inside cards. */
+  --border-strong: #CFCBDD; /* app: Input outlines and dividers that need more weight. */
+  --accent-tint: #EEFBC4; /* app: Soft lime ground for your clubs and joined rows. Text on it uses ink. */
+  --page: #E7E5EF; /* app: Behind the phone frame on desktop. */
+  --shadow-card: 0 1px 2px rgba(21,18,43,0.06), 0 8px 24px rgba(21,18,43,0.08);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --font-display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+.dark {
+  --brand: #6A4FFF;
+  --brand-strong: #7F68FF;
+  --brand-text: #9D8CFF;
+  --brand-tint: #2A2266;
+  --accent: #C8F23A;
+  --signal: #FF8A45;
+  --signal-tint: #4A2614;
+  --ink: #F4F2FF;
+  --ink-muted: #BDB8D6;
+  --ink-fixed: #15122B;
+  --on-brand: #FFFFFF;
+  --background: #0F0D1F;
+  --surface: #1E1A36;
+  --border: #332D55;
+  --success: #5EE08F;
+  --danger: #FF7A7A;
+  --ink-subtle: #9D97BC;
+  --surface-2: #2A2547;
+  --border-strong: #4A4373;
+  --accent-tint: #2E3A10;
+  --page: #07060F;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+  color-scheme: dark;
+}

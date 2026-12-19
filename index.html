@@ -3,28 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#4B2BEE" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clubify — GUC Student Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      /* Paint the page colour before the app's CSS loads (matches --page in src/styles/tokens.css). */
       *, *::before, *::after { box-sizing: border-box; }
-      :root {
-        --font-display: 'Plus Jakarta Sans', sans-serif;
-        --font-body:    'Plus Jakarta Sans', sans-serif;
-        --font-mono:    'Plus Jakarta Sans', sans-serif;
-        --color-primary:  #1A5E3A;
-        --color-bg:       #F4FBF6;
-        --color-surface:  #FFFFFF;
-        --color-ink:      #0D1A12;
-      }
-      html, body {
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        background-color: #CBE0D4;
-        margin: 0; padding: 0;
-      }
-      #root { background: #CBE0D4; min-height: 100vh; }
+      html, body { margin: 0; padding: 0; background-color: #E7E5EF; }
+      #root { min-height: 100vh; }
     </style>
   </head>
   <body>
