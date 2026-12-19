@@ -7,8 +7,8 @@ const categoryColors: Record<ClubCategory, string> = {
   Academic:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
   Arts:       'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300',
   Sports:     'bg-[#6E8B5A]/10 text-[#6E8B5A] dark:bg-[#6E8B5A]/20 dark:text-[#6E8B5A]',
-  Community:  'bg-[#E6F4EC] text-[#1A5E3A] dark:bg-[#1A5E3A]/20 dark:text-[#C8E8D4]',
-  Technology: 'bg-[#1A5E3A]/10 text-[#1A5E3A] dark:bg-[#1A5E3A]/20 dark:text-[#1A5E3A]',
+  Community:  'bg-[#FFEDE0] text-[#C2410C] dark:bg-[#EA580C]/20 dark:text-[#FED7BF]',
+  Technology: 'bg-[#EA580C]/10 text-[#C2410C] dark:bg-[#EA580C]/20 dark:text-[#C2410C]',
 }
 
 interface StatusBadgeProps {

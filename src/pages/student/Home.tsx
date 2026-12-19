@@ -51,9 +51,9 @@ export function Home() {
     : adminAnnouncements
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
       {/* Top bar */}
-      <div className={cn('sticky top-0 z-20 px-5 pt-12 pb-3', isDark ? 'bg-[#0D1A12]' : 'bg-[#F4FBF6]')}>
+      <div className={cn('sticky top-0 z-20 px-5 pt-12 pb-3', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
@@ -62,19 +62,19 @@ export function Home() {
               className="w-10 h-10 rounded-full object-cover"
             />
             <div>
-              <p className={cn('text-xs font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Good {getTimeOfDay()},</p>
-              <p className={cn('text-base font-bold font-body', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+              <p className={cn('text-xs font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Good {getTimeOfDay()},</p>
+              <p className={cn('text-base font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>
                 {user?.nickname || user?.name?.split(' ')[0] || 'Guest'} 👋
               </p>
             </div>
           </div>
           <button
             onClick={() => navigate('/student/notifications')}
-            className={cn('relative w-10 h-10 rounded-full flex items-center justify-center', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}
+            className={cn('relative w-10 h-10 rounded-full flex items-center justify-center', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}
           >
-            <Bell size={20} className={isDark ? 'text-white' : 'text-[#0D1A12]'} />
+            <Bell size={20} className={isDark ? 'text-white' : 'text-[#1C120D]'} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#1A5E3A] text-white text-[10px] font-bold font-body flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#EA580C] text-white text-[10px] font-bold font-body flex items-center justify-center">
                 {unreadCount}
               </span>
             )}
@@ -88,18 +88,18 @@ export function Home() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className={cn('rounded-2xl p-4', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}
+            className={cn('rounded-2xl p-4', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className={cn('text-xs font-semibold font-body', isDark ? 'text-[#C0D4C8]' : 'text-[#5C5650]')}>Complete your profile</span>
-              <span className="text-xs font-bold font-body text-[#1A5E3A]">{user.profileCompletion}%</span>
+              <span className={cn('text-xs font-semibold font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>Complete your profile</span>
+              <span className="text-xs font-bold font-body text-[#C2410C]">{user.profileCompletion}%</span>
             </div>
-            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#2d3d4a]' : 'bg-[#EEF7F2]')}>
+            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#362A22]' : 'bg-[#FBF0E8]')}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${user.profileCompletion}%` }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="h-full rounded-full bg-[#1A5E3A]"
+                className="h-full rounded-full bg-[#EA580C]"
               />
             </div>
           </motion.div>
@@ -128,34 +128,34 @@ export function Home() {
 
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3">
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#122018]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(13,26,18,0.08)' }}>
-            <p className="text-3xl font-black font-display text-[#1A5E3A] leading-none">{user?.joinedClubs?.length ?? 0}</p>
-            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Clubs Joined</p>
+          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#22170F]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}>
+            <p className="text-3xl font-black font-display text-[#C2410C] leading-none">{user?.joinedClubs?.length ?? 0}</p>
+            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>Clubs Joined</p>
           </div>
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#122018]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(13,26,18,0.08)' }}>
+          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#22170F]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}>
             <p className="text-3xl font-black font-display leading-none" style={{ color: '#FF5230' }}>{user?.attendedSessions ?? 0}</p>
-            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Events Attended</p>
+            <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>Events Attended</p>
           </div>
         </div>
 
         {/* Club Spotlight — compact card */}
         <div>
-          <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-2 font-body', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>Club Spotlight</p>
+          <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-2 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>Club Spotlight</p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate(`/student/clubs/${cotw.slug}`)}
-            className={cn('rounded-2xl p-4 flex items-center gap-3 cursor-pointer border', isDark ? 'bg-[#122018] border-[#2A4035]' : 'bg-[#FFFFFF] border-[#C8E0D0]')}
-            style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(13,26,18,0.08)' }}
+            className={cn('rounded-2xl p-4 flex items-center gap-3 cursor-pointer border', isDark ? 'bg-[#22170F] border-[#3F2D22]' : 'bg-[#FFFFFF] border-[#F0D8C8]')}
+            style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}
           >
-            <div className="w-12 h-12 rounded-xl bg-[#E6F4EC] flex items-center justify-center flex-shrink-0 text-2xl">
+            <div className="w-12 h-12 rounded-xl bg-[#FFEDE0] flex items-center justify-center flex-shrink-0 text-2xl">
               {categoryEmoji(cotw.category)}
             </div>
             <div className="flex-1 min-w-0">
-              <p className={cn('text-sm font-bold font-body leading-tight', isDark ? 'text-white' : 'text-[#0D1A12]')}>{cotw.name}</p>
-              <p className={cn('text-[11px] font-body mt-0.5', isDark ? 'text-[#7A9080]' : 'text-[#6A7870]')}>
+              <p className={cn('text-sm font-bold font-body leading-tight', isDark ? 'text-white' : 'text-[#1C120D]')}>{cotw.name}</p>
+              <p className={cn('text-[11px] font-body mt-0.5', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>
                 {cotw.memberCount} members{cotw.committees.length > 0 ? ` · ${cotw.committees.length} committees` : ''}
               </p>
               {cotw.isRecruiting && (
@@ -164,24 +164,24 @@ export function Home() {
                 </span>
               )}
             </div>
-            <ChevronRight size={16} className={isDark ? 'text-[#7A9080]' : 'text-[#9AB0A0]'} />
+            <ChevronRight size={16} className={isDark ? 'text-[#8C7B70]' : 'text-[#A8978B]'} />
           </motion.div>
         </div>
 
         {/* Upcoming Events */}
         <div>
           {/* Date header — styled like the image */}
-          <div className={cn('rounded-2xl p-4 mb-3', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}>
+          <div className={cn('rounded-2xl p-4 mb-3', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
             <div className="flex items-start justify-between">
               <div>
-                <p className={cn('text-[11px] font-semibold uppercase tracking-widest font-mono mb-0.5', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+                <p className={cn('text-[11px] font-semibold uppercase tracking-widest font-mono mb-0.5', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
                   {new Date().toLocaleDateString('en-US', { weekday: 'long' })}
                 </p>
                 <div className="flex items-baseline gap-3">
-                  <span className={cn('text-5xl font-black font-display leading-none', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+                  <span className={cn('text-5xl font-black font-display leading-none', isDark ? 'text-white' : 'text-[#1C120D]')}>
                     {new Date().getDate()}
                   </span>
-                  <span className={cn('text-base font-bold font-display uppercase tracking-wide', isDark ? 'text-white/60' : 'text-[#6A7870]')}>
+                  <span className={cn('text-base font-bold font-display uppercase tracking-wide', isDark ? 'text-white/60' : 'text-[#7A6B61]')}>
                     {new Date().toLocaleDateString('en-US', { month: 'long' })}
                   </span>
                 </div>
@@ -190,11 +190,11 @@ export function Home() {
                 <motion.button
                   whileTap={{ scale: 0.95 }}
                   onClick={handleRefresh}
-                  className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-[#2d3d4a]' : 'bg-[#EEF7F2]')}
+                  className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-[#362A22]' : 'bg-[#FBF0E8]')}
                 >
-                  <RefreshCw size={13} className={cn(isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]', refreshing && 'animate-spin')} />
+                  <RefreshCw size={13} className={cn(isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]', refreshing && 'animate-spin')} />
                 </motion.button>
-                <div className={cn('w-8 h-8 rounded-full flex items-center justify-center bg-[#7B2D33]')}>
+                <div className={cn('w-8 h-8 rounded-full flex items-center justify-center bg-[#EA580C]')}>
                   <Plus size={14} className="text-white" />
                 </div>
               </div>
@@ -208,8 +208,8 @@ export function Home() {
                   className={cn(
                     'px-3 py-1 rounded-full text-[11px] font-bold font-body',
                     i === 0
-                      ? isDark ? 'bg-white text-[#0D1A12]' : 'bg-[#0D1A12] text-white'
-                      : isDark ? 'bg-[#2d3d4a] text-[#9AB0A0]' : 'bg-[#EEF7F2] text-[#5C5650]'
+                      ? isDark ? 'bg-white text-[#1C120D]' : 'bg-[#1C120D] text-white'
+                      : isDark ? 'bg-[#362A22] text-[#A8978B]' : 'bg-[#FBF0E8] text-[#5C5650]'
                   )}
                 >
                   {f}
@@ -234,30 +234,30 @@ export function Home() {
 
         {/* Highlights — clubs with upcoming events */}
         <div>
-          <h2 className={cn('text-base font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#0D1A12]')}>Highlights</h2>
+          <h2 className={cn('text-base font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#1C120D]')}>Highlights</h2>
           <div className="grid grid-cols-2 gap-2">
             {highlights.map(({ club, event }) => (
               <motion.div
                 key={club.id}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => navigate(`/student/clubs/${club.slug}`)}
-                className={cn('rounded-2xl p-3 cursor-pointer', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}
+                className={cn('rounded-2xl p-3 cursor-pointer', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: 'linear-gradient(135deg,#1A5E3A,#154B2E)' }}>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: 'linear-gradient(135deg,#EA580C,#C2410C)' }}>
                     {categoryEmoji(club.category)}
                   </div>
-                  <p className={cn('text-xs font-bold leading-tight line-clamp-2 flex-1 font-body', isDark ? 'text-white' : 'text-[#0D1A12]')}>
+                  <p className={cn('text-xs font-bold leading-tight line-clamp-2 flex-1 font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>
                     {club.name.replace('GUC ', '')}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Calendar size={10} className="text-[#1A5E3A] flex-shrink-0" />
-                  <p className={cn('text-[10px] line-clamp-1 font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+                  <Calendar size={10} className="text-[#C2410C] flex-shrink-0" />
+                  <p className={cn('text-[10px] line-clamp-1 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
                     {event.title}
                   </p>
                 </div>
-                <p className="text-[10px] text-[#1A5E3A] font-semibold font-body mt-1">{formatDateShort(event.date)}</p>
+                <p className="text-[10px] text-[#C2410C] font-semibold font-body mt-1">{formatDateShort(event.date)}</p>
               </motion.div>
             ))}
           </div>
@@ -265,14 +265,14 @@ export function Home() {
 
         {/* Members of the Month — carousel */}
         <div>
-          <h2 className={cn('text-base font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#0D1A12]')}>Members of the Month</h2>
+          <h2 className={cn('text-base font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#1C120D]')}>Members of the Month</h2>
           <div className="flex gap-3 overflow-x-auto pb-2 events-hscroll">
             {membersOfMonth.map(({ club, member }) => (
               <motion.div
                 key={club.id}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => navigate(`/student/clubs/${club.slug}`)}
-                className={cn('flex-shrink-0 w-44 rounded-2xl p-3 cursor-pointer', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF] shadow-sm')}
+                className={cn('flex-shrink-0 w-44 rounded-2xl p-3 cursor-pointer', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}
               >
                 <div className="flex items-center gap-2 mb-2">
                   <div className="relative">
@@ -282,16 +282,16 @@ export function Home() {
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className={cn('text-xs font-bold leading-tight font-body', isDark ? 'text-white' : 'text-[#0D1A12]')}>{member.name}</p>
-                    <p className={cn('text-[10px] leading-tight mt-0.5 font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{member.role}</p>
+                    <p className={cn('text-xs font-bold leading-tight font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{member.name}</p>
+                    <p className={cn('text-[10px] leading-tight mt-0.5 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{member.role}</p>
                   </div>
                 </div>
-                <p className={cn('text-[10px] italic line-clamp-2 mb-1.5 font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>"{member.quote}"</p>
+                <p className={cn('text-[10px] italic line-clamp-2 mb-1.5 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>"{member.quote}"</p>
                 <div className="flex items-center gap-1.5">
-                  <div className="w-4 h-4 rounded-md flex items-center justify-center text-[10px] flex-shrink-0" style={{ background: 'linear-gradient(135deg,#1A5E3A,#154B2E)' }}>
+                  <div className="w-4 h-4 rounded-md flex items-center justify-center text-[10px] flex-shrink-0" style={{ background: 'linear-gradient(135deg,#EA580C,#C2410C)' }}>
                     {categoryEmoji(club.category)}
                   </div>
-                  <p className="text-[10px] font-semibold text-[#1A5E3A] font-body line-clamp-1">{club.name.replace('GUC ', '')}</p>
+                  <p className="text-[10px] font-semibold text-[#C2410C] font-body line-clamp-1">{club.name.replace('GUC ', '')}</p>
                 </div>
               </motion.div>
             ))}
@@ -300,7 +300,7 @@ export function Home() {
 
         {/* Campus Feed */}
         <div>
-          <h2 className={cn('text-base font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#0D1A12]')}>Campus Feed</h2>
+          <h2 className={cn('text-base font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#1C120D]')}>Campus Feed</h2>
 
           <div className="flex gap-2 mb-3">
             {(['All', 'My Clubs', 'Announcements'] as const).map((f) => (
@@ -309,7 +309,7 @@ export function Home() {
                 onClick={() => setFeedFilter(f)}
                 className={cn(
                   'px-3 py-1.5 rounded-full text-xs font-semibold font-body transition-all',
-                  feedFilter === f ? 'bg-[#1A5E3A] text-white' : isDark ? 'bg-[#23323F] text-[#9AB0A0]' : 'bg-[#FFFFFF] text-[#6A7870] shadow-sm'
+                  feedFilter === f ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
                 )}
               >
                 {f}
@@ -329,32 +329,32 @@ export function Home() {
                     transition={{ delay: i * 0.08 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => club && navigate(`/student/clubs/${club.slug}`)}
-                    className={cn('rounded-2xl p-4 shadow-sm cursor-pointer transition-shadow hover:shadow-md', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF]')}
+                    className={cn('rounded-2xl p-4 shadow-sm cursor-pointer transition-shadow hover:shadow-md', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF]')}
                   >
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background: 'linear-gradient(135deg,#1A5E3A,#154B2E)' }}>
+                      <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background: 'linear-gradient(135deg,#EA580C,#C2410C)' }}>
                         {categoryEmoji(club?.category ?? '')}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className={cn('text-xs font-bold font-body truncate', isDark ? 'text-white' : 'text-[#0D1A12]')}>{club?.name}</p>
-                        <p className={cn('text-[10px] font-mono', isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]')}>
+                        <p className={cn('text-xs font-bold font-body truncate', isDark ? 'text-white' : 'text-[#1C120D]')}>{club?.name}</p>
+                        <p className={cn('text-[10px] font-mono', isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]')}>
                           {club?.category} · {new Date(item.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                         </p>
                       </div>
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1A5E3A]/10 text-[#1A5E3A] text-[10px] font-bold font-body flex-shrink-0">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C]/10 text-[#C2410C] text-[10px] font-bold font-body flex-shrink-0">
                         <Zap size={10} />
                         {item.targetAudience}
                       </span>
                     </div>
-                    <h4 className={cn('text-sm font-bold font-body mb-1', isDark ? 'text-white' : 'text-[#0D1A12]')}>{item.title}</h4>
-                    <p className={cn('text-xs leading-relaxed font-body', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>{item.body}</p>
+                    <h4 className={cn('text-sm font-bold font-body mb-1', isDark ? 'text-white' : 'text-[#1C120D]')}>{item.title}</h4>
+                    <p className={cn('text-xs leading-relaxed font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{item.body}</p>
                     {item.imageUrl && (
                       <img src={item.imageUrl} alt="post" className="w-full h-36 object-cover rounded-xl mt-3" loading="lazy" />
                     )}
                   </motion.div>
                 )
               }) : (
-                <div className={cn('text-center py-8 text-sm font-body', isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]')}>
+                <div className={cn('text-center py-8 text-sm font-body', isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]')}>
                   {feedFilter === 'My Clubs' ? 'Join clubs to see their posts here' : 'No posts yet'}
                 </div>
               )}

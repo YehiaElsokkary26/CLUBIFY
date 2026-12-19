@@ -36,7 +36,7 @@ export function BottomNav({ role }: BottomNavProps) {
         style={{
           background: isDark ? 'rgba(30,27,22,0.95)' : 'rgba(250,246,234,0.95)',
           backdropFilter: 'blur(20px)',
-          borderTop: `1px solid ${isDark ? '#2d3d4a' : '#C8E0D0'}`,
+          borderTop: `1px solid ${isDark ? '#362A22' : '#F0D8C8'}`,
           boxShadow: isDark
             ? '0 -1px 0 rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.4)'
             : '0 -1px 0 rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.12)',
@@ -51,19 +51,19 @@ export function BottomNav({ role }: BottomNavProps) {
               className={cn(
                 'flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition-all duration-200',
                 active
-                  ? 'text-[#1A5E3A] bg-[#E6F4EC]'
-                  : isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]'
+                  ? 'text-[#C2410C] bg-[#FFEDE0]'
+                  : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
               )}
             >
               <Icon
                 size={22}
                 strokeWidth={active ? 2.5 : 1.8}
-                className={active ? 'text-[#1A5E3A]' : ''}
+                className={active ? 'text-[#C2410C]' : ''}
               />
               <span
                 className={cn(
                   'text-[10px] font-semibold tracking-wide font-body',
-                  active ? 'text-[#1A5E3A]' : isDark ? 'text-[#6A7870]' : 'text-[#9AB0A0]'
+                  active ? 'text-[#C2410C]' : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
                 )}
               >
                 {label}

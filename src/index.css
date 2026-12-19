@@ -3,28 +3,28 @@
 /* ── Tailwind v4 theme tokens ─────────────────────────────────────────────── */
 @theme {
   /* Surfaces */
-  --color-bg:            #F4FBF6;
+  --color-bg:            #FFF8F3;
   --color-surface:       #FFFFFF;
-  --color-surface-2:     #EEF7F2;
-  --color-border:        #C8E0D0;
-  --color-border-soft:   #DDEEE6;
+  --color-surface-2:     #FBF0E8;
+  --color-border:        #F0D8C8;
+  --color-border-soft:   #F6E7DD;
 
   /* Dark-mode surface variants */
-  --color-bg-dk:         #0C1810;
-  --color-surface-dk:    #122018;
-  --color-surface-2-dk:  #1A2E20;
-  --color-border-dk:     #2A4035;
+  --color-bg-dk:         #1A110B;
+  --color-surface-dk:    #22170F;
+  --color-surface-2-dk:  #2C1F17;
+  --color-border-dk:     #3F2D22;
 
   /* Text */
-  --color-text-primary:   #0D1A12;
-  --color-text-secondary: #6A7870;
+  --color-text-primary:   #1C120D;
+  --color-text-secondary: #7A6B61;
   --color-text-inverted:  #FFFFFF;
 
-  /* Forest Green — primary brand */
-  --color-primary:       #1A5E3A;
-  --color-primary-dark:  #154B2E;
-  --color-primary-light: #E6F4EC;
-  --color-primary-muted: #C8E8D4;
+  /* Orange — primary brand */
+  --color-primary:       #EA580C;
+  --color-primary-dark:  #C2410C;
+  --color-primary-light: #FFEDE0;
+  --color-primary-muted: #FED7BF;
 
   /* Coral — urgency accent */
   --color-accent:        #FF5230;
@@ -46,7 +46,7 @@
   --color-sage:       #4A8B62;
 
   /* Event-type card colors */
-  --color-event-meeting:     #1A5E3A;
+  --color-event-meeting:     #EA580C;
   --color-event-social:      #E05030;
   --color-event-workshop:    #1A3A5C;
   --color-event-competition: #2A5E70;
@@ -56,12 +56,12 @@
   --color-zinc-50:  #F8FBF9;
   --color-zinc-100: #EEF4F0;
   --color-zinc-200: #DDEAE2;
-  --color-zinc-300: #C0D4C8;
-  --color-zinc-400: #9AB0A0;
-  --color-zinc-500: #6A7870;
+  --color-zinc-300: #E6CDBD;
+  --color-zinc-400: #A8978B;
+  --color-zinc-500: #7A6B61;
   --color-zinc-600: #526058;
   --color-zinc-700: #3A4840;
-  --color-zinc-800: #263028;
+  --color-zinc-800: #33271F;
   --color-zinc-900: #161E18;
 
   /* Typography — Tailwind v4 font utility names */
@@ -74,22 +74,22 @@
 /* ── Design tokens as CSS custom properties ─────────────────────────────── */
 :root {
   /* Surfaces */
-  --color-bg:            #F4FBF6;
+  --color-bg:            #FFF8F3;
   --color-surface:       #FFFFFF;
-  --color-surface-2:     #EEF7F2;
-  --color-border:        #C8E0D0;
-  --color-border-soft:   #DDEEE6;
+  --color-surface-2:     #FBF0E8;
+  --color-border:        #F0D8C8;
+  --color-border-soft:   #F6E7DD;
 
   /* Text */
-  --color-text-primary:   #0D1A12;
-  --color-text-secondary: #6A7870;
+  --color-text-primary:   #1C120D;
+  --color-text-secondary: #7A6B61;
   --color-text-inverted:  #FFFFFF;
 
-  /* Forest Green — primary brand */
-  --color-primary:       #1A5E3A;
-  --color-primary-dark:  #154B2E;
-  --color-primary-light: #E6F4EC;
-  --color-primary-muted: #C8E8D4;
+  /* Orange — primary brand */
+  --color-primary:       #EA580C;
+  --color-primary-dark:  #C2410C;
+  --color-primary-light: #FFEDE0;
+  --color-primary-muted: #FED7BF;
 
   /* Coral — urgency accent */
   --color-accent:        #FF5230;
@@ -112,12 +112,12 @@
   --zinc-50:  #F8FBF9;
   --zinc-100: #EEF4F0;
   --zinc-200: #DDEAE2;
-  --zinc-300: #C0D4C8;
-  --zinc-400: #9AB0A0;
-  --zinc-500: #6A7870;
+  --zinc-300: #E6CDBD;
+  --zinc-400: #A8978B;
+  --zinc-500: #7A6B61;
   --zinc-600: #526058;
   --zinc-700: #3A4840;
-  --zinc-800: #263028;
+  --zinc-800: #33271F;
   --zinc-900: #161E18;
 
   /* Typography */
@@ -132,21 +132,21 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm:        0 1px 3px rgba(13,26,18,0.08), 0 1px 2px rgba(13,26,18,0.04);
-  --shadow-md:        0 4px 12px rgba(13,26,18,0.10), 0 2px 6px rgba(13,26,18,0.06);
-  --shadow-lg:        0 12px 32px rgba(13,26,18,0.12), 0 4px 12px rgba(13,26,18,0.08);
+  --shadow-sm:        0 1px 3px rgba(28,18,13,0.08), 0 1px 2px rgba(28,18,13,0.04);
+  --shadow-md:        0 4px 12px rgba(28,18,13,0.10), 0 2px 6px rgba(28,18,13,0.06);
+  --shadow-lg:        0 12px 32px rgba(28,18,13,0.12), 0 4px 12px rgba(28,18,13,0.08);
   --shadow-primary:   0 4px 20px rgba(26,94,58,0.22);
 }
 
 /* ── Dark mode overrides ────────────────────────────────────────────────── */
 .dark {
-  --color-bg:            #0C1810;
-  --color-surface:       #122018;
-  --color-surface-2:     #1A2E20;
-  --color-border:        #2A4035;
+  --color-bg:            #1A110B;
+  --color-surface:       #22170F;
+  --color-surface-2:     #2C1F17;
+  --color-border:        #3F2D22;
   --color-border-soft:   #223530;
   --color-text-primary:  #E2F0E8;
-  --color-text-secondary:#7A9080;
+  --color-text-secondary:#8C7B70;
   --color-primary-light: rgba(26,94,58,0.18);
   --color-primary-muted: rgba(26,94,58,0.28);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
@@ -163,7 +163,7 @@ body {
   font-size: 15px;
   line-height: 1.6;
   color: var(--color-text-primary);
-  background-color: #CBE0D4;
+  background-color: #F5DCCB;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -175,7 +175,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: #CBE0D4;
+  background: #F5DCCB;
 }
 
 /* ── Typography utility classes ─────────────────────────────────────────── */
@@ -265,7 +265,7 @@ body {
 
 .events-hscroll {
   scrollbar-width: thin;
-  scrollbar-color: #1A5E3A transparent;
+  scrollbar-color: #EA580C transparent;
 }
 
 .events-hscroll::-webkit-scrollbar {
@@ -280,12 +280,12 @@ body {
 }
 
 .events-hscroll::-webkit-scrollbar-thumb {
-  background: #1A5E3A;
+  background: #EA580C;
   border-radius: 10px;
 }
 
 .events-hscroll::-webkit-scrollbar-thumb:hover {
-  background: #154B2E;
+  background: #C2410C;
 }
 
 /* ── Animations ─────────────────────────────────────────────────────────── */
@@ -295,13 +295,13 @@ body {
 }
 
 .shimmer {
-  background: linear-gradient(90deg, #DDEEE6 25%, #C8E0D0 50%, #DDEEE6 75%);
+  background: linear-gradient(90deg, #F6E7DD 25%, #F0D8C8 50%, #F6E7DD 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
 .dark .shimmer {
-  background: linear-gradient(90deg, #1A2E20 25%, #223530 50%, #1A2E20 75%);
+  background: linear-gradient(90deg, #2C1F17 25%, #223530 50%, #2C1F17 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }

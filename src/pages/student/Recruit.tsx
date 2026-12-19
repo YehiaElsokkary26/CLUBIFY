@@ -61,30 +61,30 @@ export function Recruit() {
   }, [search, sort, categoryFilter, today, recruitments])
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
       {/* Header */}
-      <div className={cn('sticky top-0 z-20 pt-12 pb-3 px-5', isDark ? 'bg-[#0D1A12]' : 'bg-[#F4FBF6]')}>
+      <div className={cn('sticky top-0 z-20 pt-12 pb-3 px-5', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
         <div className="flex items-center justify-between mb-1">
-          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-[#0D1A12]')}>Open Recruitments</h1>
-          <span className={cn('px-3 py-1 rounded-full text-xs font-bold', isDark ? 'bg-[#23323F] text-[#C0D4C8]' : 'bg-[#1A5E3A]/10 text-[#1A5E3A]')}>
+          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-[#1C120D]')}>Open Recruitments</h1>
+          <span className={cn('px-3 py-1 rounded-full text-xs font-bold', isDark ? 'bg-[#2A201A] text-[#E6CDBD]' : 'bg-[#EA580C]/10 text-[#C2410C]')}>
             {filtered.length} open
           </span>
         </div>
-        <p className={cn('text-xs mb-4', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+        <p className={cn('text-xs mb-4', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
           Apply now before spots fill up!
         </p>
         <SearchBar value={search} onChange={setSearch} placeholder="Search clubs..." className="mb-3" />
 
         {/* Sort pills */}
         <div className="flex gap-2 mb-2">
-          <span className={cn('text-xs font-semibold self-center', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>Sort:</span>
+          <span className={cn('text-xs font-semibold self-center', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Sort:</span>
           {(['Deadline', 'Spots', 'Category'] as SortOption[]).map((s) => (
             <button
               key={s}
               onClick={() => setSort(s)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
-                sort === s ? 'bg-[#1A5E3A] text-white' : isDark ? 'bg-[#23323F] text-[#9AB0A0]' : 'bg-[#FFFFFF] text-[#6A7870] shadow-sm'
+                sort === s ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
               )}
             >
               {s}
@@ -107,8 +107,8 @@ export function Recruit() {
                 className={cn(
                   'flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
                   categoryFilter === cat
-                    ? 'bg-[#1A5E3A] text-white'
-                    : isDark ? 'bg-[#23323F] text-[#9AB0A0]' : 'bg-[#FFFFFF] text-[#6A7870] shadow-sm'
+                    ? 'bg-[#EA580C] text-white'
+                    : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
                 )}
               >
                 {cat}
@@ -123,7 +123,7 @@ export function Recruit() {
           Array.from({ length: 4 }).map((_, i) => <RecruitmentCardSkeleton key={i} />)
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon={<Users size={28} className="text-[#9AB0A0]" />}
+            icon={<Users size={28} className="text-[#A8978B]" />}
             title={sort === 'Deadline' ? 'No active recruitments' : 'No clubs found'}
             description={
               sort === 'Deadline'

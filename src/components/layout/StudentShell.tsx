@@ -8,7 +8,7 @@ export function StudentShell() {
   return (
     <div
       className="relative flex flex-col h-full min-h-[844px]"
-      style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}
+      style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}
     >
       <div className="flex-1 overflow-hidden">
         <Outlet />
