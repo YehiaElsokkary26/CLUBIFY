@@ -86,7 +86,7 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
         {club.isRecruiting && (
           <div className="absolute bottom-2 left-2">
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/30 backdrop-blur-sm text-white text-[10px] font-bold font-body">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] pulse-dot" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#5CC48C] pulse-dot" />
               Recruiting
             </span>
           </div>

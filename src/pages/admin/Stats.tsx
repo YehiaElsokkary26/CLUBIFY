@@ -38,7 +38,7 @@ export function AdminStats() {
   const funnelData = [
     { stage: 'Applied', count: apps.length, color: '#EA580C' },
     { stage: 'Interviewed', count: interviewed.length + accepted.length, color: '#C99B2E' },
-    { stage: 'Accepted', count: accepted.length, color: '#6E8B5A' },
+    { stage: 'Accepted', count: accepted.length, color: '#1F7A4D' },
   ]
   const funnelMax = Math.max(funnelData[0].count, 1)
 
@@ -85,9 +85,9 @@ export function AdminStats() {
       <div className="px-5 space-y-5">
         {/* Quick stat cards 2x2 */}
         <div className="grid grid-cols-2 gap-3">
-          <StatCard icon={<Users size={20} />} label="Total Members" value={adminClub?.memberCount ?? 0} color="#EA580C" />
+          <StatCard icon={<Users size={20} />} label="Total Members" value={adminClub?.memberCount ?? 0} color="#1F7A4D" />
           <StatCard icon={<TrendingUp size={20} />} label="Total Applications" value={apps.length} sub={`${accepted.length} accepted`} color="#C99B2E" />
-          <StatCard icon={<UserPlus size={20} />} label="Open Recruitments" value={adminClub?.isRecruiting ? 1 : 0} color="#6E8B5A" />
+          <StatCard icon={<UserPlus size={20} />} label="Open Recruitments" value={adminClub?.isRecruiting ? 1 : 0} color="#EA580C" />
           <StatCard icon={<ClipboardList size={20} />} label="Pending Review" value={pending.length} sub={`${interviewed.length} in interview`} color="#7C3AED" />
         </div>
 

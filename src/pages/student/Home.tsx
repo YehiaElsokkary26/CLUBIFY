@@ -92,14 +92,14 @@ export function Home() {
           >
             <div className="flex items-center justify-between mb-2">
               <span className={cn('text-xs font-semibold font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>Complete your profile</span>
-              <span className="text-xs font-bold font-body text-[#C2410C]">{user.profileCompletion}%</span>
+              <span className={cn('text-xs font-bold font-body', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{user.profileCompletion}%</span>
             </div>
-            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#362A22]' : 'bg-[#FBF0E8]')}>
+            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#362A22]' : 'bg-[#E3F2E9]')}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${user.profileCompletion}%` }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="h-full rounded-full bg-[#EA580C]"
+                className="h-full rounded-full bg-[#1F7A4D]"
               />
             </div>
           </motion.div>
@@ -129,7 +129,7 @@ export function Home() {
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3">
           <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#22170F]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}>
-            <p className="text-3xl font-black font-display text-[#C2410C] leading-none">{user?.joinedClubs?.length ?? 0}</p>
+            <p className={cn('text-3xl font-black font-display leading-none', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{user?.joinedClubs?.length ?? 0}</p>
             <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>Clubs Joined</p>
           </div>
           <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#22170F]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}>
@@ -140,17 +140,17 @@ export function Home() {
 
         {/* Club Spotlight — compact card */}
         <div>
-          <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-2 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>Club Spotlight</p>
+          <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-2 font-body', 'text-[#C99B2E]')}>★ Club Spotlight</p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate(`/student/clubs/${cotw.slug}`)}
-            className={cn('rounded-2xl p-4 flex items-center gap-3 cursor-pointer border', isDark ? 'bg-[#22170F] border-[#3F2D22]' : 'bg-[#FFFFFF] border-[#F0D8C8]')}
+            className={cn('rounded-2xl p-4 flex items-center gap-3 cursor-pointer border', isDark ? 'bg-[#22170F] border-[#3F2D22]' : 'bg-[#FFFFFF] border-[#F0D8C8]', 'border-l-4 border-l-[#C99B2E]')}
             style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}
           >
-            <div className="w-12 h-12 rounded-xl bg-[#FFEDE0] flex items-center justify-center flex-shrink-0 text-2xl">
+            <div className={cn('w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl', isDark ? 'bg-[#C99B2E]/20' : 'bg-[#FBF1D9]')}>
               {categoryEmoji(cotw.category)}
             </div>
             <div className="flex-1 min-w-0">

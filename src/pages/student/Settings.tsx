@@ -62,7 +62,7 @@ export function Settings() {
   const Toggle = ({ value, onChange }: { value: boolean; onChange: () => void }) => (
     <button
       onClick={(e) => { e.stopPropagation(); onChange() }}
-      className={cn('w-12 h-6 rounded-full transition-all duration-300 relative', value ? 'bg-[#EA580C]' : isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')}
+      className={cn('w-12 h-6 rounded-full transition-all duration-300 relative', value ? 'bg-[#1F7A4D]' : isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')}
     >
       <motion.div
         animate={{ x: value ? 24 : 2 }}

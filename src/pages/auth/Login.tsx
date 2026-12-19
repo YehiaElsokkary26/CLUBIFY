@@ -52,7 +52,7 @@ export function Login() {
       style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}
     >
       {/* Teal accent line */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#EA580C] to-[#C2410C]" />
+      <div className="h-1 w-full bg-gradient-to-r from-[#EA580C] via-[#C99B2E] to-[#1F7A4D]" />
 
       {/* Hero */}
       <div className="flex-shrink-0 pt-14 pb-8 px-6">
@@ -98,16 +98,16 @@ export function Login() {
         animate={{ opacity: 1, y: 0 }}
         className="px-6 mb-2"
       >
-        <div className={cn('rounded-2xl px-4 py-3 border border-dashed', isDark ? 'bg-[#2A201A] border-[#EA580C]/40' : 'bg-[#EA580C]/5 border-[#EA580C]/30')}>
+        <div className={cn('rounded-2xl px-4 py-3 border border-dashed', isDark ? 'bg-[#2A201A] border-[#2E9E62]/50' : 'bg-[#1F7A4D]/5 border-[#1F7A4D]/30')}>
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] font-display">Demo Account</span>
+            <span className={cn('text-[10px] font-bold uppercase tracking-wider font-display', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>Demo Account</span>
             <button
               type="button"
               onClick={() => {
                 setEmail(mode === 'student' ? 'youssef.mahmoud@guc.edu.eg' : 'sara.ahmed@guc.edu.eg')
                 setPassword('demo1234')
               }}
-              className="text-[10px] font-bold text-[#C2410C] px-2 py-0.5 rounded-full border border-[#EA580C]/40 active:scale-95 transition-transform font-body"
+              className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border active:scale-95 transition-transform font-body', isDark ? 'text-[#5CC48C] border-[#2E9E62]/50' : 'text-[#1F7A4D] border-[#1F7A4D]/40')}
             >
               Autofill
             </button>

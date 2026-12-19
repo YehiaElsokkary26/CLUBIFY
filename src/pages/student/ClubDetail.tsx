@@ -175,7 +175,7 @@ export function ClubDetail() {
           className={cn(
             'px-3 py-2 rounded-xl text-xs font-bold font-body flex items-center gap-1.5 border',
             isFollowing
-              ? isDark ? 'bg-[#EA580C]/20 border-[#EA580C] text-[#4CAF72]' : 'bg-[#FFEDE0] border-[#EA580C] text-[#C2410C]'
+              ? isDark ? 'bg-[#1F7A4D]/20 border-[#2E9E62] text-[#5CC48C]' : 'bg-[#E3F2E9] border-[#1F7A4D] text-[#1F7A4D]'
               : isDark ? 'bg-[#2A201A] border-[#362A22] text-[#E6CDBD]' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#5C5650]'
           )}
         >

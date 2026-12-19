@@ -57,7 +57,7 @@ export function RecruitmentCard({ recruitment, index = 0 }: RecruitmentCardProps
           <div className="mt-3">
             <div className="flex justify-between text-xs mb-1">
               <span className={isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'}>
-                <span className="font-semibold text-[#C2410C]">{recruitment.spotsLeft}</span> spots left
+                <span className={cn('font-semibold', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{recruitment.spotsLeft}</span> spots left
               </span>
               <span className={isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'}>{fillPercent}% filled</span>
             </div>
@@ -67,7 +67,7 @@ export function RecruitmentCard({ recruitment, index = 0 }: RecruitmentCardProps
                 animate={{ width: `${fillPercent}%` }}
                 transition={{ delay: index * 0.08 + 0.3, duration: 0.6 }}
                 className="h-full rounded-full"
-                style={{ background: fillPercent > 80 ? '#C99B2E' : '#EA580C' }}
+                style={{ background: fillPercent > 80 ? '#FF5230' : fillPercent > 50 ? '#C99B2E' : '#1F7A4D' }}
               />
             </div>
           </div>

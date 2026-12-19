@@ -26,6 +26,10 @@
   --color-primary-light: #FFEDE0;
   --color-primary-muted: #FED7BF;
 
+  /* Green — membership, progress, success */
+  --color-secondary:       #1F7A4D;
+  --color-secondary-light: #E3F2E9;
+
   /* Coral — urgency accent */
   --color-accent:        #FF5230;
   --color-accent-light:  #FFEDE9;
@@ -91,6 +95,10 @@
   --color-primary-light: #FFEDE0;
   --color-primary-muted: #FED7BF;
 
+  /* Green — membership, progress, success */
+  --color-secondary:       #1F7A4D;
+  --color-secondary-light: #E3F2E9;
+
   /* Coral — urgency accent */
   --color-accent:        #FF5230;
   --color-accent-light:  #FFEDE9;
@@ -135,7 +143,7 @@
   --shadow-sm:        0 1px 3px rgba(28,18,13,0.08), 0 1px 2px rgba(28,18,13,0.04);
   --shadow-md:        0 4px 12px rgba(28,18,13,0.10), 0 2px 6px rgba(28,18,13,0.06);
   --shadow-lg:        0 12px 32px rgba(28,18,13,0.12), 0 4px 12px rgba(28,18,13,0.08);
-  --shadow-primary:   0 4px 20px rgba(26,94,58,0.22);
+  --shadow-primary:   0 4px 20px rgba(234,88,12,0.22);
 }
 
 /* ── Dark mode overrides ────────────────────────────────────────────────── */
@@ -144,11 +152,12 @@
   --color-surface:       #22170F;
   --color-surface-2:     #2C1F17;
   --color-border:        #3F2D22;
-  --color-border-soft:   #223530;
-  --color-text-primary:  #E2F0E8;
+  --color-border-soft:   #33271F;
+  --color-text-primary:  #F2E8E2;
   --color-text-secondary:#8C7B70;
-  --color-primary-light: rgba(26,94,58,0.18);
-  --color-primary-muted: rgba(26,94,58,0.28);
+  --color-primary-light: rgba(234,88,12,0.18);
+  --color-secondary-light: rgba(31,122,77,0.22);
+  --color-primary-muted: rgba(234,88,12,0.28);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
 }
@@ -301,7 +310,7 @@ body {
 }
 
 .dark .shimmer {
-  background: linear-gradient(90deg, #2C1F17 25%, #223530 50%, #2C1F17 75%);
+  background: linear-gradient(90deg, #2C1F17 25%, #33271F 50%, #2C1F17 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }

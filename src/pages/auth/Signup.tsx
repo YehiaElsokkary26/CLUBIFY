@@ -44,7 +44,7 @@ export function Signup() {
   return (
     <div className="min-h-[844px] flex flex-col" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
       {/* Teal accent line */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#EA580C] to-[#C2410C]" />
+      <div className="h-1 w-full bg-gradient-to-r from-[#EA580C] via-[#C99B2E] to-[#1F7A4D]" />
 
       <div className="flex-shrink-0 pt-14 pb-8 px-6">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center text-center">

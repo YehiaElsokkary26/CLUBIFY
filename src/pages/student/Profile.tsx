@@ -197,14 +197,14 @@ export function Profile() {
           <div className="mt-4">
             <div className="flex justify-between text-xs mb-1">
               <span className={isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'}>Profile completion</span>
-              <span className="font-bold text-[#C2410C]">{user.profileCompletion}%</span>
+              <span className={cn('font-bold', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{user.profileCompletion}%</span>
             </div>
-            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#3A3A3C]' : 'bg-[#FBF0E8]')}>
+            <div className={cn('h-2 rounded-full overflow-hidden', isDark ? 'bg-[#3A3A3C]' : 'bg-[#E3F2E9]')}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${user.profileCompletion}%` }}
                 transition={{ duration: 0.8 }}
-                className="h-full rounded-full bg-[#EA580C]"
+                className="h-full rounded-full bg-[#1F7A4D]"
               />
             </div>
           </div>
@@ -213,7 +213,7 @@ export function Profile() {
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3">
           <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#22170F]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}>
-            <p className="text-3xl font-black font-display text-[#C2410C] leading-none">{user.joinedClubs.length}</p>
+            <p className={cn('text-3xl font-black font-display leading-none', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{user.joinedClubs.length}</p>
             <p className={cn('text-[10px] font-semibold uppercase tracking-widest mt-1 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>Clubs Joined</p>
           </div>
           <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#22170F]' : 'bg-[#FFFFFF]')} style={{ boxShadow: isDark ? 'none' : '0 1px 4px rgba(28,18,13,0.08)' }}>
@@ -231,7 +231,7 @@ export function Profile() {
                 <circle cx="18" cy="18" r="15.9" fill="none" stroke={isDark ? '#3A3A3C' : '#F0EDE8'} strokeWidth="3" />
                 <circle
                   cx="18" cy="18" r="15.9" fill="none"
-                  stroke="#EA580C" strokeWidth="3"
+                  stroke="#1F7A4D" strokeWidth="3"
                   strokeDasharray={`${attendancePercent} 100`}
                   strokeLinecap="round"
                 />
@@ -256,11 +256,11 @@ export function Profile() {
             <p className={cn('text-[10px] font-semibold uppercase tracking-widest mb-3 font-body', isDark ? 'text-[#8C7B70]' : 'text-[#7A6B61]')}>My Clubs</p>
             <div className="flex flex-wrap gap-2">
               {myClubs.map((club) => (
-                <div key={club.id} className="flex items-center gap-1.5 pl-1 pr-3 py-1 rounded-full bg-[#EA580C]/10">
-                  <div className="w-6 h-6 rounded-full bg-[#FED7BF] flex items-center justify-center text-xs flex-shrink-0">
+                <div key={club.id} className="flex items-center gap-1.5 pl-1 pr-3 py-1 rounded-full bg-[#1F7A4D]/10">
+                  <div className="w-6 h-6 rounded-full bg-[#CDEBD9] flex items-center justify-center text-xs flex-shrink-0">
                     {clubEmoji(club.category)}
                   </div>
-                  <span className="text-xs font-semibold text-[#C2410C] font-body">{club.name.replace('GUC ', '')}</span>
+                  <span className={cn('text-xs font-semibold font-body', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{club.name.replace('GUC ', '')}</span>
                 </div>
               ))}
             </div>

@@ -96,7 +96,7 @@ export function Onboarding() {
                   key={s}
                   className={cn(
                     'h-1.5 rounded-full flex-1 transition-all duration-300',
-                    s <= step ? 'bg-[#EA580C]' : isDark ? 'bg-[#362A22]' : 'bg-[#D4D4D8]'
+                    s < step ? 'bg-[#1F7A4D]' : s === step ? 'bg-[#EA580C]' : isDark ? 'bg-[#362A22]' : 'bg-[#D4D4D8]'
                   )}
                 />
               ))}
