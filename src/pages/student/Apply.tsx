@@ -48,8 +48,8 @@ export function Apply() {
 
   if (!club) {
     return (
-      <div className="min-h-[844px] flex items-center justify-center" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
-        <p className={cn('font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Club not found</p>
+      <div className="min-h-[844px] flex items-center justify-center" style={{ background: 'var(--background)' }}>
+        <p className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Club not found</p>
       </div>
     )
   }
@@ -83,7 +83,7 @@ export function Apply() {
   const canNext = (step === 0 && selectedCommittee) || (step === 1 && selectedSlot)
 
   const Confetti = () => {
-    const colors = ['#EA580C', '#C99B2E', '#FFF8F3', '#1C120D', '#FFD700']
+    const colors = ['#4B2BEE', '#C8F23A', '#FF7A2F', '#DCD5FF', '#15122B']
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {Array.from({ length: 20 }).map((_, i) => (
@@ -105,25 +105,25 @@ export function Apply() {
   if (success) {
     return (
       <div className="min-h-[844px] flex flex-col items-center justify-center relative px-6"
-        style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
+        style={{ background: 'var(--background)' }}>
         <Confetti />
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', duration: 0.6 }}
-          className="w-24 h-24 rounded-full bg-[#FFEDE0] flex items-center justify-center mb-6"
+          className="w-24 h-24 rounded-full bg-brand-tint flex items-center justify-center mb-6"
         >
-          <CheckCircle size={48} className="text-[#6E8B5A]" />
+          <CheckCircle size={48} className="text-success" />
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center">
-          <h2 className={cn('text-2xl font-black font-display tracking-wide mb-2', isDark ? 'text-white' : 'text-[#1C120D]')}>You're in the queue!</h2>
-          <p className={cn('text-sm mb-1 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
-            Application submitted to <span className="font-semibold text-[#C2410C]">{club.name}</span>
+          <h2 className={cn('text-2xl font-black font-display tracking-wide mb-2', isDark ? 'text-white' : 'text-ink')}>You're in the queue!</h2>
+          <p className={cn('text-sm mb-1 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
+            Application submitted to <span className="font-semibold text-brand-text">{club.name}</span>
           </p>
-          <p className={cn('text-sm font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
+          <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
             Committee: <span className="font-semibold">{selectedCommittee?.name}</span>
           </p>
-          <p className={cn('text-sm font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
+          <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
             Interview: <span className="font-semibold">{selectedSlot ? slotDate(selectedSlot) : ''} at {selectedSlot ? slotTime(selectedSlot) : ''}</span>
           </p>
         </motion.div>
@@ -133,7 +133,7 @@ export function Apply() {
           transition={{ delay: 0.5 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => navigate('/student/home')}
-          className="mt-8 px-8 py-4 rounded-2xl bg-[#EA580C] text-white font-bold font-body"
+          className="mt-8 px-8 py-4 rounded-2xl bg-brand text-white font-bold font-body"
         >
           Back to Home
         </motion.button>
@@ -142,29 +142,29 @@ export function Apply() {
   }
 
   return (
-    <div className="min-h-[844px] flex flex-col" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
+    <div className="min-h-[844px] flex flex-col" style={{ background: 'var(--background)' }}>
       {/* Header */}
-      <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
-        <button onClick={() => navigate(-1)} className={cn('w-9 h-9 rounded-full flex items-center justify-center mb-4', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
-          <ArrowLeft size={18} className={isDark ? 'text-white' : 'text-[#1C120D]'} />
+      <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-background' : 'bg-background')}>
+        <button onClick={() => navigate(-1)} className={cn('w-9 h-9 rounded-full flex items-center justify-center mb-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+          <ArrowLeft size={18} className={isDark ? 'text-white' : 'text-ink'} />
         </button>
         <div className="flex items-center gap-3 mb-4">
-          <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]', Music: 'from-[#E05030] to-[#C09A28]', Engineering: 'from-[#33271F] to-[#EA580C]', Business: 'from-[#1A3A5C] to-[#33271F]' } as Record<string,string>)[club.category] ?? 'from-[#EA580C] to-[#C2410C]'} flex items-center justify-center`}>
+          <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]', Music: 'from-[#E05030] to-[#C09A28]', Engineering: 'from-border to-brand', Business: 'from-[#1A3A5C] to-border' } as Record<string,string>)[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
             <span className="text-xl select-none">{{ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨', Music: '🎸', Engineering: '⚙️', Business: '💼' }[club.category] ?? '🎓'}</span>
           </div>
           <div>
-            <h1 className={cn('text-lg font-black font-display tracking-wide', isDark ? 'text-white' : 'text-[#1C120D]')}>Apply to {club.name}</h1>
-            <p className={cn('text-xs font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Step {step + 1} of 3 — {stepTitles[step]}</p>
+            <h1 className={cn('text-lg font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Apply to {club.name}</h1>
+            <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Step {step + 1} of 3 — {stepTitles[step]}</p>
           </div>
         </div>
 
         {/* Progress */}
         <div className="flex gap-1.5">
           {[0, 1, 2].map((s) => (
-            <div key={s} className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? '#2A201A' : '#F6E7DD' }}>
+            <div key={s} className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? '#1E1A36' : '#E4E2EC' }}>
               <motion.div
                 animate={{ width: step >= s ? '100%' : '0%' }}
-                className="h-full rounded-full bg-[#EA580C]"
+                className="h-full rounded-full bg-brand"
                 transition={{ duration: 0.3 }}
               />
             </div>
@@ -177,7 +177,7 @@ export function Apply() {
         <AnimatePresence mode="wait">
           {step === 0 && (
             <motion.div key="step0" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
-              <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-[#1C120D]')}>Which committee interests you?</h2>
+              <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Which committee interests you?</h2>
               <div className="space-y-3">
                 {club.committees.map((cm) => (
                   <motion.button
@@ -187,21 +187,21 @@ export function Apply() {
                     className={cn(
                       'w-full p-4 rounded-2xl text-left border-2 transition-all',
                       selectedCommittee?.id === cm.id
-                        ? 'border-[#EA580C] bg-[#EA580C]/5'
-                        : isDark ? 'border-[#362A22] bg-[#2A201A]' : 'border-[#F0D8C8] bg-[#FFFFFF]'
+                        ? 'border-brand bg-brand/5'
+                        : isDark ? 'border-surface-2 bg-surface' : 'border-border bg-[#FFFFFF]'
                     )}
                   >
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <h3 className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{cm.name}</h3>
-                        <p className={cn('text-xs mt-1 leading-relaxed font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{cm.description}</p>
+                        <h3 className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-ink')}>{cm.name}</h3>
+                        <p className={cn('text-xs mt-1 leading-relaxed font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{cm.description}</p>
                         <div className="flex items-center gap-1 mt-2">
-                          <Users size={12} className="text-[#C2410C]" />
-                          <span className="text-xs font-semibold font-body text-[#C2410C]">{cm.spotsAvailable} spots available</span>
+                          <Users size={12} className="text-brand-text" />
+                          <span className="text-xs font-semibold font-body text-brand-text">{cm.spotsAvailable} spots available</span>
                         </div>
                       </div>
                       {selectedCommittee?.id === cm.id && (
-                        <div className="w-5 h-5 rounded-full bg-[#EA580C] flex items-center justify-center flex-shrink-0 ml-3 mt-0.5">
+                        <div className="w-5 h-5 rounded-full bg-brand flex items-center justify-center flex-shrink-0 ml-3 mt-0.5">
                           <Check size={12} className="text-white" />
                         </div>
                       )}
@@ -214,7 +214,7 @@ export function Apply() {
 
           {step === 1 && (
             <motion.div key="step1" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
-              <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-[#1C120D]')}>Choose an interview slot</h2>
+              <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Choose an interview slot</h2>
               <div className="grid grid-cols-2 gap-3">
                 {slots.map((slot) => {
                   const selected = selectedSlot?.id === slot.id
@@ -225,16 +225,16 @@ export function Apply() {
                       onClick={() => setSelectedSlot(slot)}
                       className={cn(
                         'p-3 rounded-2xl border-2 transition-all text-left',
-                        selected ? 'border-[#EA580C] bg-[#EA580C]/5' : isDark ? 'border-[#362A22] bg-[#2A201A]' : 'border-[#F0D8C8] bg-[#FFFFFF]'
+                        selected ? 'border-brand bg-brand/5' : isDark ? 'border-surface-2 bg-surface' : 'border-border bg-[#FFFFFF]'
                       )}
                     >
                       <div className="flex items-center gap-1.5 mb-1">
-                        <Calendar size={12} className={selected ? 'text-[#C2410C]' : 'text-[#A8978B]'} />
-                        <span className={cn('text-[10px] font-mono', selected ? 'text-[#C2410C]' : isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
+                        <Calendar size={12} className={selected ? 'text-brand-text' : 'text-ink-subtle'} />
+                        <span className={cn('text-[10px] font-mono', selected ? 'text-brand-text' : isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
                           {slotDate(slot)}
                         </span>
                       </div>
-                      <p className={cn('text-sm font-bold font-mono', isDark ? 'text-white' : 'text-[#1C120D]')}>{slotTime(slot)}</p>
+                      <p className={cn('text-sm font-bold font-mono', isDark ? 'text-white' : 'text-ink')}>{slotTime(slot)}</p>
                     </motion.button>
                   )
                 })}
@@ -244,35 +244,35 @@ export function Apply() {
 
           {step === 2 && (
             <motion.div key="step2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
-              <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-[#1C120D]')}>Confirm your application</h2>
-              <div className={cn('rounded-2xl p-5 space-y-4', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
+              <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Confirm your application</h2>
+              <div className={cn('rounded-2xl p-5 space-y-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
                 <div className="flex items-center gap-3">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]', Music: 'from-[#E05030] to-[#C09A28]', Engineering: 'from-[#33271F] to-[#EA580C]', Business: 'from-[#1A3A5C] to-[#33271F]' } as Record<string,string>)[club.category] ?? 'from-[#EA580C] to-[#C2410C]'} flex items-center justify-center`}>
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]', Music: 'from-[#E05030] to-[#C09A28]', Engineering: 'from-border to-brand', Business: 'from-[#1A3A5C] to-border' } as Record<string,string>)[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
                     <span className="text-xl select-none">{{ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨', Music: '🎸', Engineering: '⚙️', Business: '💼' }[club.category] ?? '🎓'}</span>
                   </div>
                   <div>
-                    <h3 className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{club.name}</h3>
-                    <p className={cn('text-xs font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{club.category}</p>
+                    <h3 className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-ink')}>{club.name}</h3>
+                    <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{club.category}</p>
                   </div>
                 </div>
-                <div className={cn('border-t pt-4 space-y-3', isDark ? 'border-[#362A22]' : 'border-[#F6E7DD]')}>
+                <div className={cn('border-t pt-4 space-y-3', isDark ? 'border-surface-2' : 'border-border')}>
                   <div className="flex justify-between text-sm">
-                    <span className={cn('font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Committee</span>
-                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{selectedCommittee?.name}</span>
+                    <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committee</span>
+                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{selectedCommittee?.name}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className={cn('font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Interview Date</span>
-                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>
+                    <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Interview Date</span>
+                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>
                       {selectedSlot && new Date(selectedSlot.datetime).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
                     </span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className={cn('font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Interview Time</span>
-                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{selectedSlot ? slotTime(selectedSlot) : ''}</span>
+                    <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Interview Time</span>
+                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{selectedSlot ? slotTime(selectedSlot) : ''}</span>
                   </div>
                 </div>
               </div>
-              <p className={cn('text-xs text-center mt-4 font-body', isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]')}>
+              <p className={cn('text-xs text-center mt-4 font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
                 By submitting, you confirm you'll attend the interview slot.
               </p>
             </motion.div>
@@ -287,7 +287,7 @@ export function Apply() {
             whileTap={{ scale: 0.97 }}
             onClick={() => setStep(step + 1)}
             disabled={!canNext}
-            className="w-full py-4 rounded-2xl bg-[#EA580C] text-white font-bold font-body text-base disabled:opacity-40 flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-brand text-white font-bold font-body text-base disabled:opacity-40 flex items-center justify-center gap-2"
           >
             Next
             <ChevronRight size={18} />
@@ -296,7 +296,7 @@ export function Apply() {
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={handleSubmit}
-            className="w-full py-4 rounded-2xl bg-[#EA580C] text-white font-bold font-body text-base flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-brand text-white font-bold font-body text-base flex items-center justify-center gap-2"
           >
             <CheckCircle size={18} />
             Submit Application

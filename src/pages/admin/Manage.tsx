@@ -30,13 +30,13 @@ function Section({ id, title, expanded, onExpand, children }: {
   const { isDark } = useTheme()
   const open = expanded === id
   return (
-    <div className={cn('rounded-2xl overflow-hidden shadow-sm', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF]')}>
+    <div className={cn('rounded-2xl overflow-hidden shadow-sm', isDark ? 'bg-surface' : 'bg-[#FFFFFF]')}>
       <button
         onClick={() => onExpand(open ? null : id)}
-        className={cn('w-full flex items-center justify-between px-5 py-4', isDark ? 'border-b border-[#362A22]' : open ? 'border-b border-[#F6E7DD]' : '')}
+        className={cn('w-full flex items-center justify-between px-5 py-4', isDark ? 'border-b border-surface-2' : open ? 'border-b border-border' : '')}
       >
-        <span className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{title}</span>
-        {open ? <ChevronUp size={16} className={isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'} /> : <ChevronDown size={16} className={isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'} />}
+        <span className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-ink')}>{title}</span>
+        {open ? <ChevronUp size={16} className={isDark ? 'text-ink-subtle' : 'text-ink-muted'} /> : <ChevronDown size={16} className={isDark ? 'text-ink-subtle' : 'text-ink-muted'} />}
       </button>
       <AnimatePresence>
         {open && (
@@ -58,19 +58,19 @@ function Field({ label, value, onChange, textarea }: { label: string; value: str
   const { isDark } = useTheme()
   return (
     <div>
-      <label className={cn('text-xs font-semibold font-body mb-1 block', isDark ? 'text-[#A8978B]' : 'text-[#5C5650]')}>{label}</label>
+      <label className={cn('text-xs font-semibold font-body mb-1 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{label}</label>
       {textarea ? (
         <textarea
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={3}
-          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border resize-none', isDark ? 'bg-[#362A22] border-[#46372D] text-white' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D]')}
+          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border resize-none', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
         />
       ) : (
         <input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-[#362A22] border-[#46372D] text-white' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D]')}
+          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
         />
       )}
     </div>
@@ -105,10 +105,10 @@ export function AdminManage() {
   const [showEventForm, setShowEventForm] = useState(false)
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
-      <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
-        <h1 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-[#1C120D]')}>Manage Content</h1>
-        <p className={cn('text-xs mt-1 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Editing: {adminClub?.name ?? '—'}</p>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+      <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-background' : 'bg-background')}>
+        <h1 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Manage Content</h1>
+        <p className={cn('text-xs mt-1 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Editing: {adminClub?.name ?? '—'}</p>
       </div>
 
       <div className="px-5 space-y-3">
@@ -131,7 +131,7 @@ export function AdminManage() {
               }
               toast('Club spotlight saved!', 'success')
             }}
-              className="w-full py-3 rounded-xl bg-[#EA580C] text-white text-sm font-bold font-body flex items-center justify-center gap-2">
+              className="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold font-body flex items-center justify-center gap-2">
               <Save size={14} /> Save Changes
             </motion.button>
           </div>
@@ -156,7 +156,7 @@ export function AdminManage() {
               }
               toast('Member of the Month saved!', 'success')
             }}
-              className="w-full py-3 rounded-xl bg-[#EA580C] text-white text-sm font-bold font-body flex items-center justify-center gap-2">
+              className="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold font-body flex items-center justify-center gap-2">
               <Save size={14} /> Save Changes
             </motion.button>
           </div>
@@ -166,12 +166,12 @@ export function AdminManage() {
         <Section id="events" title="📅 Events" expanded={expandedSection} onExpand={setExpandedSection}>
           <div className="space-y-3">
             {events.map((ev) => (
-              <div key={ev.id} className={cn('flex items-center gap-3 p-3 rounded-xl', isDark ? 'bg-[#362A22]' : 'bg-[#FFFFFF]')}>
+              <div key={ev.id} className={cn('flex items-center gap-3 p-3 rounded-xl', isDark ? 'bg-surface-2' : 'bg-[#FFFFFF]')}>
                 <div className="flex-1">
-                  <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{ev.title}</p>
-                  <p className={cn('text-[10px] font-mono', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{ev.date} · {ev.location}</p>
+                  <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-ink')}>{ev.title}</p>
+                  <p className={cn('text-[10px] font-mono', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{ev.date} · {ev.location}</p>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#1F7A4D]/10 text-[#1F7A4D] text-[10px] font-bold font-body">{ev.type}</span>
+                <span className="px-2 py-0.5 rounded-full bg-brand-tint text-ink text-[10px] font-bold font-body">{ev.type}</span>
                 <button
                   onClick={() => {
                     removeEvent(ev.id)
@@ -186,7 +186,7 @@ export function AdminManage() {
             ))}
 
             {showEventForm && (
-              <div className={cn('p-4 rounded-xl space-y-3 border-2 border-[#EA580C]/20', isDark ? 'bg-[#362A22]' : 'bg-[#FFEDE0]/30')}>
+              <div className={cn('p-4 rounded-xl space-y-3 border-2 border-brand/20', isDark ? 'bg-surface-2' : 'bg-brand-tint/30')}>
                 {['title', 'date', 'time', 'location'].map((f) => (
                   <Field
                     key={f}
@@ -200,7 +200,7 @@ export function AdminManage() {
                     <button
                       key={t}
                       onClick={() => setNewEvent((e) => ({ ...e, type: t }))}
-                      className={cn('px-2 py-1 rounded-lg text-xs font-semibold font-body', newEvent.type === t ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61]')}
+                      className={cn('px-2 py-1 rounded-lg text-xs font-semibold font-body', newEvent.type === t ? 'bg-ink text-background' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted')}
                     >
                       {t}
                     </button>
@@ -216,7 +216,7 @@ export function AdminManage() {
                     setShowEventForm(false)
                     toast('Event added!', 'success')
                   }}
-                  className="w-full py-2.5 rounded-xl bg-[#EA580C] text-white text-sm font-bold font-body"
+                  className="w-full py-2.5 rounded-xl bg-brand text-white text-sm font-bold font-body"
                 >
                   Add Event
                 </button>
@@ -225,7 +225,7 @@ export function AdminManage() {
 
             <button
               onClick={() => setShowEventForm(!showEventForm)}
-              className={cn('w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold font-body flex items-center justify-center gap-2', isDark ? 'border-[#362A22] text-[#A8978B]' : 'border-[#E6CDBD] text-[#7A6B61]')}
+              className={cn('w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold font-body flex items-center justify-center gap-2', isDark ? 'border-surface-2 text-ink-subtle' : 'border-border-strong text-ink-muted')}
             >
               {showEventForm ? <><X size={16} /> Cancel</> : <><Plus size={16} /> Add Event</>}
             </button>
@@ -243,14 +243,14 @@ export function AdminManage() {
               { key: 'website', icon: <Globe size={16} />, label: 'Website URL' },
             ] as const).map(({ key, icon, label }) => (
               <div key={key} className="flex items-center gap-2">
-                <div className={cn('w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0', isDark ? 'bg-[#362A22] text-[#E6CDBD]' : 'bg-[#FBF0E8] text-[#7A6B61]')}>
+                <div className={cn('w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0', isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}>
                   {icon}
                 </div>
                 <input
                   value={(socialLinks as Record<string, string>)[key] || ''}
                   onChange={(e) => setSocialLinks((s) => ({ ...s, [key]: e.target.value }))}
                   placeholder={label}
-                  className={cn('flex-1 px-3 py-2.5 rounded-xl text-xs font-body outline-none border', isDark ? 'bg-[#362A22] border-[#46372D] text-white' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D]')}
+                  className={cn('flex-1 px-3 py-2.5 rounded-xl text-xs font-body outline-none border', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
                 />
               </div>
             ))}
@@ -258,7 +258,7 @@ export function AdminManage() {
               if (adminClub) updateClub(adminClub.id, { socialLinks })
               toast('Social links saved!', 'success')
             }}
-              className="w-full py-3 rounded-xl bg-[#EA580C] text-white text-sm font-bold font-body flex items-center justify-center gap-2">
+              className="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold font-body flex items-center justify-center gap-2">
               <Save size={14} /> Save Links
             </motion.button>
           </div>

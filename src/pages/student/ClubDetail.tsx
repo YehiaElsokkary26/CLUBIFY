@@ -29,8 +29,8 @@ const CATEGORY_GRADIENT: Record<string, string> = {
   Media: 'from-[#5C2A3A] to-[#D63B52]',
   Arts: 'from-[#7B6EBC] to-[#4A3870]',
   Music: 'from-[#E05030] to-[#C09A28]',
-  Engineering: 'from-[#33271F] to-[#EA580C]',
-  Business: 'from-[#1A3A5C] to-[#33271F]',
+  Engineering: 'from-border to-brand',
+  Business: 'from-[#1A3A5C] to-border',
 }
 
 export function ClubDetail() {
@@ -64,16 +64,16 @@ export function ClubDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[844px] flex items-center justify-center" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
-        <div className="w-8 h-8 rounded-full border-2 border-[#EA580C] border-t-transparent animate-spin" />
+      <div className="min-h-[844px] flex items-center justify-center" style={{ background: 'var(--background)' }}>
+        <div className="w-8 h-8 rounded-full border-2 border-brand border-t-transparent animate-spin" />
       </div>
     )
   }
 
   if (!club) {
     return (
-      <div className="min-h-[844px] flex items-center justify-center" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
-        <p className={cn('font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Club not found</p>
+      <div className="min-h-[844px] flex items-center justify-center" style={{ background: 'var(--background)' }}>
+        <p className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Club not found</p>
       </div>
     )
   }
@@ -81,10 +81,10 @@ export function ClubDetail() {
   const memberOfMonth = club.members.find((m) => m.isMonthStar)
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
       {/* Cover */}
       <div className="relative h-64 overflow-hidden">
-        <div className={`w-full h-full bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-[#EA580C] to-[#C2410C]'} flex items-center justify-center`}>
+        <div className={`w-full h-full bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
           <span className="text-7xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -107,7 +107,7 @@ export function ClubDetail() {
 
         {/* Logo + name */}
         <div className="absolute bottom-4 left-5 flex items-end gap-3">
-          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-[#EA580C] to-[#C2410C]'} flex items-center justify-center border-2 border-white shadow-lg`}>
+          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center border-2 border-white shadow-lg`}>
               <span className="text-2xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
             </div>
           <div>
@@ -115,8 +115,8 @@ export function ClubDetail() {
             <div className="flex items-center gap-2 mt-1">
               <StatusBadge label={club.category} variant="category" category={club.category} />
               {club.isRecruiting
-                ? <StatusBadge label="Recruiting Now 🟢" variant="recruiting" />
-                : <StatusBadge label="Closed 🔴" variant="closed" />
+                ? <StatusBadge label="Recruiting now" variant="recruiting" />
+                : <StatusBadge label="Closed" variant="closed" />
               }
             </div>
           </div>
@@ -124,30 +124,30 @@ export function ClubDetail() {
       </div>
 
       {/* Stats row */}
-      <div className={cn('px-5 py-4 flex items-center justify-between border-b', isDark ? 'bg-[#2A201A] border-[#362A22]' : 'bg-[#FFFFFF] border-[#F6E7DD]')}>
+      <div className={cn('px-5 py-4 flex items-center justify-between border-b', isDark ? 'bg-surface border-surface-2' : 'bg-[#FFFFFF] border-border')}>
         <div className="text-center">
-          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-[#1C120D]')}>{club.memberCount}</p>
-          <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Members</p>
+          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.memberCount}</p>
+          <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Members</p>
         </div>
-        <div className={cn('w-px h-8', isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')} />
+        <div className={cn('w-px h-8', isDark ? 'bg-surface-2' : 'bg-border')} />
         <div className="text-center">
-          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-[#1C120D]')}>{club.events.length}</p>
-          <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Events</p>
+          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.events.length}</p>
+          <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Events</p>
         </div>
-        <div className={cn('w-px h-8', isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')} />
+        <div className={cn('w-px h-8', isDark ? 'bg-surface-2' : 'bg-border')} />
         <div className="text-center">
-          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-[#1C120D]')}>{club.founded}</p>
-          <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Founded</p>
+          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.founded}</p>
+          <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Founded</p>
         </div>
-        <div className={cn('w-px h-8', isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')} />
+        <div className={cn('w-px h-8', isDark ? 'bg-surface-2' : 'bg-border')} />
         <div className="text-center">
-          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-[#1C120D]')}>{club.members.length}</p>
-          <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Committee</p>
+          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.members.length}</p>
+          <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committee</p>
         </div>
       </div>
 
       {/* Social links */}
-      <div className={cn('px-5 py-3 flex items-center gap-3 border-b', isDark ? 'bg-[#2A201A] border-[#362A22]' : 'bg-[#FFFFFF] border-[#F6E7DD]')}>
+      <div className={cn('px-5 py-3 flex items-center gap-3 border-b', isDark ? 'bg-surface border-surface-2' : 'bg-[#FFFFFF] border-border')}>
         {club.socialLinks.instagram && (
           <a href={club.socialLinks.instagram} className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
             <InstagramIcon size={16} className="text-white" />
@@ -164,8 +164,8 @@ export function ClubDetail() {
           </a>
         )}
         {club.socialLinks.website && (
-          <a href={club.socialLinks.website} className={cn('w-9 h-9 rounded-xl flex items-center justify-center', isDark ? 'bg-[#362A22]' : 'bg-[#FBF0E8]')}>
-            <Globe size={16} className={isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]'} />
+          <a href={club.socialLinks.website} className={cn('w-9 h-9 rounded-xl flex items-center justify-center', isDark ? 'bg-surface-2' : 'bg-surface-2')}>
+            <Globe size={16} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
           </a>
         )}
         <div className="flex-1" />
@@ -175,8 +175,8 @@ export function ClubDetail() {
           className={cn(
             'px-3 py-2 rounded-xl text-xs font-bold font-body flex items-center gap-1.5 border',
             isFollowing
-              ? isDark ? 'bg-[#1F7A4D]/20 border-[#2E9E62] text-[#5CC48C]' : 'bg-[#E3F2E9] border-[#1F7A4D] text-[#1F7A4D]'
-              : isDark ? 'bg-[#2A201A] border-[#362A22] text-[#E6CDBD]' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#5C5650]'
+              ? 'bg-brand-tint border-brand-tint text-ink'
+              : 'bg-accent border-accent text-ink-fixed'
           )}
         >
           {isFollowing ? <UserCheck size={13} /> : <UserPlus size={13} />}
@@ -186,7 +186,7 @@ export function ClubDetail() {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => navigate(`/student/apply/${club.id}`)}
-            className="px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold font-body flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold font-body flex items-center gap-1.5"
           >
             Apply Now
             <ChevronRight size={14} />
@@ -195,14 +195,14 @@ export function ClubDetail() {
       </div>
 
       {/* Tab bar */}
-      <div className={cn('flex px-5 pt-4 pb-0 gap-1', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
+      <div className={cn('flex px-5 pt-4 pb-0 gap-1', isDark ? 'bg-background' : 'bg-background')}>
         {(['About', 'Events', 'Members'] as Tab[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={cn(
               'flex-1 py-2.5 rounded-xl text-sm font-semibold font-body transition-all',
-              activeTab === tab ? 'bg-[#1F7A4D] text-white shadow-sm' : isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'
+              activeTab === tab ? 'bg-brand text-white shadow-sm' : isDark ? 'text-ink-subtle' : 'text-ink-muted'
             )}
           >
             {tab}
@@ -215,21 +215,21 @@ export function ClubDetail() {
         {activeTab === 'About' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
             <div>
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>About</h3>
-              <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>{club.description}</p>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>About</h3>
+              <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>{club.description}</p>
             </div>
             <div>
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Our Mission</h3>
-              <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>{club.mission}</p>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Our Mission</h3>
+              <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>{club.mission}</p>
             </div>
             <div>
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Who Should Join?</h3>
-              <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>{club.whoShouldJoin}</p>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Who Should Join?</h3>
+              <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>{club.whoShouldJoin}</p>
             </div>
             <div>
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Contact</h3>
-              <div className={cn('flex items-center gap-2 text-sm font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>
-                <Mail size={14} className="text-[#1F7A4D]" />
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Contact</h3>
+              <div className={cn('flex items-center gap-2 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
+                <Mail size={14} className="text-brand-text" />
                 {club.contactEmail}
               </div>
             </div>
@@ -243,7 +243,7 @@ export function ClubDetail() {
               return events.length > 0 ? events.map((event) => (
                 <EventCard key={event.id} event={event} />
               )) : (
-                <p className={cn('text-center py-8 text-sm font-body', isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]')}>No events scheduled yet</p>
+                <p className={cn('text-center py-8 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>No events scheduled yet</p>
               )
             })()}
           </motion.div>
@@ -253,11 +253,11 @@ export function ClubDetail() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
             {/* Member of the month */}
             {memberOfMonth && (
-              <div className="rounded-2xl overflow-hidden mb-4" style={{ background: isDark ? '#1B3A2A' : '#1F7A4D' }}>
+              <div className="rounded-2xl overflow-hidden mb-4" style={{ background: isDark ? '#2A2266' : '#4B2BEE' }}>
                 <div className="p-4 flex items-center gap-3">
                   <div className="relative">
                     <img src={memberOfMonth.avatar} alt={memberOfMonth.name} className="w-14 h-14 rounded-xl border-2 border-white/30" />
-                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#C99B2E] flex items-center justify-center">
+                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent flex items-center justify-center">
                       <Star size={10} fill="white" className="text-white" />
                     </div>
                   </div>
@@ -273,15 +273,15 @@ export function ClubDetail() {
 
             {/* All members */}
             {club.members.map((member) => (
-              <div key={member.id} className={cn('flex items-center gap-3 p-3 rounded-2xl', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
+              <div key={member.id} className={cn('flex items-center gap-3 p-3 rounded-2xl', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
                 <img src={member.avatar} alt={member.name} className="w-10 h-10 rounded-full" />
                 <div>
-                  <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{member.name}</p>
-                  <p className={cn('text-xs font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{member.role}</p>
+                  <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{member.name}</p>
+                  <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{member.role}</p>
                 </div>
                 {member.isMonthStar && (
                   <div className="ml-auto">
-                    <Star size={14} fill="#C99B2E" className="text-[#C99B2E]" />
+                    <Star size={14} fill="currentColor" className="text-brand-text" />
                   </div>
                 )}
               </div>

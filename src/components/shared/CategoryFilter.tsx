@@ -27,10 +27,10 @@ export function CategoryFilter({ selected, onChange }: CategoryFilterProps) {
             className={cn(
               'flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold font-body transition-all duration-200',
               active
-                ? 'bg-[#EA580C] text-white shadow-sm'
+                ? 'bg-ink text-background shadow-sm'
                 : isDark
-                ? 'bg-[#2A201A] text-[#A8978B] border border-[#362A22]'
-                : 'bg-[#FFFFFF] text-[#5C5650] border border-[#F0D8C8] shadow-sm'
+                ? 'bg-surface text-ink-subtle border border-surface-2'
+                : 'bg-[#FFFFFF] text-ink-muted border border-border shadow-sm'
             )}
           >
             {cat}

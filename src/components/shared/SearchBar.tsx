@@ -17,24 +17,24 @@ export function SearchBar({ value, onChange, placeholder = 'Search...', classNam
       className={cn(
         'flex items-center gap-3 px-4 py-3 rounded-2xl border',
         isDark
-          ? 'bg-[#2A201A] border-[#362A22]'
-          : 'bg-[#FFFFFF] border-[#F0D8C8] shadow-sm',
+          ? 'bg-surface border-surface-2'
+          : 'bg-[#FFFFFF] border-border shadow-sm',
         className
       )}
     >
-      <Search size={18} className="text-[#C2410C]" />
+      <Search size={18} className="text-brand-text" />
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className={cn(
           'flex-1 bg-transparent text-sm outline-none font-body',
-          isDark ? 'text-white placeholder:text-[#7A6B61]' : 'text-[#1C120D] placeholder:text-[#A8978B]'
+          isDark ? 'text-white placeholder:text-ink-muted' : 'text-ink placeholder:text-ink-subtle'
         )}
       />
       {value && (
         <button onClick={() => onChange('')}>
-          <X size={16} className={isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'} />
+          <X size={16} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />
         </button>
       )}
     </div>

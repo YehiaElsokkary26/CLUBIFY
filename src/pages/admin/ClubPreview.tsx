@@ -31,7 +31,7 @@ function Field({ label, value, onChange, placeholder, textarea, rows }: {
   const { isDark } = useTheme()
   return (
     <div>
-      <label className={cn('type-label mb-1.5 block', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
+      <label className={cn('type-label mb-1.5 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
         {label}
       </label>
       {textarea ? (
@@ -41,8 +41,8 @@ function Field({ label, value, onChange, placeholder, textarea, rows }: {
           placeholder={placeholder}
           rows={rows || 3}
           className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 resize-none transition-colors',
-            isDark ? 'bg-[#362A22] border-[#46372D] text-white placeholder:text-[#7A6B61] focus:border-[#EA580C]'
-                   : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D] placeholder:text-[#A8978B] focus:border-[#EA580C]')}
+            isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand'
+                   : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand')}
         />
       ) : (
         <input
@@ -50,8 +50,8 @@ function Field({ label, value, onChange, placeholder, textarea, rows }: {
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 transition-colors',
-            isDark ? 'bg-[#362A22] border-[#46372D] text-white placeholder:text-[#7A6B61] focus:border-[#EA580C]'
-                   : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D] placeholder:text-[#A8978B] focus:border-[#EA580C]')}
+            isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand'
+                   : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand')}
         />
       )}
     </div>
@@ -132,19 +132,19 @@ export function AdminClub() {
   ]
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
-      <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+      <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <div className="flex items-center justify-between">
-          <h1 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-[#1C120D]')}>Club Profile</h1>
+          <h1 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Club Profile</h1>
           <button
             onClick={() => setMode(mode === 'preview' ? 'edit' : 'preview')}
             className={cn('flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-body border-2 transition-all',
-              mode === 'preview' ? 'border-[#EA580C] text-[#C2410C]' : 'bg-[#EA580C] text-white border-[#EA580C]')}
+              mode === 'preview' ? 'border-brand text-brand-text' : 'bg-brand text-white border-brand')}
           >
             {mode === 'preview' ? <><Edit3 size={12} /> Edit</> : <><Eye size={12} /> Preview</>}
           </button>
         </div>
-        <p className={cn('text-xs mt-1 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
+        <p className={cn('text-xs mt-1 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
           {mode === 'preview' ? 'Student view of your club card' : 'Editing club information'}
         </p>
       </div>
@@ -161,28 +161,28 @@ export function AdminClub() {
                 <h2 className="text-white text-xl font-black font-display tracking-wide">{profile.name}</h2>
                 <div className="flex items-center gap-2 mt-1">
                   <StatusBadge label={profile.category} variant="category" category={profile.category} />
-                  {profile.isRecruiting && <StatusBadge label="Recruiting Now 🟢" variant="recruiting" />}
+                  {profile.isRecruiting && <StatusBadge label="Recruiting now" variant="recruiting" />}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Stats */}
-          <div className={cn('px-5 py-4 flex gap-4 border-b', isDark ? 'bg-[#2A201A] border-[#362A22]' : 'bg-[#FFFFFF] border-[#F6E7DD]')}>
+          <div className={cn('px-5 py-4 flex gap-4 border-b', isDark ? 'bg-surface border-surface-2' : 'bg-[#FFFFFF] border-border')}>
             {[
               { label: 'Members', value: adminClub?.memberCount ?? 0 },
               { label: 'Events', value: adminClub?.events.length ?? 0 },
               { label: 'Founded', value: adminClub?.founded ?? '—' },
             ].map(({ label, value }) => (
               <div key={label} className="text-center flex-1">
-                <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-[#1C120D]')}>{value}</p>
-                <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{label}</p>
+                <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{value}</p>
+                <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{label}</p>
               </div>
             ))}
           </div>
 
           {/* Social row */}
-          <div className={cn('px-5 py-3 flex items-center gap-3 border-b', isDark ? 'bg-[#2A201A] border-[#362A22]' : 'bg-[#FFFFFF] border-[#F6E7DD]')}>
+          <div className={cn('px-5 py-3 flex items-center gap-3 border-b', isDark ? 'bg-surface border-surface-2' : 'bg-[#FFFFFF] border-border')}>
             {socialConfig.map(({ key, label, icon: Icon, bg }) => {
               const url = socialLinks[key]
               if (!url) return null
@@ -205,40 +205,40 @@ export function AdminClub() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Website"
-                className={cn('w-9 h-9 rounded-xl flex items-center justify-center hover:scale-110 transition-transform', isDark ? 'bg-[#362A22]' : 'bg-[#FBF0E8]')}
+                className={cn('w-9 h-9 rounded-xl flex items-center justify-center hover:scale-110 transition-transform', isDark ? 'bg-surface-2' : 'bg-surface-2')}
               >
-                <Globe size={16} className={isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]'} />
+                <Globe size={16} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
               </a>
             )}
             <div className="flex-1" />
-            {profile.isRecruiting && <span className="px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold font-body">Apply Now</span>}
+            {profile.isRecruiting && <span className="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold font-body">Apply Now</span>}
           </div>
 
           {/* About preview */}
           <div className="px-5 pt-5">
-            <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>About</h3>
-            <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>{profile.description}</p>
+            <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>About</h3>
+            <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>{profile.description}</p>
 
-            <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Mission</h3>
-            <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>{profile.mission}</p>
+            <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Mission</h3>
+            <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>{profile.mission}</p>
 
-            <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Tags</h3>
+            <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Tags</h3>
             <div className="flex flex-wrap gap-2">
               {profile.tags.map((t) => (
-                <span key={t} className="px-3 py-1 rounded-full bg-[#1F7A4D]/10 text-[#1F7A4D] dark:text-[#5CC48C] text-xs font-semibold font-body">
+                <span key={t} className="px-3 py-1 rounded-full bg-brand-tint text-ink text-xs font-semibold font-body">
                   {t}
                 </span>
               ))}
             </div>
 
-            <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-3 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Committees</h3>
+            <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-3 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committees</h3>
             {(adminClub?.committees ?? []).map((cm) => (
-              <div key={cm.id} className={cn('flex items-center justify-between py-3 border-b', isDark ? 'border-[#F0D8C8]' : 'border-[#F6E7DD]')}>
+              <div key={cm.id} className={cn('flex items-center justify-between py-3 border-b', isDark ? 'border-border' : 'border-border')}>
                 <div>
-                  <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{cm.name}</p>
-                  <p className={cn('text-xs font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{cm.description}</p>
+                  <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{cm.name}</p>
+                  <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{cm.description}</p>
                 </div>
-                <span className="text-xs font-bold font-body text-[#1F7A4D]">{cm.spotsAvailable} spots</span>
+                <span className="text-xs font-bold font-body text-brand-text">{cm.spotsAvailable} spots</span>
               </div>
             ))}
           </div>
@@ -246,8 +246,8 @@ export function AdminClub() {
       ) : (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="px-5 pt-2 space-y-5">
           {/* Images */}
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
-            <h3 className={cn('text-sm font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#1C120D]')}>Images</h3>
+          <div className={cn('rounded-2xl p-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+            <h3 className={cn('text-sm font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-ink')}>Images</h3>
 
             <div className="flex items-center gap-3 mb-3">
               <button onClick={() => logoRef.current?.click()} className="relative group flex-shrink-0">
@@ -257,8 +257,8 @@ export function AdminClub() {
                 </div>
               </button>
               <div>
-                <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>Logo</p>
-                <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Tap to change</p>
+                <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-ink')}>Logo</p>
+                <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Tap to change</p>
               </div>
               <input ref={logoRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageFile(e.target.files?.[0], 'logo')} />
             </div>
@@ -277,12 +277,12 @@ export function AdminClub() {
           </div>
 
           {/* Basic info */}
-          <div className={cn('rounded-2xl p-4 space-y-3', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
-            <h3 className={cn('text-sm font-black font-display tracking-wide mb-1', isDark ? 'text-white' : 'text-[#1C120D]')}>Basics</h3>
+          <div className={cn('rounded-2xl p-4 space-y-3', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+            <h3 className={cn('text-sm font-black font-display tracking-wide mb-1', isDark ? 'text-white' : 'text-ink')}>Basics</h3>
             <Field label="Club name" value={profile.name} onChange={(v) => update('name', v)} placeholder="GUC Media Club" />
 
             <div>
-              <label className={cn('type-label mb-1.5 block', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
+              <label className={cn('type-label mb-1.5 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
                 Category
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -291,7 +291,7 @@ export function AdminClub() {
                     key={c}
                     onClick={() => update('category', c)}
                     className={cn('px-3 py-1.5 rounded-full text-xs font-semibold font-body',
-                      profile.category === c ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#362A22] text-[#E6CDBD]' : 'bg-[#FBF0E8] text-[#5C5650]')}
+                      profile.category === c ? 'bg-ink text-background' : isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}
                   >
                     {c}
                   </button>
@@ -303,12 +303,12 @@ export function AdminClub() {
 
             <div className="flex items-center justify-between pt-1">
               <div>
-                <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>Recruiting now</p>
-                <p className={cn('text-[10px] font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Shows the "Recruiting" badge</p>
+                <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-ink')}>Recruiting now</p>
+                <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Shows the "Recruiting" badge</p>
               </div>
               <button
                 onClick={() => update('isRecruiting', !profile.isRecruiting)}
-                className={cn('w-12 h-6 rounded-full transition-all relative', profile.isRecruiting ? 'bg-[#1F7A4D]' : isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')}
+                className={cn('w-12 h-6 rounded-full transition-all relative', profile.isRecruiting ? 'bg-brand' : isDark ? 'bg-surface-2' : 'bg-border')}
               >
                 <div className={cn('absolute top-1 w-4 h-4 rounded-full bg-[#FFFFFF] shadow-sm transition-all', profile.isRecruiting ? 'left-7' : 'left-1')} />
               </button>
@@ -316,18 +316,18 @@ export function AdminClub() {
           </div>
 
           {/* About */}
-          <div className={cn('rounded-2xl p-4 space-y-3', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
-            <h3 className={cn('text-sm font-black font-display tracking-wide', isDark ? 'text-white' : 'text-[#1C120D]')}>About the club</h3>
+          <div className={cn('rounded-2xl p-4 space-y-3', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+            <h3 className={cn('text-sm font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>About the club</h3>
             <Field label="Description" value={profile.description} onChange={(v) => update('description', v)} textarea rows={3} placeholder="Short blurb students see first" />
             <Field label="Mission" value={profile.mission} onChange={(v) => update('mission', v)} textarea rows={3} placeholder="What does the club exist to do?" />
           </div>
 
           {/* Tags */}
-          <div className={cn('rounded-2xl p-4', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
-            <h3 className={cn('text-sm font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#1C120D]')}>Tags</h3>
+          <div className={cn('rounded-2xl p-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+            <h3 className={cn('text-sm font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-ink')}>Tags</h3>
             <div className="flex flex-wrap gap-2 mb-3">
               {profile.tags.map((t) => (
-                <span key={t} className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#1F7A4D]/10 text-[#1F7A4D] dark:text-[#5CC48C] text-xs font-semibold font-body">
+                <span key={t} className="flex items-center gap-1 px-3 py-1 rounded-full bg-brand-tint text-ink text-xs font-semibold font-body">
                   {t}
                   <button onClick={() => removeTag(t)} aria-label={`Remove ${t}`}>
                     <X size={11} />
@@ -341,41 +341,41 @@ export function AdminClub() {
                 onChange={(e) => setNewTag(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') addTag() }}
                 placeholder="New tag"
-                className={cn('flex-1 px-3 py-2 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-[#362A22] border-[#46372D] text-white' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D]')}
+                className={cn('flex-1 px-3 py-2 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
               />
-              <button onClick={addTag} className="px-4 rounded-xl bg-[#EA580C] text-white text-xs font-bold font-body flex items-center gap-1">
+              <button onClick={addTag} className="px-4 rounded-xl bg-brand text-white text-xs font-bold font-body flex items-center gap-1">
                 <Plus size={12} /> Add
               </button>
             </div>
           </div>
 
           {/* Social links */}
-          <div className={cn('rounded-2xl p-4 space-y-3', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}>
-            <h3 className={cn('text-sm font-black font-display tracking-wide', isDark ? 'text-white' : 'text-[#1C120D]')}>Social links</h3>
+          <div className={cn('rounded-2xl p-4 space-y-3', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
+            <h3 className={cn('text-sm font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Social links</h3>
 
             {socialConfig.map(({ key, label, icon: Icon }) => (
               <div key={key} className="flex items-center gap-2">
-                <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', isDark ? 'bg-[#362A22] text-[#E6CDBD]' : 'bg-[#FBF0E8] text-[#5C5650]')}>
+                <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}>
                   <Icon size={16} />
                 </div>
                 <input
                   value={socialLinks[key] || ''}
                   onChange={(e) => setSocialLinks((s) => ({ ...s, [key]: e.target.value }))}
                   placeholder={`${label} URL`}
-                  className={cn('flex-1 px-3 py-2.5 rounded-xl text-xs font-body outline-none border', isDark ? 'bg-[#362A22] border-[#46372D] text-white' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D]')}
+                  className={cn('flex-1 px-3 py-2.5 rounded-xl text-xs font-body outline-none border', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
                 />
               </div>
             ))}
 
             <div className="flex items-center gap-2">
-              <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', isDark ? 'bg-[#362A22] text-[#E6CDBD]' : 'bg-[#FBF0E8] text-[#5C5650]')}>
+              <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}>
                 <Globe size={16} />
               </div>
               <input
                 value={socialLinks.website || ''}
                 onChange={(e) => setSocialLinks((s) => ({ ...s, website: e.target.value }))}
                 placeholder="Website URL"
-                className={cn('flex-1 px-3 py-2.5 rounded-xl text-xs font-body outline-none border', isDark ? 'bg-[#362A22] border-[#46372D] text-white' : 'bg-[#FFFFFF] border-[#F0D8C8] text-[#1C120D]')}
+                className={cn('flex-1 px-3 py-2.5 rounded-xl text-xs font-body outline-none border', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
               />
             </div>
           </div>
@@ -384,7 +384,7 @@ export function AdminClub() {
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={saveAll}
-            className="w-full py-4 rounded-2xl bg-[#EA580C] text-white font-bold font-body text-sm flex items-center justify-center gap-2 shadow-lg"
+            className="w-full py-4 rounded-2xl bg-brand text-white font-bold font-body text-sm flex items-center justify-center gap-2 shadow-lg"
           >
             <Save size={16} /> Save Club Profile
           </motion.button>

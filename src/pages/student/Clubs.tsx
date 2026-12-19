@@ -48,12 +48,12 @@ export function Clubs() {
   }
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#1C120D' : '#FFF8F3' }}>
+    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
       {/* Header */}
-      <div className={cn('sticky top-0 z-20 pt-12 pb-2 px-5', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
+      <div className={cn('sticky top-0 z-20 pt-12 pb-2 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <div className="flex items-center justify-between mb-3">
-          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-[#1C120D]')}>Discover Clubs</h1>
-          <div className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold', isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm')}>
+          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-ink')}>Discover Clubs</h1>
+          <div className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold', isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm')}>
             <SlidersHorizontal size={12} />
             {filtered.length} clubs
           </div>
@@ -68,7 +68,7 @@ export function Clubs() {
               key={cat} whileTap={{ scale: 0.95 }} onClick={() => setCategory(cat)}
               className={cn(
                 'flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all',
-                category === cat ? 'bg-[#EA580C] text-white shadow-sm' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
+                category === cat ? 'bg-ink text-background shadow-sm' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
               )}
             >
               {cat}
@@ -78,14 +78,14 @@ export function Clubs() {
 
         {/* Sort pills */}
         <div className="flex items-center gap-2">
-          <ArrowUpDown size={12} className={isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'} />
-          <span className={cn('text-xs font-semibold', isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]')}>Sort:</span>
+          <ArrowUpDown size={12} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />
+          <span className={cn('text-xs font-semibold', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>Sort:</span>
           {(['A–Z', 'Members', 'Recruiting'] as SortOption[]).map((s) => (
             <button
               key={s} onClick={() => setSort(s)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
-                sort === s ? 'bg-[#1F7A4D] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
+                sort === s ? 'bg-ink text-background' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
               )}
             >
               {s}
@@ -101,11 +101,11 @@ export function Clubs() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon={<Search size={28} className="text-[#A8978B]" />}
+            icon={<Search size={28} className="text-ink-subtle" />}
             title="No clubs found"
             description={`No clubs match "${search}". Try a different search or category.`}
             action={
-              <button onClick={() => { setSearch(''); setCategory('All') }} className="px-5 py-2.5 rounded-2xl bg-[#EA580C] text-white text-sm font-semibold">
+              <button onClick={() => { setSearch(''); setCategory('All') }} className="px-5 py-2.5 rounded-2xl bg-brand text-white text-sm font-semibold">
                 Clear filters
               </button>
             }

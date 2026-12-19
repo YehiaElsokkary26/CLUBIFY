@@ -34,9 +34,9 @@ export function BottomNav({ role }: BottomNavProps) {
       <div
         className="flex items-center justify-around rounded-2xl px-2 py-3 mx-2"
         style={{
-          background: isDark ? 'rgba(30,27,22,0.95)' : 'rgba(250,246,234,0.95)',
+          background: isDark ? 'rgba(30,26,54,0.95)' : 'rgba(255,255,255,0.95)',
           backdropFilter: 'blur(20px)',
-          borderTop: `1px solid ${isDark ? '#362A22' : '#F0D8C8'}`,
+          borderTop: `1px solid ${isDark ? '#2A2547' : '#E4E2EC'}`,
           boxShadow: isDark
             ? '0 -1px 0 rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.4)'
             : '0 -1px 0 rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.12)',
@@ -51,19 +51,19 @@ export function BottomNav({ role }: BottomNavProps) {
               className={cn(
                 'flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition-all duration-200',
                 active
-                  ? isDark ? 'text-[#5CC48C] bg-[#1F7A4D]/25' : 'text-[#1F7A4D] bg-[#E3F2E9]'
-                  : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
+                  ? 'text-brand-text bg-brand-tint'
+                  : isDark ? 'text-ink-muted' : 'text-ink-subtle'
               )}
             >
               <Icon
                 size={22}
                 strokeWidth={active ? 2.5 : 1.8}
-                className={active ? (isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]') : ''}
+                className={active ? 'text-brand-text' : ''}
               />
               <span
                 className={cn(
                   'text-[10px] font-semibold tracking-wide font-body',
-                  active ? (isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]') : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
+                  active ? 'text-brand-text' : isDark ? 'text-ink-muted' : 'text-ink-subtle'
                 )}
               >
                 {label}
