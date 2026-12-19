@@ -24,6 +24,59 @@ interface MemberEdit {
   avatar: string
 }
 
+function Section({ id, title, expanded, onExpand, children }: {
+  id: string; title: string; expanded: string | null; onExpand: (id: string | null) => void; children: React.ReactNode
+}) {
+  const { isDark } = useTheme()
+  const open = expanded === id
+  return (
+    <div className={cn('rounded-2xl overflow-hidden shadow-sm', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF]')}>
+      <button
+        onClick={() => onExpand(open ? null : id)}
+        className={cn('w-full flex items-center justify-between px-5 py-4', isDark ? 'border-b border-[#2d3d4a]' : open ? 'border-b border-[#DDEEE6]' : '')}
+      >
+        <span className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-[#0D1A12]')}>{title}</span>
+        {open ? <ChevronUp size={16} className={isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]'} /> : <ChevronDown size={16} className={isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]'} />}
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="p-5">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+function Field({ label, value, onChange, textarea }: { label: string; value: string; onChange: (v: string) => void; textarea?: boolean }) {
+  const { isDark } = useTheme()
+  return (
+    <div>
+      <label className={cn('text-xs font-semibold font-body mb-1 block', isDark ? 'text-[#9AB0A0]' : 'text-[#5C5650]')}>{label}</label>
+      {textarea ? (
+        <textarea
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          rows={3}
+          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border resize-none', isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12]')}
+        />
+      ) : (
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12]')}
+        />
+      )}
+    </div>
+  )
+}
+
 export function AdminManage() {
   const { isDark } = useTheme()
   const { toast } = useToast()
@@ -51,53 +104,6 @@ export function AdminManage() {
   const [newEvent, setNewEvent] = useState<Partial<ClubEvent>>({ type: 'Workshop', clubId: adminClub?.id ?? '' })
   const [showEventForm, setShowEventForm] = useState(false)
 
-  const Section = ({ id, title, children }: { id: string; title: string; children: React.ReactNode }) => {
-    const open = expandedSection === id
-    return (
-      <div className={cn('rounded-2xl overflow-hidden shadow-sm', isDark ? 'bg-[#23323F]' : 'bg-[#FFFFFF]')}>
-        <button
-          onClick={() => setExpandedSection(open ? null : id)}
-          className={cn('w-full flex items-center justify-between px-5 py-4', isDark ? 'border-b border-[#2d3d4a]' : open ? 'border-b border-[#DDEEE6]' : '')}
-        >
-          <span className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-[#0D1A12]')}>{title}</span>
-          {open ? <ChevronUp size={16} className={isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]'} /> : <ChevronDown size={16} className={isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]'} />}
-        </button>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden"
-            >
-              <div className="p-5">{children}</div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    )
-  }
-
-  const Field = ({ label, value, onChange, textarea }: { label: string; value: string; onChange: (v: string) => void; textarea?: boolean }) => (
-    <div>
-      <label className={cn('text-xs font-semibold font-body mb-1 block', isDark ? 'text-[#9AB0A0]' : 'text-[#5C5650]')}>{label}</label>
-      {textarea ? (
-        <textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          rows={3}
-          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border resize-none', isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12]')}
-        />
-      ) : (
-        <input
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white' : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12]')}
-        />
-      )}
-    </div>
-  )
-
   return (
     <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>
       <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-[#0D1A12]' : 'bg-[#F4FBF6]')}>
@@ -107,7 +113,7 @@ export function AdminManage() {
 
       <div className="px-5 space-y-3">
         {/* Club of the Week */}
-        <Section id="spotlight" title="⭐ Club of the Week">
+        <Section id="spotlight" title="⭐ Club of the Week" expanded={expandedSection} onExpand={setExpandedSection}>
           <div className="space-y-3">
             <Field label="Title" value={spotlight.title} onChange={(v) => setSpotlight((s) => ({ ...s, title: v }))} />
             <Field label="Subtitle" value={spotlight.subtitle} onChange={(v) => setSpotlight((s) => ({ ...s, subtitle: v }))} />
@@ -132,7 +138,7 @@ export function AdminManage() {
         </Section>
 
         {/* Member of the Month */}
-        <Section id="member" title="🏆 Member of the Month">
+        <Section id="member" title="🏆 Member of the Month" expanded={expandedSection} onExpand={setExpandedSection}>
           <div className="space-y-3">
             <Field label="Name" value={memberEdit.name} onChange={(v) => setMemberEdit((m) => ({ ...m, name: v }))} />
             <Field label="Role" value={memberEdit.role} onChange={(v) => setMemberEdit((m) => ({ ...m, role: v }))} />
@@ -157,7 +163,7 @@ export function AdminManage() {
         </Section>
 
         {/* Events */}
-        <Section id="events" title="📅 Events">
+        <Section id="events" title="📅 Events" expanded={expandedSection} onExpand={setExpandedSection}>
           <div className="space-y-3">
             {events.map((ev) => (
               <div key={ev.id} className={cn('flex items-center gap-3 p-3 rounded-xl', isDark ? 'bg-[#2d3d4a]' : 'bg-[#FFFFFF]')}>
@@ -227,7 +233,7 @@ export function AdminManage() {
         </Section>
 
         {/* Social Links */}
-        <Section id="socials" title="🔗 Social Links">
+        <Section id="socials" title="🔗 Social Links" expanded={expandedSection} onExpand={setExpandedSection}>
           <div className="space-y-3">
             {([
               { key: 'instagram', icon: <InstagramIcon size={16} />, label: 'Instagram URL' },

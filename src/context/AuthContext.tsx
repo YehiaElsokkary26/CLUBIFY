@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import type { User } from '../data/types'
 import { studentUser, adminUser, guestUser } from '../data/users'
-import { apiRequest } from '../lib/api'
 import { initDB, getAdminClubId } from '../lib/db'
 
 // Initialize the DB once on import
@@ -55,23 +54,31 @@ interface AuthContextValue {
   logout: () => void
   updateUser: (updates: Partial<User>) => void
   attendEvent: (eventId: string) => void
-  registerUser: (name: string, email: string) => void
+  registerUser: (name: string, email: string, password: string) => Promise<boolean>
   joinClub: (clubId: string) => void
   leaveClub: (clubId: string) => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-async function tryGetRealAccessToken(email: string, password: string): Promise<string | null> {
-  try {
-    const data = await apiRequest<{ accessToken: string }>('/auth/login', {
-      method: 'POST',
-      body: { email, password },
-    })
-    return data.accessToken
-  } catch {
-    return null
+const DEMO_PASSWORD = 'demo1234'
+const USERS_KEY = 'clubify_users'
+const CREDENTIALS_KEY = 'clubify_credentials'
+
+function readStore<T>(key: string): Record<string, T> {
+  try { return JSON.parse(localStorage.getItem(key) || '{}') } catch { return {} }
+}
+
+async function hashPassword(email: string, password: string): Promise<string> {
+  const input = `${email}:${password}`
+  if (globalThis.crypto?.subtle) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
   }
+  // crypto.subtle only exists on secure origins; plain-http LAN testing falls back to FNV-1a
+  let h = 0x811c9dc5
+  for (let i = 0; i < input.length; i++) h = Math.imul(h ^ input.charCodeAt(i), 0x01000193)
+  return `fnv-${(h >>> 0).toString(16)}`
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -114,52 +121,66 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const registerUser = (name: string, email: string) => {
-    const users = (() => { try { return JSON.parse(localStorage.getItem('clubify_users') || '{}') } catch { return {} } })()
-    if (!users[email]) {
-      const newUser: User = {
-        id: `user-${Date.now()}`,
-        name,
-        email,
-        gucId: '',
-        faculty: 'GUC',
-        year: 1,
-        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(email)}&backgroundColor=b6e3f4`,
-        bio: '',
-        role: 'student',
-        joinedClubs: [],
-        attendedSessions: 0,
-        totalSessions: 0,
-        warnings: [],
-        profileCompletion: 30,
-      }
-      users[email] = newUser
-      localStorage.setItem('clubify_users', JSON.stringify(users))
+  const registerUser = async (name: string, email: string, password: string): Promise<boolean> => {
+    const key = email.trim().toLowerCase()
+    const users = readStore<User>(USERS_KEY)
+    if (users[key] || users[email.trim()] || key === studentUser.email.toLowerCase()) return false
+    const newUser: User = {
+      id: `user-${Date.now()}`,
+      name,
+      email: key,
+      gucId: '',
+      faculty: 'GUC',
+      year: 1,
+      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(key)}&backgroundColor=b6e3f4`,
+      bio: '',
+      role: 'student',
+      joinedClubs: [],
+      attendedSessions: 0,
+      totalSessions: 0,
+      warnings: [],
+      profileCompletion: 30,
     }
-    saveSession(users[email], 'student')
+    users[key] = newUser
+    localStorage.setItem(USERS_KEY, JSON.stringify(users))
+    const creds = readStore<string>(CREDENTIALS_KEY)
+    creds[key] = await hashPassword(key, password)
+    localStorage.setItem(CREDENTIALS_KEY, JSON.stringify(creds))
+    saveSession(newUser, 'student')
+    return true
   }
 
   const login = async (email: string, password: string): Promise<boolean> => {
     await new Promise((r) => setTimeout(r, 800))
-    if (email.endsWith('@guc.edu.eg') || email === studentUser.email) {
-      const users = (() => { try { return JSON.parse(localStorage.getItem('clubify_users') || '{}') } catch { return {} } })()
-      const persisted = users[email]
-      saveSession(persisted ?? studentUser, 'student')
+    const key = email.trim().toLowerCase()
+    if (key === studentUser.email.toLowerCase()) {
+      if (password !== DEMO_PASSWORD) return false
+      saveSession(studentUser, 'student')
       return true
     }
-    return false
+    const users = readStore<User>(USERS_KEY)
+    const persisted = users[key] ?? users[email.trim()]
+    if (!persisted) return false
+    const creds = readStore<string>(CREDENTIALS_KEY)
+    const hash = await hashPassword(key, password)
+    if (!creds[key]) {
+      // Accounts created before passwords were stored adopt the first password used
+      creds[key] = hash
+      localStorage.setItem(CREDENTIALS_KEY, JSON.stringify(creds))
+    } else if (creds[key] !== hash) {
+      return false
+    }
+    saveSession(persisted, 'student')
+    return true
   }
 
   const loginAsAdmin = async (email: string, password: string): Promise<boolean> => {
     await new Promise((r) => setTimeout(r, 800))
-    if (email.endsWith('@guc.edu.eg')) {
-      // Look up which club this admin manages
-      const managedClubId = getAdminClubId(email) ?? 'guc-insider'
-      const adminWithClub: User = { ...adminUser, managedClubId, email }
-      saveSession(adminWithClub, 'admin')
-      return true
-    }
-    return false
+    const managedClubId = getAdminClubId(email.trim())
+    if (!managedClubId || password !== DEMO_PASSWORD) return false
+    const adminWithClub: User = { ...adminUser, managedClubId, email: email.trim().toLowerCase() }
+    saveSession(adminWithClub, 'admin')
+    return true
   }
 
   const loginAsGuest = () => {

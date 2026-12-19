@@ -31,9 +31,14 @@ export function Signup() {
     }
     setLoading(true)
     await new Promise((r) => setTimeout(r, 900))
-    registerUser(name, email)
+    const created = await registerUser(name, email, password)
     setLoading(false)
-    navigate('/onboarding')
+    if (!created) {
+      setError('An account with this email already exists. Sign in instead.')
+      return
+    }
+    const termsAccepted = localStorage.getItem('clubify_terms_accepted') === 'true'
+    navigate(termsAccepted ? '/onboarding' : '/terms', termsAccepted ? undefined : { state: { next: '/onboarding' } })
   }
 
   return (

@@ -28,17 +28,17 @@ export function Login() {
     setLoading(true)
     try {
       if (mode === 'admin') {
-        await loginAsAdmin(email, password)
-        navigate('/admin/feed')
+        const ok = await loginAsAdmin(email, password)
+        if (ok) navigate('/admin/feed')
+        else setError('Incorrect email or password')
       } else {
         const ok = await login(email, password)
         if (ok) {
           const termsAccepted = localStorage.getItem('clubify_terms_accepted') === 'true'
-          if (!termsAccepted) { navigate('/terms'); return }
-          const onboarded = localStorage.getItem('clubify_onboarded')
-          navigate(onboarded ? '/student/home' : '/onboarding')
+          const next = localStorage.getItem('clubify_onboarded') === 'true' ? '/student/home' : '/onboarding'
+          navigate(termsAccepted ? next : '/terms', termsAccepted ? undefined : { state: { next } })
         } else {
-          setError('Invalid credentials. Try youssef.mahmoud@guc.edu.eg')
+          setError('Incorrect email or password')
         }
       }
     } finally {

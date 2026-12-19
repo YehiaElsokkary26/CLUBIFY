@@ -25,6 +25,39 @@ interface ClubProfileEdit {
 
 const categories: ClubCategory[] = ['Media', 'Business', 'Academic', 'Arts', 'Sports', 'Community', 'Technology']
 
+function Field({ label, value, onChange, placeholder, textarea, rows }: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; textarea?: boolean; rows?: number
+}) {
+  const { isDark } = useTheme()
+  return (
+    <div>
+      <label className={cn('type-label mb-1.5 block', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+        {label}
+      </label>
+      {textarea ? (
+        <textarea
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          rows={rows || 3}
+          className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 resize-none transition-colors',
+            isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
+                   : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
+        />
+      ) : (
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 transition-colors',
+            isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
+                   : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
+        />
+      )}
+    </div>
+  )
+}
+
 export function AdminClub() {
   const { isDark } = useTheme()
   const { toast } = useToast()
@@ -97,36 +130,6 @@ export function AdminClub() {
     { key: 'linkedin' as const, label: 'LinkedIn', icon: LinkedinIcon, bg: 'bg-blue-700' },
     { key: 'tiktok' as const, label: 'TikTok', icon: TikTokIcon, bg: 'bg-black' },
   ]
-
-  const Field = ({ label, value, onChange, placeholder, textarea, rows }: {
-    label: string; value: string; onChange: (v: string) => void; placeholder?: string; textarea?: boolean; rows?: number
-  }) => (
-    <div>
-      <label className={cn('type-label mb-1.5 block', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
-        {label}
-      </label>
-      {textarea ? (
-        <textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          rows={rows || 3}
-          className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 resize-none transition-colors',
-            isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
-                   : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
-        />
-      ) : (
-        <input
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 transition-colors',
-            isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
-                   : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
-        />
-      )}
-    </div>
-  )
 
   return (
     <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>

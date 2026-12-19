@@ -20,6 +20,28 @@ interface AdminExtra {
   funFact: string
 }
 
+function Field({ icon, label, value, onChange, placeholder, type = 'text' }: {
+  icon: React.ReactNode; label: string; value: string | number; onChange: (v: string) => void; placeholder?: string; type?: string
+}) {
+  const { isDark } = useTheme()
+  return (
+    <div>
+      <label className={cn('type-label mb-1.5 flex items-center gap-1.5', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
+        {icon} {label}
+      </label>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 transition-colors',
+          isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
+                 : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
+      />
+    </div>
+  )
+}
+
 export function AdminProfile() {
   const navigate = useNavigate()
   const { user, updateUser, logout } = useAuth()
@@ -76,25 +98,6 @@ export function AdminProfile() {
     navigate('/login')
     toast('Signed out', 'info')
   }
-
-  const Field = ({ icon, label, value, onChange, placeholder, type = 'text' }: {
-    icon: React.ReactNode; label: string; value: string | number; onChange: (v: string) => void; placeholder?: string; type?: string
-  }) => (
-    <div>
-      <label className={cn('type-label mb-1.5 flex items-center gap-1.5', isDark ? 'text-[#9AB0A0]' : 'text-[#6A7870]')}>
-        {icon} {label}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className={cn('w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2 transition-colors',
-          isDark ? 'bg-[#2d3d4a] border-[#3a4d5a] text-white placeholder:text-[#6A7870] focus:border-[#1A5E3A]'
-                 : 'bg-[#FFFFFF] border-[#C8E0D0] text-[#0D1A12] placeholder:text-[#9AB0A0] focus:border-[#1A5E3A]')}
-      />
-    </div>
-  )
 
   return (
     <div className="phone-scroll h-[844px] pb-24" style={{ background: isDark ? '#0D1A12' : '#F4FBF6' }}>

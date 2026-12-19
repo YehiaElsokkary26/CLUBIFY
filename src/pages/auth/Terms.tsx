@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, CheckCircle, Shield } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
@@ -54,14 +54,18 @@ const SECTIONS = [
 
 export function Terms({ onAccept, showAcceptButton = false }: TermsProps) {
   const navigate = useNavigate()
+  const location = useLocation()
   const { isDark } = useTheme()
 
   const alreadyAccepted = localStorage.getItem('clubify_terms_accepted') === 'true'
+  const next = (location.state as { next?: string } | null)?.next
 
   const handleAccept = () => {
     localStorage.setItem('clubify_terms_accepted', 'true')
     if (onAccept) {
       onAccept()
+    } else if (next) {
+      navigate(next, { replace: true })
     } else {
       navigate(-1)
     }
