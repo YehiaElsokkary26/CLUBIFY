@@ -96,7 +96,7 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
       {/* Emoji icon + info */}
       <div className="p-3">
         <div className="flex items-start gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#FFEDE0] flex items-center justify-center flex-shrink-0 text-lg">
+          <div className="w-9 h-9 rounded-xl bg-[#E3F2E9] flex items-center justify-center flex-shrink-0 text-lg">
             {emoji}
           </div>
           <div className="flex-1 min-w-0">

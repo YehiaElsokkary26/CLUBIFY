@@ -6,9 +6,9 @@ const categoryColors: Record<ClubCategory, string> = {
   Business:   'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
   Academic:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
   Arts:       'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300',
-  Sports:     'bg-[#6E8B5A]/10 text-[#6E8B5A] dark:bg-[#6E8B5A]/20 dark:text-[#6E8B5A]',
-  Community:  'bg-[#FFEDE0] text-[#C2410C] dark:bg-[#EA580C]/20 dark:text-[#FED7BF]',
-  Technology: 'bg-[#EA580C]/10 text-[#C2410C] dark:bg-[#EA580C]/20 dark:text-[#C2410C]',
+  Sports:     'bg-[#C99B2E]/15 text-[#9A7415] dark:bg-[#C99B2E]/20 dark:text-[#E3C46E]',
+  Community:  'bg-[#E3F2E9] text-[#1F7A4D] dark:bg-[#1F7A4D]/25 dark:text-[#5CC48C]',
+  Technology: 'bg-[#EA580C]/10 text-[#C2410C] dark:bg-[#EA580C]/20 dark:text-[#FB923C]',
 }
 
 interface StatusBadgeProps {
@@ -27,8 +27,8 @@ export function StatusBadge({ label, variant = 'category', category, className }
 
   if (variant === 'recruiting') {
     return (
-      <span className={cn(baseClass, 'bg-[#6E8B5A]/10 text-[#6E8B5A] dark:bg-[#6E8B5A]/20', className)}>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#6E8B5A] pulse-dot" />
+      <span className={cn(baseClass, 'bg-[#1F7A4D]/10 text-[#1F7A4D] dark:bg-[#1F7A4D]/25 dark:text-[#5CC48C]', className)}>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#1F7A4D] dark:bg-[#5CC48C] pulse-dot" />
         {label}
       </span>
     )
@@ -44,7 +44,7 @@ export function StatusBadge({ label, variant = 'category', category, className }
   }
 
   if (variant === 'success') {
-    return <span className={cn(baseClass, 'bg-[#6E8B5A]/10 text-[#6E8B5A]', className)}>{label}</span>
+    return <span className={cn(baseClass, 'bg-[#1F7A4D]/10 text-[#1F7A4D] dark:bg-[#1F7A4D]/25 dark:text-[#5CC48C]', className)}>{label}</span>
   }
 
   if (variant === 'warning') {

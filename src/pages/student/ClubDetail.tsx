@@ -202,7 +202,7 @@ export function ClubDetail() {
             onClick={() => setActiveTab(tab)}
             className={cn(
               'flex-1 py-2.5 rounded-xl text-sm font-semibold font-body transition-all',
-              activeTab === tab ? 'bg-[#EA580C] text-white shadow-sm' : isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'
+              activeTab === tab ? 'bg-[#1F7A4D] text-white shadow-sm' : isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]'
             )}
           >
             {tab}
@@ -229,7 +229,7 @@ export function ClubDetail() {
             <div>
               <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Contact</h3>
               <div className={cn('flex items-center gap-2 text-sm font-body', isDark ? 'text-[#E6CDBD]' : 'text-[#5C5650]')}>
-                <Mail size={14} className="text-[#C2410C]" />
+                <Mail size={14} className="text-[#1F7A4D]" />
                 {club.contactEmail}
               </div>
             </div>
@@ -253,7 +253,7 @@ export function ClubDetail() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
             {/* Member of the month */}
             {memberOfMonth && (
-              <div className="rounded-2xl overflow-hidden mb-4" style={{ background: isDark ? '#2A201A' : '#EA580C' }}>
+              <div className="rounded-2xl overflow-hidden mb-4" style={{ background: isDark ? '#1B3A2A' : '#1F7A4D' }}>
                 <div className="p-4 flex items-center gap-3">
                   <div className="relative">
                     <img src={memberOfMonth.avatar} alt={memberOfMonth.name} className="w-14 h-14 rounded-xl border-2 border-white/30" />

@@ -225,7 +225,7 @@ export function AdminClub() {
             <h3 className={cn('text-xs font-bold uppercase tracking-wider mt-5 mb-2 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>Tags</h3>
             <div className="flex flex-wrap gap-2">
               {profile.tags.map((t) => (
-                <span key={t} className="px-3 py-1 rounded-full bg-[#EA580C]/10 text-[#C2410C] text-xs font-semibold font-body">
+                <span key={t} className="px-3 py-1 rounded-full bg-[#1F7A4D]/10 text-[#1F7A4D] dark:text-[#5CC48C] text-xs font-semibold font-body">
                   {t}
                 </span>
               ))}
@@ -238,7 +238,7 @@ export function AdminClub() {
                   <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{cm.name}</p>
                   <p className={cn('text-xs font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{cm.description}</p>
                 </div>
-                <span className="text-xs font-bold font-body text-[#C2410C]">{cm.spotsAvailable} spots</span>
+                <span className="text-xs font-bold font-body text-[#1F7A4D]">{cm.spotsAvailable} spots</span>
               </div>
             ))}
           </div>
@@ -308,7 +308,7 @@ export function AdminClub() {
               </div>
               <button
                 onClick={() => update('isRecruiting', !profile.isRecruiting)}
-                className={cn('w-12 h-6 rounded-full transition-all relative', profile.isRecruiting ? 'bg-[#EA580C]' : isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')}
+                className={cn('w-12 h-6 rounded-full transition-all relative', profile.isRecruiting ? 'bg-[#1F7A4D]' : isDark ? 'bg-[#362A22]' : 'bg-[#F0D8C8]')}
               >
                 <div className={cn('absolute top-1 w-4 h-4 rounded-full bg-[#FFFFFF] shadow-sm transition-all', profile.isRecruiting ? 'left-7' : 'left-1')} />
               </button>
@@ -327,7 +327,7 @@ export function AdminClub() {
             <h3 className={cn('text-sm font-black font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-[#1C120D]')}>Tags</h3>
             <div className="flex flex-wrap gap-2 mb-3">
               {profile.tags.map((t) => (
-                <span key={t} className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#EA580C]/10 text-[#C2410C] text-xs font-semibold font-body">
+                <span key={t} className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#1F7A4D]/10 text-[#1F7A4D] dark:text-[#5CC48C] text-xs font-semibold font-body">
                   {t}
                   <button onClick={() => removeTag(t)} aria-label={`Remove ${t}`}>
                     <X size={11} />

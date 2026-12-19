@@ -208,7 +208,7 @@ export function Home() {
                   className={cn(
                     'px-3 py-1 rounded-full text-[11px] font-bold font-body',
                     i === 0
-                      ? isDark ? 'bg-white text-[#1C120D]' : 'bg-[#1C120D] text-white'
+                      ? 'bg-[#1F7A4D] text-white'
                       : isDark ? 'bg-[#362A22] text-[#A8978B]' : 'bg-[#FBF0E8] text-[#5C5650]'
                   )}
                 >
@@ -244,7 +244,7 @@ export function Home() {
                 className={cn('rounded-2xl p-3 cursor-pointer', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF] shadow-sm')}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: 'linear-gradient(135deg,#EA580C,#C2410C)' }}>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: 'linear-gradient(135deg,#2E9E62,#1F7A4D)' }}>
                     {categoryEmoji(club.category)}
                   </div>
                   <p className={cn('text-xs font-bold leading-tight line-clamp-2 flex-1 font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>
@@ -252,12 +252,12 @@ export function Home() {
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Calendar size={10} className="text-[#C2410C] flex-shrink-0" />
+                  <Calendar size={10} className="text-[#1F7A4D] flex-shrink-0" />
                   <p className={cn('text-[10px] line-clamp-1 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>
                     {event.title}
                   </p>
                 </div>
-                <p className="text-[10px] text-[#C2410C] font-semibold font-body mt-1">{formatDateShort(event.date)}</p>
+                <p className={cn('text-[10px] font-semibold font-body mt-1', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{formatDateShort(event.date)}</p>
               </motion.div>
             ))}
           </div>
@@ -288,10 +288,10 @@ export function Home() {
                 </div>
                 <p className={cn('text-[10px] italic line-clamp-2 mb-1.5 font-body', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>"{member.quote}"</p>
                 <div className="flex items-center gap-1.5">
-                  <div className="w-4 h-4 rounded-md flex items-center justify-center text-[10px] flex-shrink-0" style={{ background: 'linear-gradient(135deg,#EA580C,#C2410C)' }}>
+                  <div className="w-4 h-4 rounded-md flex items-center justify-center text-[10px] flex-shrink-0" style={{ background: 'linear-gradient(135deg,#2E9E62,#1F7A4D)' }}>
                     {categoryEmoji(club.category)}
                   </div>
-                  <p className="text-[10px] font-semibold text-[#C2410C] font-body line-clamp-1">{club.name.replace('GUC ', '')}</p>
+                  <p className={cn('text-[10px] font-semibold font-body line-clamp-1', isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]')}>{club.name.replace('GUC ', '')}</p>
                 </div>
               </motion.div>
             ))}
@@ -332,7 +332,7 @@ export function Home() {
                     className={cn('rounded-2xl p-4 shadow-sm cursor-pointer transition-shadow hover:shadow-md', isDark ? 'bg-[#2A201A]' : 'bg-[#FFFFFF]')}
                   >
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background: 'linear-gradient(135deg,#EA580C,#C2410C)' }}>
+                      <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background: 'linear-gradient(135deg,#2E9E62,#1F7A4D)' }}>
                         {categoryEmoji(club?.category ?? '')}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -341,7 +341,7 @@ export function Home() {
                           {club?.category} · {new Date(item.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                         </p>
                       </div>
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C]/10 text-[#C2410C] text-[10px] font-bold font-body flex-shrink-0">
+                      <span className={cn('flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold font-body flex-shrink-0', isDark ? 'bg-[#1F7A4D]/25 text-[#5CC48C]' : 'bg-[#1F7A4D]/10 text-[#1F7A4D]')}>
                         <Zap size={10} />
                         {item.targetAudience}
                       </span>

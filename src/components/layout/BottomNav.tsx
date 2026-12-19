@@ -51,19 +51,19 @@ export function BottomNav({ role }: BottomNavProps) {
               className={cn(
                 'flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition-all duration-200',
                 active
-                  ? 'text-[#C2410C] bg-[#FFEDE0]'
+                  ? isDark ? 'text-[#5CC48C] bg-[#1F7A4D]/25' : 'text-[#1F7A4D] bg-[#E3F2E9]'
                   : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
               )}
             >
               <Icon
                 size={22}
                 strokeWidth={active ? 2.5 : 1.8}
-                className={active ? 'text-[#C2410C]' : ''}
+                className={active ? (isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]') : ''}
               />
               <span
                 className={cn(
                   'text-[10px] font-semibold tracking-wide font-body',
-                  active ? 'text-[#C2410C]' : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
+                  active ? (isDark ? 'text-[#5CC48C]' : 'text-[#1F7A4D]') : isDark ? 'text-[#7A6B61]' : 'text-[#A8978B]'
                 )}
               >
                 {label}

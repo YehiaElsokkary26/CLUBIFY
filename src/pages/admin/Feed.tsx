@@ -277,7 +277,7 @@ export function AdminFeed() {
                       onClick={() => setAudience(a)}
                       className={cn(
                         'flex-1 py-2.5 rounded-xl text-xs font-bold font-body',
-                        audience === a ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#362A22] text-[#A8978B]' : 'bg-[#FBF0E8] text-[#5C5650]'
+                        audience === a ? 'bg-[#1F7A4D] text-white' : isDark ? 'bg-[#362A22] text-[#A8978B]' : 'bg-[#FBF0E8] text-[#5C5650]'
                       )}
                     >
                       {a}

@@ -171,7 +171,7 @@ export function AdminManage() {
                   <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-[#1C120D]')}>{ev.title}</p>
                   <p className={cn('text-[10px] font-mono', isDark ? 'text-[#A8978B]' : 'text-[#7A6B61]')}>{ev.date} · {ev.location}</p>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#EA580C]/10 text-[#C2410C] text-[10px] font-bold font-body">{ev.type}</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#1F7A4D]/10 text-[#1F7A4D] text-[10px] font-bold font-body">{ev.type}</span>
                 <button
                   onClick={() => {
                     removeEvent(ev.id)

@@ -66,7 +66,7 @@ export function Recruit() {
       <div className={cn('sticky top-0 z-20 pt-12 pb-3 px-5', isDark ? 'bg-[#1C120D]' : 'bg-[#FFF8F3]')}>
         <div className="flex items-center justify-between mb-1">
           <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-[#1C120D]')}>Open Recruitments</h1>
-          <span className={cn('px-3 py-1 rounded-full text-xs font-bold', isDark ? 'bg-[#2A201A] text-[#E6CDBD]' : 'bg-[#EA580C]/10 text-[#C2410C]')}>
+          <span className={cn('px-3 py-1 rounded-full text-xs font-bold', isDark ? 'bg-[#1F7A4D]/25 text-[#5CC48C]' : 'bg-[#E3F2E9] text-[#1F7A4D]')}>
             {filtered.length} open
           </span>
         </div>
@@ -84,7 +84,7 @@ export function Recruit() {
               onClick={() => setSort(s)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
-                sort === s ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
+                sort === s ? 'bg-[#1F7A4D] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
               )}
             >
               {s}

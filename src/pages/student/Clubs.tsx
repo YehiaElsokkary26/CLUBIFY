@@ -85,7 +85,7 @@ export function Clubs() {
               key={s} onClick={() => setSort(s)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
-                sort === s ? 'bg-[#EA580C] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
+                sort === s ? 'bg-[#1F7A4D] text-white' : isDark ? 'bg-[#2A201A] text-[#A8978B]' : 'bg-[#FFFFFF] text-[#7A6B61] shadow-sm'
               )}
             >
               {s}
