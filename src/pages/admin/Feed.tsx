@@ -9,6 +9,7 @@ import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { pushNotification } from '../../hooks/useNotifications'
 import { announcementPool as initialAnnouncements } from '../../data/announcements'
 import { cn } from '../../lib/utils'
+import { resolveClubId } from '../../lib/db'
 import type { Announcement, PostAttachment } from '../../data/types'
 
 const ALLOWED_EXT = ['pdf', 'png', 'jpg', 'jpeg']
@@ -20,6 +21,9 @@ export function AdminFeed() {
   const { toast } = useToast()
   const navigate = useNavigate()
   const [posts, setPosts] = useLocalStorage<Announcement[]>('admin_announcements', initialAnnouncements)
+  // Each admin only sees and manages their own club's posts
+  const clubId = user?.managedClubId ?? ''
+  const clubPosts = posts.filter((p) => resolveClubId(p.clubId) === resolveClubId(clubId))
   const [showForm, setShowForm] = useState(false)
   const [editId, setEditId] = useState<string | null>(null)
   const [title, setTitle] = useState('')
@@ -86,7 +90,7 @@ export function AdminFeed() {
         imageUrl: imageUrl || undefined,
         attachments: attachments.length ? attachments : undefined,
         targetAudience: audience,
-        clubId: 'c1',
+        clubId: clubId || 'c1',
         createdAt: new Date().toISOString(),
         author: user?.name || 'Admin',
       }
@@ -136,7 +140,7 @@ export function AdminFeed() {
           </div>
         </div>
         <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-          {posts.length} post{posts.length !== 1 ? 's' : ''} published
+          {clubPosts.length} post{clubPosts.length !== 1 ? 's' : ''} published
         </p>
       </div>
 
@@ -301,7 +305,7 @@ export function AdminFeed() {
 
       {/* Posts list */}
       <div className="px-5 space-y-3">
-        {posts.map((post) => (
+        {clubPosts.map((post) => (
           <motion.div
             key={post.id}
             layout

@@ -1,9 +1,12 @@
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 import { BottomNav } from './BottomNav'
-import { useTheme } from '../../context/ThemeContext'
 
 export function AdminShell() {
-  const { isDark } = useTheme()
+  const { role } = useAuth()
+
+  // Admin pages need an admin session; anyone else goes back to the right place
+  if (role !== 'admin') return <Navigate to={role === 'student' ? '/student/home' : '/login'} replace />
 
   return (
     <div
