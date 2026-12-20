@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -6,6 +7,7 @@ import { ToastProvider } from './components/shared/Toast'
 import { PhoneFrame } from './components/layout/PhoneFrame'
 import { StudentShell } from './components/layout/StudentShell'
 import { AdminShell } from './components/layout/AdminShell'
+import { DATA_REFRESHED_EVENT } from './lib/backend'
 
 // Auth pages
 import { Login } from './pages/auth/Login'
@@ -36,6 +38,14 @@ const queryClient = new QueryClient({
 
 function AppRoutes() {
   const { role, isLoading } = useAuth()
+  // Bumped when the data cache is reloaded after a refused change, so pages
+  // re-read it instead of showing what the server rejected
+  const [dataVersion, setDataVersion] = useState(0)
+  useEffect(() => {
+    const bump = () => setDataVersion((v) => v + 1)
+    window.addEventListener(DATA_REFRESHED_EVENT, bump)
+    return () => window.removeEventListener(DATA_REFRESHED_EVENT, bump)
+  }, [])
 
   if (isLoading) {
     return (
@@ -46,7 +56,7 @@ function AppRoutes() {
   }
 
   return (
-    <Routes>
+    <Routes key={dataVersion}>
       {/* Auth */}
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />

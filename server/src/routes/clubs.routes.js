@@ -1,73 +1,54 @@
 const router = require('express').Router()
-const c = require('../controllers/clubs.controller')
+const s = require('../services/clubs.service')
 const auth = require('../middleware/auth')
-const requireRole = require('../middleware/requireRole')
+const { optionalAuth } = require('../middleware/auth')
+const requireClubAdmin = require('../middleware/requireClubAdmin')
+const { isClubAdmin } = require('../middleware/requireClubAdmin')
 const validate = require('../middleware/validate')
-const {
-  updateClubValidator, recruitingValidator, eventValidator,
-  announcementValidator, socialLinksValidator, slotValidator, committeeValidator,
-} = require('../validators/clubs.validators')
-const supabase = require('../config/supabase')
-const { sendSuccess, sendError } = require('../utils/response')
+const v = require('../validators/clubs.validators')
+const { toSlot } = require('../utils/mappers')
+const { sendSuccess } = require('../utils/response')
 
-const adminRoles = requireRole('club_admin', 'super_admin')
+const admin = [auth, requireClubAdmin('id')]
 
-router.get('/', c.getAll)
+// ── Public ────────────────────────────────────────────────────────────────
+router.get('/', async (req, res) => sendSuccess(res, { clubs: await s.listClubs() }))
 
-router.get('/featured', async (req, res, next) => {
-  try {
-    const { data, error } = await supabase
-      .from('club_scores')
-      .select('*, clubs(*)')
-      .eq('is_featured', true)
-      .order('calculated_at', { ascending: false })
-      .limit(1)
-      .single()
-    if (error) return sendError(res, 'No featured club found', 404)
-    return sendSuccess(res, data)
-  } catch (err) {
-    next(err)
-  }
+router.get('/:id/slots', optionalAuth, v.clubId, validate, async (req, res) => {
+  const canSeeBookers = await isClubAdmin(req.user, req.params.id)
+  const slots = (await s.listSlots(req.params.id)).map((row) => {
+    const slot = toSlot(row)
+    if (!canSeeBookers && row.booked_by !== req.user?.id) delete slot.bookedByStudentId
+    return slot
+  })
+  return sendSuccess(res, { slots })
 })
 
-router.get('/:slug/newsletters', async (req, res, next) => {
-  try {
-    const { data: club, error: clubErr } = await supabase
-      .from('clubs')
-      .select('id')
-      .eq('slug', req.params.slug)
-      .single()
-    if (clubErr || !club) return sendError(res, 'Club not found', 404)
+router.get('/:idOrSlug', async (req, res) => sendSuccess(res, { club: await s.getClub(req.params.idOrSlug) }))
 
-    const { data, error } = await supabase
-      .from('newsletters')
-      .select('*')
-      .eq('club_id', club.id)
-      .order('published_at', { ascending: false })
-    if (error) throw new Error(error.message)
-    return sendSuccess(res, { newsletters: data || [], total: (data || []).length })
-  } catch (err) {
-    next(err)
-  }
-})
+// ── Signed-in students ────────────────────────────────────────────────────
+router.post('/:id/follow', auth, v.clubId, validate, async (req, res) =>
+  sendSuccess(res, await s.follow(req.params.id, req.user.id)))
+router.delete('/:id/follow', auth, v.clubId, validate, async (req, res) =>
+  sendSuccess(res, await s.unfollow(req.params.id, req.user.id)))
 
-router.get('/:slug', c.getBySlug)
-router.put('/:id', auth, adminRoles, updateClubValidator, validate, c.update)
-router.patch('/:id/recruiting', auth, adminRoles, recruitingValidator, validate, c.setRecruiting)
-router.put('/:id/spotlight', auth, adminRoles, c.updateSpotlight)
-router.post('/:id/events', auth, adminRoles, eventValidator, validate, c.addEvent)
-router.put('/:id/events/:eventId', auth, adminRoles, eventValidator, validate, c.updateEvent)
-router.delete('/:id/events/:eventId', auth, adminRoles, c.deleteEvent)
-router.post('/:id/announcements', auth, adminRoles, announcementValidator, validate, c.addAnnouncement)
-router.put('/:id/social-links', auth, adminRoles, socialLinksValidator, validate, c.updateSocialLinks)
-router.get('/:id/slots', c.getSlots)
-router.post('/:id/slots', auth, adminRoles, slotValidator, validate, c.addSlot)
-router.delete('/:id/slots/:slotId', auth, adminRoles, c.deleteSlot)
-router.get('/:id/members', c.getMembers)
-router.delete('/:id/members/:userId', auth, adminRoles, c.removeMember)
-router.get('/:id/committees', c.getCommittees)
-router.post('/:id/committees', auth, adminRoles, committeeValidator, validate, c.addCommittee)
-router.put('/:id/committees/:committeeId', auth, adminRoles, committeeValidator, validate, c.updateCommittee)
-router.delete('/:id/committees/:committeeId', auth, adminRoles, c.deleteCommittee)
+// ── Club admins (of this club only) ───────────────────────────────────────
+router.patch('/:id', admin, v.updateClubValidator, validate, async (req, res) =>
+  sendSuccess(res, { club: await s.updateClub(req.params.id, req.body) }))
+
+router.patch('/:id/recruiting', admin, v.recruitingValidator, validate, async (req, res) =>
+  sendSuccess(res, { club: await s.updateClub(req.params.id, { isRecruiting: req.body.isRecruiting }) }))
+
+router.post('/:id/events', admin, v.addEventValidator, validate, async (req, res) =>
+  sendSuccess(res, { event: await s.addEvent(req.params.id, req.body) }, 201))
+router.patch('/:id/events/:eventId', admin, v.updateEventValidator, validate, async (req, res) =>
+  sendSuccess(res, { event: await s.updateEvent(req.params.id, req.params.eventId, req.body) }))
+router.delete('/:id/events/:eventId', admin, v.eventIdValidator, validate, async (req, res) =>
+  sendSuccess(res, await s.deleteEvent(req.params.id, req.params.eventId)))
+
+router.post('/:id/slots', admin, v.addSlotValidator, validate, async (req, res) =>
+  sendSuccess(res, { slot: await s.addSlot(req.params.id, req.body) }, 201))
+router.delete('/:id/slots/:slotId', admin, v.slotIdValidator, validate, async (req, res) =>
+  sendSuccess(res, await s.deleteSlot(req.params.id, req.params.slotId)))
 
 module.exports = router

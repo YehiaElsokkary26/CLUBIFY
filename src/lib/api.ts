@@ -25,6 +25,8 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   let res: Response
   try {
     res = await fetch(`${API_BASE_URL}${path}`, {
+      // Sends the httpOnly refresh cookie to /auth/*
+      credentials: 'include',
       ...rest,
       headers: {
         'Content-Type': 'application/json',

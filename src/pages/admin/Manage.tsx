@@ -6,7 +6,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
-import { getClub, updateClub, addEvent, getEvents, removeEvent } from '../../lib/db'
+import { getClub, updateClub, addEvent, getEvents, removeEvent, newId } from '../../lib/db'
 import { cn } from '../../lib/utils'
 import type { ClubEvent } from '../../data/types'
 
@@ -209,7 +209,7 @@ export function AdminManage() {
                 <button
                   onClick={() => {
                     if (!newEvent.title || !newEvent.date) { toast('Title and date required', 'error'); return }
-                    const ev: ClubEvent = { id: `e${Date.now()}`, clubId: adminClub?.id ?? '', title: newEvent.title!, date: newEvent.date!, time: newEvent.time || '', location: newEvent.location || '', description: '', type: newEvent.type || 'Workshop' }
+                    const ev: ClubEvent = { id: newId(), clubId: adminClub?.id ?? '', title: newEvent.title!, date: newEvent.date!, time: newEvent.time || '', location: newEvent.location || '', description: '', type: newEvent.type || 'Workshop' }
                     addEvent(ev)
                     setEvents((prev) => [...prev, ev])
                     setNewEvent({ type: 'Workshop', clubId: adminClub?.id ?? '' })

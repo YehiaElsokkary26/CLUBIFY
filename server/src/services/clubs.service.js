@@ -1,312 +1,138 @@
 const supabase = require('../config/supabase')
+const { toClub, toEvent, toSlot, fromClubUpdates, fromEventUpdates } = require('../utils/mappers')
+const { httpError, dbError } = require('../utils/httpError')
 
-async function getAll({ category, search, recruiting } = {}) {
-  try {
-    let query = supabase.from('clubs').select('*')
-    if (category) query = query.eq('category', category)
-    if (search) query = query.ilike('name', `%${search}%`)
-    if (recruiting === 'true' || recruiting === true) query = query.eq('is_recruiting', true)
-    const { data, error } = await query
-    if (error) throw new Error(error.message)
-    return { clubs: data, total: data.length }
-  } catch (err) {
-    throw new Error(err.message)
+function groupBy(rows, key) {
+  const map = new Map()
+  for (const r of rows || []) {
+    if (!map.has(r[key])) map.set(r[key], [])
+    map.get(r[key]).push(r)
   }
+  return map
 }
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+// Every club with its committees, events and leadership board, in app shape.
+async function listClubs() {
+  const [clubs, committees, events, staff] = await Promise.all([
+    supabase.from('clubs').select('*').order('name'),
+    supabase.from('committees').select('*').order('created_at'),
+    supabase.from('events').select('*').order('date'),
+    supabase.from('club_staff').select('*').order('display_order'),
+  ])
+  for (const r of [clubs, committees, events, staff]) if (r.error) throw dbError(r.error)
 
-async function getBySlug(idOrSlug) {
-  try {
-    const lookupField = UUID_RE.test(idOrSlug) ? 'id' : 'slug'
-    const { data: club, error } = await supabase.from('clubs').select('*').eq(lookupField, idOrSlug).single()
-    if (error) throw new Error('Club not found')
-
-    const [{ data: committees }, { data: staff }, { data: events }] = await Promise.all([
-      supabase.from('committees').select('*').eq('club_id', club.id),
-      supabase.from('club_staff').select('*').eq('club_id', club.id).order('display_order'),
-      supabase.from('events').select('*').eq('club_id', club.id),
-    ])
-
-    return {
-      ...club,
-      committees: committees || [],
-      staff: staff || [],
-      events: events || [],
-    }
-  } catch (err) {
-    throw new Error(err.message)
+  const byClub = {
+    committees: groupBy(committees.data, 'club_id'),
+    events: groupBy(events.data, 'club_id'),
+    staff: groupBy(staff.data, 'club_id'),
   }
+  return clubs.data.map((c) =>
+    toClub(c, {
+      committees: byClub.committees.get(c.id) || [],
+      events: byClub.events.get(c.id) || [],
+      staff: byClub.staff.get(c.id) || [],
+    })
+  )
 }
 
-async function update(id, data) {
-  try {
-    const { data: updated, error } = await supabase
-      .from('clubs')
-      .update(data)
-      .eq('id', id)
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-    return updated
-  } catch (err) {
-    throw new Error(err.message)
-  }
+async function getClub(idOrSlug) {
+  const clubs = await listClubs()
+  const club = clubs.find((c) => c.id === idOrSlug || c.slug === idOrSlug)
+  if (!club) throw httpError(404, 'Club not found')
+  return club
 }
 
-async function setRecruiting(id, isRecruiting) {
-  try {
-    const { data, error } = await supabase
-      .from('clubs')
-      .update({ is_recruiting: isRecruiting })
-      .eq('id', id)
-      .select('id, is_recruiting')
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
-  }
+async function updateClub(id, body) {
+  const row = fromClubUpdates(body)
+  if (!Object.keys(row).length) throw httpError(400, 'Nothing to update')
+  row.updated_at = new Date().toISOString()
+  const { data, error } = await supabase.from('clubs').update(row).eq('id', id).select('id').maybeSingle()
+  if (error) throw dbError(error)
+  if (!data) throw httpError(404, 'Club not found')
+  return getClub(id)
 }
 
-async function updateSpotlight(id, spotlightData) {
-  try {
-    const { data, error } = await supabase
-      .from('clubs')
-      .update({ spotlight: spotlightData })
-      .eq('id', id)
-      .select('id, spotlight')
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
-  }
+// ── Events ─────────────────────────────────────────────────────────────────
+
+async function addEvent(clubId, body) {
+  const row = { ...fromEventUpdates(body), club_id: clubId }
+  if (body.id) row.id = body.id
+  const { data, error } = await supabase.from('events').insert(row).select().single()
+  if (error) throw dbError(error, 'An event with this id already exists')
+  return toEvent(data)
 }
 
-async function addEvent(clubId, eventData) {
-  try {
-    const { data, error } = await supabase
-      .from('events')
-      .insert({ club_id: clubId, ...eventData })
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function updateEvent(clubId, eventId, eventData) {
-  try {
-    const { data, error } = await supabase
-      .from('events')
-      .update(eventData)
-      .eq('id', eventId)
-      .eq('club_id', clubId)
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
-  }
+async function updateEvent(clubId, eventId, body) {
+  const row = fromEventUpdates(body)
+  if (!Object.keys(row).length) throw httpError(400, 'Nothing to update')
+  row.updated_at = new Date().toISOString()
+  const { data, error } = await supabase
+    .from('events').update(row).eq('id', eventId).eq('club_id', clubId).select().maybeSingle()
+  if (error) throw dbError(error)
+  if (!data) throw httpError(404, 'Event not found')
+  return toEvent(data)
 }
 
 async function deleteEvent(clubId, eventId) {
-  try {
-    const { error } = await supabase
-      .from('events')
-      .delete()
-      .eq('id', eventId)
-      .eq('club_id', clubId)
-    if (error) throw new Error(error.message)
-    return { deleted: true, eventId }
-  } catch (err) {
-    throw new Error(err.message)
-  }
+  const { data, error } = await supabase
+    .from('events').delete().eq('id', eventId).eq('club_id', clubId).select('id')
+  if (error) throw dbError(error)
+  if (!data.length) throw httpError(404, 'Event not found')
+  return { deleted: true, id: eventId }
 }
 
-async function addAnnouncement(clubId, { title, body, audience, createdBy }) {
-  try {
-    const { data: club } = await supabase.from('clubs').select('name').eq('id', clubId).single()
-    const { data, error } = await supabase
-      .from('announcements')
-      .insert({
-        club_id: clubId,
-        club_name: club?.name || null,
-        title,
-        body,
-        audience,
-        created_by: createdBy,
-      })
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
-  }
+// ── Interview slots ────────────────────────────────────────────────────────
+
+async function listSlots(clubId) {
+  const { data, error } = await supabase
+    .from('interview_slots').select('*').eq('club_id', clubId).order('datetime')
+  if (error) throw dbError(error)
+  return data
 }
 
-async function updateSocialLinks(clubId, socialLinks) {
-  try {
-    const { data, error } = await supabase
-      .from('clubs')
-      .update({ social_links: socialLinks })
-      .eq('id', clubId)
-      .select('id, social_links')
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
+async function addSlot(clubId, { id, datetime, committeeId }) {
+  if (committeeId) {
+    const { data: cm } = await supabase
+      .from('committees').select('id').eq('id', committeeId).eq('club_id', clubId).maybeSingle()
+    if (!cm) throw httpError(400, 'Committee does not belong to this club')
   }
-}
-
-async function getSlots(clubId, availableOnly) {
-  try {
-    let query = supabase.from('interview_slots').select('*').eq('club_id', clubId)
-    if (availableOnly) query = query.eq('is_booked', false)
-    const { data, error } = await query
-    if (error) throw new Error(error.message)
-    return { slots: data }
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function addSlot(clubId, { datetimes = [] } = {}) {
-  try {
-    const rows = datetimes.map((dt) => ({ club_id: clubId, datetime: dt }))
-    const { data, error } = await supabase.from('interview_slots').insert(rows).select()
-    if (error) throw new Error(error.message)
-    return { created: data.length, slots: data }
-  } catch (err) {
-    throw new Error(err.message)
-  }
+  const row = { club_id: clubId, datetime, committee_id: committeeId || null }
+  if (id) row.id = id
+  const { data, error } = await supabase.from('interview_slots').insert(row).select().single()
+  if (error) throw dbError(error, 'A slot with this id already exists')
+  return toSlot(data)
 }
 
 async function deleteSlot(clubId, slotId) {
-  try {
-    const { data: slot, error: fetchError } = await supabase
-      .from('interview_slots')
-      .select('is_booked')
-      .eq('id', slotId)
-      .single()
-    if (fetchError) throw new Error('Slot not found')
-    if (slot.is_booked) {
-      const err = new Error('SLOT_BOOKED')
-      err.statusCode = 409
-      throw err
-    }
-    const { error } = await supabase
-      .from('interview_slots')
-      .delete()
-      .eq('id', slotId)
-      .eq('club_id', clubId)
-    if (error) throw new Error(error.message)
-    return { deleted: true, slotId }
-  } catch (err) {
-    throw new Error(err.message)
-  }
+  const { data: slot, error } = await supabase
+    .from('interview_slots').select('id, is_booked').eq('id', slotId).eq('club_id', clubId).maybeSingle()
+  if (error) throw dbError(error)
+  if (!slot) throw httpError(404, 'Slot not found')
+  if (slot.is_booked) throw httpError(409, 'SLOT_BOOKED')
+  const { error: delErr } = await supabase.from('interview_slots').delete().eq('id', slotId)
+  if (delErr) throw dbError(delErr)
+  return { deleted: true, id: slotId }
 }
 
-async function getMembers(clubId) {
-  try {
-    const { data, error } = await supabase
-      .from('club_members')
-      .select('*, profiles(name, avatar_url)')
-      .eq('club_id', clubId)
-    if (error) throw new Error(error.message)
-    return { members: data }
-  } catch (err) {
-    throw new Error(err.message)
-  }
+// ── Following ──────────────────────────────────────────────────────────────
+
+async function follow(clubId, userId) {
+  const { error } = await supabase
+    .from('club_follows')
+    .upsert({ club_id: clubId, user_id: userId }, { onConflict: 'club_id,user_id', ignoreDuplicates: true })
+  if (error) throw dbError(error)
+  return { following: true, clubId }
 }
 
-async function removeMember(clubId, userId) {
-  try {
-    const { data: club } = await supabase
-      .from('clubs')
-      .select('member_count')
-      .eq('id', clubId)
-      .single()
-    await supabase.from('club_members').delete().eq('club_id', clubId).eq('user_id', userId)
-    await supabase
-      .from('clubs')
-      .update({ member_count: Math.max(0, (club?.member_count || 0) - 1) })
-      .eq('id', clubId)
-    return { removed: true, userId }
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function getCommittees(clubId) {
-  try {
-    const { data, error } = await supabase.from('committees').select('*').eq('club_id', clubId)
-    if (error) throw new Error(error.message)
-    return { committees: data }
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function addCommittee(clubId, { name, description }) {
-  try {
-    const { data, error } = await supabase
-      .from('committees')
-      .insert({ club_id: clubId, name, description })
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-    return data
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function updateCommittee(clubId, committeeId, data) {
-  try {
-    const { data: updated, error } = await supabase
-      .from('committees')
-      .update(data)
-      .eq('id', committeeId)
-      .eq('club_id', clubId)
-      .select()
-      .single()
-    if (error) throw new Error(error.message)
-    return updated
-  } catch (err) {
-    throw new Error(err.message)
-  }
-}
-
-async function deleteCommittee(clubId, committeeId) {
-  try {
-    const { data: apps } = await supabase
-      .from('applications')
-      .select('id')
-      .eq('entity_id', clubId)
-      .eq('status', 'pending')
-    if (apps && apps.length > 0) {
-      const err = new Error('Cannot delete committee with pending applications')
-      err.statusCode = 409
-      throw err
-    }
-    const { error } = await supabase.from('committees').delete().eq('id', committeeId)
-    if (error) throw new Error(error.message)
-    return { deleted: true, committeeId }
-  } catch (err) {
-    throw new Error(err.message)
-  }
+async function unfollow(clubId, userId) {
+  const { error } = await supabase.from('club_follows').delete().eq('club_id', clubId).eq('user_id', userId)
+  if (error) throw dbError(error)
+  return { following: false, clubId }
 }
 
 module.exports = {
-  getAll, getBySlug, update, setRecruiting, updateSpotlight,
-  addEvent, updateEvent, deleteEvent, addAnnouncement, updateSocialLinks,
-  getSlots, addSlot, deleteSlot, getMembers, removeMember,
-  getCommittees, addCommittee, updateCommittee, deleteCommittee,
+  listClubs, getClub, updateClub,
+  addEvent, updateEvent, deleteEvent,
+  listSlots, addSlot, deleteSlot,
+  follow, unfollow,
 }

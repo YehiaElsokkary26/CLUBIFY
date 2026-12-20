@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Re-creates the CLUBIFY tables in the local Supabase (supabase/local) and
+# loads the seed data. Everything in the public schema is dropped first.
+# Usage: npm run db:reset
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+COMPOSE="docker compose -f supabase/local/docker-compose.yml"
+PSQL="$COMPOSE exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q"
+
+echo "Waiting for the database..."
+for _ in $(seq 1 60); do
+  if $COMPOSE exec -T db pg_isready -U postgres -h localhost >/dev/null 2>&1; then break; fi
+  sleep 1
+done
+
+echo "Waiting for Auth to create its tables..."
+for _ in $(seq 1 60); do
+  if $PSQL -tAc "select to_regclass('auth.identities') is not null" 2>/dev/null | grep -q t; then break; fi
+  sleep 1
+done
+
+echo "Dropping old data..."
+$PSQL <<'SQL'
+DELETE FROM auth.users;
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON SCHEMA public TO postgres, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES    TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;
+SQL
+
+for f in supabase/migrations/*.sql; do
+  echo "Applying $f"
+  { echo "SET client_min_messages = warning;"; cat "$f"; } | $PSQL -f -
+done
+
+echo "Loading supabase/seed.sql"
+{ echo "SET client_min_messages = warning;"; cat supabase/seed.sql; } | $PSQL -f -
+
+# Tell the REST API to reload the schema
+$PSQL -c "NOTIFY pgrst, 'reload schema';"
+echo "Done."

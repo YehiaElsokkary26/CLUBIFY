@@ -9,8 +9,8 @@ import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { EventCard } from '../../components/cards/EventCard'
 import { cn, getTimeOfDay, formatDateShort } from '../../lib/utils'
 import { getUpcomingEvents } from '../../data/events'
-import { getRecruitingClubs, computeClubOfWeek, getClubHighlights, getAllMembersOfMonth } from '../../data/clubs'
-import { getClubs } from '../../lib/db'
+import { computeClubOfWeek, getClubHighlights, getAllMembersOfMonth } from '../../data/clubs'
+import { getClubs, getClub, resolveClubId } from '../../lib/db'
 import { announcementPool } from '../../data/announcements'
 import type { Announcement } from '../../data/types'
 
@@ -35,7 +35,7 @@ export function Home() {
 
   const dbClubs = getClubs()
   const upcomingEvents = getUpcomingEvents(6)
-  const recruitingClubs = getRecruitingClubs()
+  const recruitingClubs = dbClubs.filter((c) => c.isRecruiting)
   const cotw = computeClubOfWeek(dbClubs)
   const highlights = getClubHighlights(4, dbClubs)
   const membersOfMonth = getAllMembersOfMonth(dbClubs).slice(0, 6)
@@ -47,7 +47,7 @@ export function Home() {
   }
 
   const feedItems = feedFilter === 'My Clubs'
-    ? adminAnnouncements.filter((a: Announcement) => user?.joinedClubs.includes(a.clubId))
+    ? adminAnnouncements.filter((a: Announcement) => user?.joinedClubs.includes(resolveClubId(a.clubId)))
     : adminAnnouncements
 
   return (
@@ -320,7 +320,7 @@ export function Home() {
           <div className="space-y-3">
             <AnimatePresence>
               {feedItems.length > 0 ? feedItems.map((item: Announcement, i: number) => {
-                const club = dbClubs.find((c) => c.id === item.clubId)
+                const club = getClub(item.clubId)
                 return (
                   <motion.div
                     key={item.id}

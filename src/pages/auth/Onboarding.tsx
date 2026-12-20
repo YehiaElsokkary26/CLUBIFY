@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, Sparkles } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
-import { clubs } from '../../data/clubs'
+import { getClubs } from '../../lib/db'
 import { cn } from '../../lib/utils'
 
 type Interest = string
@@ -45,7 +45,7 @@ export function Onboarding() {
 
   const getRecommendedClubs = () => {
     const cats = new Set(selectedInterests.flatMap((i) => categoryMap[i] || []))
-    return clubs.filter((c) => cats.has(c.category)).slice(0, 3)
+    return getClubs().filter((c) => cats.has(c.category)).slice(0, 3)
   }
 
   const handleNext = () => {

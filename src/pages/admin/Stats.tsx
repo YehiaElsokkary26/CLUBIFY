@@ -33,6 +33,8 @@ export function AdminStats() {
 
   const pending = apps.filter((a) => a.status === 'pending')
   const interviewed = apps.filter((a) => a.status === 'interview_scheduled')
+  // Waiting for a decision: new applications and those with an interview booked
+  const toReview = [...interviewed, ...pending]
   const accepted = apps.filter((a) => a.status === 'accepted')
 
   const funnelData = [
@@ -141,25 +143,28 @@ export function AdminStats() {
         {/* Pending Application Review */}
         <div className={cn('rounded-2xl p-5', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
           <h3 className={cn('text-sm font-bold font-display tracking-wide mb-3', isDark ? 'text-white' : 'text-ink')}>
-            Pending Applications
-            {pending.length > 0 && (
+            Applications to Review
+            {toReview.length > 0 && (
               <span className="ml-2 px-2 py-0.5 rounded-full bg-[#7C3AED]/10 text-[#7C3AED] text-[10px] font-black font-body">
-                {pending.length}
+                {toReview.length}
               </span>
             )}
           </h3>
-          {pending.length === 0 ? (
+          {toReview.length === 0 ? (
             <p className={cn('text-xs font-body text-center py-4', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
-              No pending applications
+              Nothing to review
             </p>
           ) : (
             <div className="space-y-3">
-              {pending.map((app) => (
+              {toReview.map((app) => (
                 <div key={app.id} className={cn('p-3 rounded-xl', isDark ? 'bg-surface-2' : 'bg-background')}>
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="flex-1 min-w-0">
                       <p className={cn('text-xs font-bold font-body truncate', isDark ? 'text-white' : 'text-ink')}>{app.studentName}</p>
-                      <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{app.committeeName}</p>
+                      <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
+                        {app.committeeName}
+                        {app.status === 'interview_scheduled' && ' · Interview booked'}
+                      </p>
                     </div>
                     <span className="text-[10px] font-mono text-ink-subtle flex-shrink-0">
                       {new Date(app.appliedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}

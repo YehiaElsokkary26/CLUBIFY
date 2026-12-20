@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "npm --prefix server run dev",
+    "db:up": "docker compose -f supabase/local/docker-compose.yml up -d",
+    "db:down": "docker compose -f supabase/local/docker-compose.yml down",
+    "db:reset": "./scripts/db-reset.sh",
+    "db:seed:generate": "node --experimental-strip-types scripts/generate-seed.mjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.11",
