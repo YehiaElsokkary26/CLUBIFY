@@ -5,11 +5,10 @@ import { Plus, Trash2, Edit2, X, Check, Image as ImageIcon, Paperclip, FileText,
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { pushNotification } from '../../hooks/useNotifications'
-import { announcementPool as initialAnnouncements } from '../../data/announcements'
 import { cn } from '../../lib/utils'
-import { resolveClubId } from '../../lib/db'
+import { addPost, getClub, getPosts, newId, removePost, updatePost } from '../../lib/db'
+import { DiscoverCard } from '../../components/discover/DiscoverCard'
 import type { Announcement, PostAttachment } from '../../data/types'
 
 const ALLOWED_EXT = ['pdf', 'png', 'jpg', 'jpeg']
@@ -20,10 +19,11 @@ export function AdminFeed() {
   const { isDark } = useTheme()
   const { toast } = useToast()
   const navigate = useNavigate()
-  const [posts, setPosts] = useLocalStorage<Announcement[]>('admin_announcements', initialAnnouncements)
   // Each admin only sees and manages their own club's posts
-  const clubId = user?.managedClubId ?? ''
-  const clubPosts = posts.filter((p) => resolveClubId(p.clubId) === resolveClubId(clubId))
+  const club = getClub(user?.managedClubId ?? '')
+  const clubId = club?.id ?? ''
+  const [clubPosts, setClubPosts] = useState<Announcement[]>(() => (clubId ? getPosts(clubId) : []))
+  const refresh = () => setClubPosts(clubId ? getPosts(clubId) : [])
   const [showForm, setShowForm] = useState(false)
   const [editId, setEditId] = useState<string | null>(null)
   const [title, setTitle] = useState('')
@@ -76,28 +76,30 @@ export function AdminFeed() {
     if (!body.trim()) { toast('Description is required', 'error'); return }
 
     if (editId) {
-      setPosts((prev) => prev.map((p) => p.id === editId ? {
-        ...p, title, body,
-        imageUrl: imageUrl || undefined,
+      updatePost(editId, {
+        title, body,
+        imageUrl: imageUrl || '',
         attachments: attachments.length ? attachments : undefined,
         targetAudience: audience,
-      } : p))
+      })
       toast('Post updated!', 'success')
     } else {
+      if (!clubId) { toast('Your account is not linked to a club', 'error'); return }
       const newPost: Announcement = {
-        id: `a${Date.now()}`,
+        id: newId(),
         title, body,
         imageUrl: imageUrl || undefined,
         attachments: attachments.length ? attachments : undefined,
         targetAudience: audience,
-        clubId: clubId || 'c1',
+        clubId,
         createdAt: new Date().toISOString(),
         author: user?.name || 'Admin',
       }
-      setPosts((prev) => [newPost, ...prev])
+      addPost(newPost)
       pushNotification({ type: 'announcement', title: newPost.title, body: newPost.body, timestamp: newPost.createdAt })
       toast('Post published!', 'success')
     }
+    refresh()
     resetForm()
   }
 
@@ -110,7 +112,8 @@ export function AdminFeed() {
   }
 
   const handleDelete = (id: string) => {
-    setPosts((prev) => prev.filter((p) => p.id !== id))
+    removePost(id)
+    refresh()
     toast('Post deleted', 'info')
   }
 
@@ -289,6 +292,25 @@ export function AdminFeed() {
                   ))}
                 </div>
               </div>
+
+              {/* How the post will look on students' Discover feed */}
+              {club && (title.trim() || imageUrl) && (
+                <div>
+                  <p className={cn('type-label mb-1.5 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Preview on Discover</p>
+                  <div className="w-1/2">
+                    <DiscoverCard
+                      index={0}
+                      saved={false}
+                      joined={false}
+                      onOpen={() => {}}
+                      item={{
+                        kind: 'post', id: editId ?? 'preview', club, score: 0,
+                        post: { id: 'preview', title: title || 'Your heading', body, imageUrl: imageUrl || undefined, targetAudience: audience, clubId, createdAt: new Date().toISOString(), author: user?.name || '' },
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
 
               <motion.button
                 whileTap={{ scale: 0.97 }}

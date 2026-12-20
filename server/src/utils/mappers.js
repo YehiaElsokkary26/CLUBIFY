@@ -159,7 +159,22 @@ function fromProfileUpdates(body) {
   return row
 }
 
+// Club post (announcements row) in the app's Announcement shape
+function toPost(r) {
+  return {
+    id: r.id,
+    clubId: r.club_id,
+    title: r.title,
+    body: r.body,
+    ...(r.image_url ? { imageUrl: r.image_url } : {}),
+    targetAudience: r.audience === 'members' ? 'Members' : 'All',
+    createdAt: r.created_at,
+    author: r.author_name || r.club_name || '',
+  }
+}
+
 module.exports = {
+  toPost,
   toClub, toCommittee, toEvent, toMember, toSlot, toApplication, toUser,
   fromClubUpdates, fromEventUpdates, fromProfileUpdates, CLUB_WRITABLE,
 }

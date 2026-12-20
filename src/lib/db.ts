@@ -7,8 +7,9 @@
  * API through syncWrite.
  */
 
-import type { Club, ClubEvent, Committee } from '../data/types'
+import type { Announcement, Club, ClubEvent } from '../data/types'
 import { clubs as SEED_CLUBS } from '../data/clubs'
+import { announcementPool as SEED_POSTS } from '../data/announcements'
 import { syncWrite } from './backend'
 
 // ─── Extra types not in types.ts yet ──────────────────────────────────────────
@@ -50,7 +51,9 @@ const K = {
   slots:        'clubify_db_slots',
   applications: 'clubify_db_applications',
   admins:       'clubify_db_admins',
-  seeded:       'clubify_db_seeded_v8',
+  posts:        'clubify_db_posts',
+  saves:        'clubify_db_saves',
+  seeded:       'clubify_db_seeded_v9',
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -104,7 +107,7 @@ export function initDB(): void {
 
   // Wipe data keys only — preserve session, onboarded, terms, and user-written keys
   // so a seed-version bump never silently logs the user out.
-  const DATA_KEYS = [K.clubs, K.events, K.slots, K.applications, K.admins]
+  const DATA_KEYS = [K.clubs, K.events, K.slots, K.applications, K.admins, K.posts, K.saves]
   DATA_KEYS.forEach((k) => localStorage.removeItem(k))
 
   write(K.clubs, SEED_CLUBS)
@@ -112,6 +115,8 @@ export function initDB(): void {
   write(K.slots, [] as InterviewSlot[])
   write(K.applications, [] as Application[])
   write(K.admins, SEED_ADMINS)
+  write(K.posts, SEED_POSTS)
+  write(K.saves, [] as string[])
   localStorage.setItem(K.seeded, '1')
 }
 
@@ -121,17 +126,22 @@ export function replaceAll(data: {
   events: ClubEvent[]
   slots: InterviewSlot[]
   applications: Application[]
+  posts?: unknown[]
+  saves?: string[]
 }): void {
   write(K.clubs, data.clubs)
   write(K.events, data.events)
   write(K.slots, data.slots)
   write(K.applications, data.applications)
+  write(K.posts, (data.posts ?? []) as Announcement[])
+  write(K.saves, data.saves ?? [])
   localStorage.setItem(K.seeded, '1')
 }
 
 /** Drops cached applications (on sign-out, so the next user can't see them). */
 export function clearPrivateData(): void {
   write(K.applications, [] as Application[])
+  write(K.saves, [] as string[])
 }
 
 // ─── Clubs ────────────────────────────────────────────────────────────────────
@@ -323,4 +333,63 @@ export function setAdminClub(email: string, clubId: string): void {
     admins[idx] = { email, clubId }
     write(K.admins, admins)
   }
+}
+
+// ─── Club posts (Discover feed and the admin Feed Manager) ───────────────────
+
+export function getPosts(clubId?: string): Announcement[] {
+  const all = read<Announcement[]>(K.posts, SEED_POSTS)
+  if (!clubId) return all
+  const id = resolveClubId(clubId)
+  return all.filter((p) => resolveClubId(p.clubId) === id)
+}
+
+function postBody(p: Partial<Announcement>) {
+  const { title, body, imageUrl, targetAudience } = p
+  return Object.fromEntries(
+    Object.entries({ title, body, imageUrl, targetAudience }).filter(([, v]) => v !== undefined)
+  )
+}
+
+export function addPost(post: Announcement): void {
+  write(K.posts, [post, ...read<Announcement[]>(K.posts, SEED_POSTS)])
+  syncWrite('POST', `/clubs/${post.clubId}/posts`, { id: post.id, ...postBody(post) })
+}
+
+export function updatePost(postId: string, updates: Partial<Announcement>): void {
+  const posts = read<Announcement[]>(K.posts, SEED_POSTS)
+  const idx = posts.findIndex((p) => p.id === postId)
+  if (idx === -1) return
+  posts[idx] = { ...posts[idx], ...updates }
+  write(K.posts, posts)
+  syncWrite('PATCH', `/clubs/${posts[idx].clubId}/posts/${postId}`, postBody(updates))
+}
+
+export function removePost(postId: string): void {
+  const posts = read<Announcement[]>(K.posts, SEED_POSTS)
+  const post = posts.find((p) => p.id === postId)
+  write(K.posts, posts.filter((p) => p.id !== postId))
+  if (post) syncWrite('DELETE', `/clubs/${post.clubId}/posts/${postId}`)
+}
+
+// ─── Saved cards ("event:<id>" / "post:<id>") ────────────────────────────────
+
+export type SaveKind = 'event' | 'post'
+
+export function getSaves(): string[] {
+  return read<string[]>(K.saves, [])
+}
+
+export function isSaved(kind: SaveKind, id: string): boolean {
+  return getSaves().includes(`${kind}:${id}`)
+}
+
+/** Saves or unsaves a card; returns the new state. */
+export function toggleSave(kind: SaveKind, id: string): boolean {
+  const key = `${kind}:${id}`
+  const saves = getSaves()
+  const saved = !saves.includes(key)
+  write(K.saves, saved ? [...saves, key] : saves.filter((k) => k !== key))
+  syncWrite(saved ? 'POST' : 'DELETE', `/feed/saves/${kind}/${id}`)
+  return saved
 }

@@ -16,6 +16,7 @@ import { dirname, join } from 'node:path'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { clubs } = await import(join(root, 'src/data/clubs.ts'))
+const { announcementPool } = await import(join(root, 'src/data/announcements.ts'))
 
 const DEMO_PASSWORD = 'demo1234'
 
@@ -64,6 +65,14 @@ for (const c of clubs) {
   for (const e of c.events) {
     out.push(`INSERT INTO public.events (id, club_id, title, description, date, time, location, type, image) VALUES (${q(uuidFor('event', e.id))}, ${q(uuidFor('club', c.id))}, ${q(e.title)}, ${q(e.description)}, ${q(e.date)}, ${q(e.time)}, ${q(e.location)}, ${q(e.type)}, ${q(e.image)}) ON CONFLICT (id) DO NOTHING;`)
   }
+}
+
+// ── Club posts (Discover feed) ─────────────────────────────────────────────
+out.push('\n-- Club posts (announcements)')
+for (const a of announcementPool) {
+  const club = clubs.find((c) => c.id === a.clubId)
+  if (!club) continue
+  out.push(`INSERT INTO public.announcements (id, club_id, club_name, title, body, audience, image_url, author_name, created_at) VALUES (${q(uuidFor('post', a.id))}, ${q(uuidFor('club', club.id))}, ${q(club.name)}, ${q(a.title)}, ${q(a.body)}, ${q(a.targetAudience === 'Members' ? 'members' : 'all')}, ${q(a.imageUrl)}, ${q(a.author)}, ${q(a.createdAt)}) ON CONFLICT (id) DO NOTHING;`)
 }
 
 // ── Leadership boards ──────────────────────────────────────────────────────
@@ -129,4 +138,4 @@ UPDATE public.profiles SET name = ${q(u.name)}, role = ${q(u.role)}, guc_id = ${
 }
 
 writeFileSync(join(root, 'supabase/seed.sql'), out.join('\n') + '\n')
-console.log(`Wrote supabase/seed.sql: ${clubs.length} clubs, ${admins.length + 1} demo accounts`)
+console.log(`Wrote supabase/seed.sql: ${clubs.length} clubs, ${announcementPool.length} posts, ${admins.length + 1} demo accounts`)

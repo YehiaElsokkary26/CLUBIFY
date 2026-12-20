@@ -6,7 +6,9 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
 import { cn } from '../../lib/utils'
-import { getClubs } from '../../lib/db'
+import { getClubs, getSaves, getEvents, getPosts, resolveClubId } from '../../lib/db'
+import { dayLabel } from '../../components/discover/cardHelpers'
+import { daysUntil } from '../../lib/discover'
 import { getUpcomingEvents } from '../../data/events'
 
 function clubEmoji(category: string): string {
@@ -39,6 +41,19 @@ export function Profile() {
   if (!user) return null
 
   const myClubs = getClubs().filter((c) => user.joinedClubs.includes(c.id))
+  // Events and posts saved from Discover, newest save first
+  const clubs = getClubs()
+  const saved = getSaves().slice().reverse().flatMap((key) => {
+    const [kind, id] = key.split(':')
+    if (kind === 'event') {
+      const e = getEvents().find((x) => x.id === id)
+      const c = e && clubs.find((x) => x.id === resolveClubId(e.clubId))
+      return e ? [{ key, kind, title: e.title, slug: c?.slug, sub: `${dayLabel(e.date, daysUntil(e.date))} · ${c?.name ?? ''}` }] : []
+    }
+    const p = getPosts().find((x) => x.id === id)
+    const c = p && clubs.find((x) => x.id === resolveClubId(p.clubId))
+    return p ? [{ key, kind, title: p.title, slug: c?.slug, sub: c?.name ?? '' }] : []
+  })
   const upcomingForMe = getUpcomingEvents(3).filter((e) => user.joinedClubs.includes(e.clubId))
 
   const saveBio = () => {
@@ -262,6 +277,31 @@ export function Profile() {
                   </div>
                   <span className="text-xs font-semibold font-body text-ink">{club.name.replace('GUC ', '')}</span>
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Saved from Discover */}
+        {saved.length > 0 && (
+          <div className="rounded-2xl p-4 bg-surface shadow-sm">
+            <p className="text-[10px] font-semibold uppercase tracking-widest mb-3 font-body text-ink-muted">Saved · {saved.length}</p>
+            <div className="space-y-2">
+              {saved.map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  onClick={() => s.slug && navigate(`/student/clubs/${s.slug}`)}
+                  className="w-full flex items-center gap-3 text-left"
+                >
+                  <span className={cn('w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0', s.kind === 'event' ? 'bg-brand-tint' : 'bg-accent-tint')} aria-hidden>
+                    {s.kind === 'event' ? '📅' : '📌'}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-bold font-body text-ink truncate">{s.title}</span>
+                    <span className="block text-[10px] font-body text-ink-muted truncate">{s.sub}</span>
+                  </span>
+                </button>
               ))}
             </div>
           </div>
