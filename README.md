@@ -102,7 +102,7 @@ How it fits together:
 ## Features
 
 ### Student Shell
-- **Home** — Dashboard with greeting, profile completion, Club Spotlight, Recruitment Alert, upcoming events feed, Member of the Month
+- **Home** — Pinterest-style **Discover GUC** feed: event posters, club posts, recruiting calls and suggested clubs, with filter chips, a "Today on campus" strip and saving
 - **Clubs** — Searchable/filterable grid of 18 GUC clubs with favorites (persisted to localStorage)
 - **Club Detail** — Full club page with About/Events/Members tabs, social links, recruitment status
 - **Recruit** — Open recruitment listings with urgency indicators, deadline countdowns, spot progress bars
@@ -113,7 +113,7 @@ How it fits together:
 
 ### Admin Shell (Club Officer)
 - **Feed Manager** — Create/edit/delete club announcements with image support
-- **Manage** — Edit Club of the Week, Member of the Month, events, and social links
+- **Manage** — Edit Club of the Week, events, and social links
 - **Club Preview** — Toggle between student view and edit mode
 - **Stats** — Quick stat cards, monthly activity bar chart, application funnel
 
