@@ -125,6 +125,30 @@ await check('#11 student edits own token_version', async () => {
   return data.token_version !== before.token_version
 })
 
+// #3 Accounts must use a GUC email and confirm it. These go straight to
+// Supabase Auth with the public key, skipping the API's own checks.
+async function removeUser(email) {
+  const { data } = await admin.auth.admin.listUsers({ perPage: 1000 })
+  const u = data?.users?.find((x) => x.email === email)
+  if (u) await admin.auth.admin.deleteUser(u.id)
+}
+
+await check('#3  sign-up with a non-GUC email through Supabase Auth', async () => {
+  const email = 'security-check@example.com'
+  const { error } = await anon.auth.signUp({ email, password: 'Check-pass-123' })
+  await removeUser(email)
+  return !error
+})
+
+await check('#3  sign-in before confirming the email', async () => {
+  const email = 'security.check@guc.edu.eg'
+  const signup = createClient(URL, ANON_KEY, { auth: { persistSession: false } })
+  await signup.auth.signUp({ email, password: 'Check-pass-123' })
+  const { data } = await signup.auth.signInWithPassword({ email, password: 'Check-pass-123' })
+  await removeUser(email)
+  return Boolean(data?.session)
+})
+
 // #13 A club admin overwrites counters.
 await check('#13 club admin overwrites follower_count', async () => {
   const { data: before } = await admin.from('clubs').select('follower_count').eq('id', ieee.id).single()
