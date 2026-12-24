@@ -69,15 +69,17 @@ Not checked: Instagram was out of scope for this pass.
 
 ## App copy (draft, written by us)
 
-**Hook** (10 words): Not ready: needs the club to confirm its current focus.
+Decision (2026-12-24): the app uses the GUC page's description. The club has not confirmed it is still current.
+
+**Hook** (10 words): Turn entrepreneurial ideas into real, sustainable progress for Egypt.
 
 **Why join**
 
-- Not ready: depends on the current focus
-- Not ready
-- Not ready
+- Work on entrepreneurial projects that aim to improve the Egyptian community.
+- Collaborate with business and academic leaders.
+- Build alongside university and high-school students.
 
-**About**: Not ready: the official description (entrepreneurship) and our sheet (fashion and social events) disagree. Confirm with the club before writing copy.
+**About**: REVIVE is a platform for university and high-school students to work with business and academic leaders on entrepreneurial projects that help people turn opportunities into real, sustainable progress for themselves and their communities.
 
 ## Corrections to our sheet
 
