@@ -14,23 +14,39 @@ const COOKIE_OPTS = {
   maxAge: 7 * 24 * 60 * 60 * 1000,
 }
 
-function setRefreshCookie(res, user, role) {
-  res.cookie('refreshToken', signRefreshToken({ id: user.id, role }), COOKIE_OPTS)
+// tv is the user's token_version: once it moves on (logout, password
+// change), every refresh token issued before stops working.
+function setRefreshCookie(res, user, role, tokenVersion) {
+  res.cookie('refreshToken', signRefreshToken({ id: user.id, role, tv: tokenVersion }), COOKIE_OPTS)
 }
 
 async function register(req, res) {
-  const { session, role } = await authService.register(req.body)
-  setRefreshCookie(res, session.user, role)
+  const { session, role, tokenVersion } = await authService.register(req.body)
+  setRefreshCookie(res, session.user, role, tokenVersion)
   return sendSuccess(res, session, 201)
 }
 
 async function login(req, res) {
-  const { session, role } = await authService.login(req.body)
-  setRefreshCookie(res, session.user, role)
+  const { session, role, tokenVersion } = await authService.login(req.body)
+  setRefreshCookie(res, session.user, role, tokenVersion)
   return sendSuccess(res, session)
 }
 
 async function logout(req, res) {
+  // Revoke the refresh token by moving token_version on. Only moves it if the
+  // cookie is still current, so replaying an old cookie changes nothing.
+  // This signs the user out on every device.
+  const token = req.cookies.refreshToken
+  if (token) {
+    try {
+      const { id, tv } = verifyRefreshToken(token)
+      if (Number.isInteger(tv)) {
+        await supabase.from('profiles').update({ token_version: tv + 1 }).eq('id', id).eq('token_version', tv)
+      }
+    } catch {
+      // Expired or invalid: nothing to revoke
+    }
+  }
   res.clearCookie('refreshToken', { ...COOKIE_OPTS, maxAge: undefined })
   return sendSuccess(res, { message: 'Logged out' })
 }
@@ -44,9 +60,11 @@ async function refresh(req, res) {
   } catch {
     return sendError(res, 'Invalid or expired refresh token', 401)
   }
-  // Re-read the role so a changed role takes effect on the next refresh
-  const { data: profile } = await supabase.from('profiles').select('id, role').eq('id', decoded.id).maybeSingle()
+  // Re-read the role so a changed role takes effect on the next refresh, and
+  // refuse tokens issued before the last logout or password change.
+  const { data: profile } = await supabase.from('profiles').select('id, role, token_version').eq('id', decoded.id).maybeSingle()
   if (!profile) return sendError(res, 'User not found', 401)
+  if (decoded.tv !== profile.token_version) return sendError(res, 'Session ended. Please sign in again.', 401)
   return sendSuccess(res, { accessToken: signAccessToken({ id: profile.id, role: profile.role }) })
 }
 

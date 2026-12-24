@@ -25,11 +25,13 @@ async function getUser(userId) {
   }
 }
 
-// { session } is what the client gets; role is for the refresh cookie.
+// { session } is what the client gets; role and tokenVersion go in the
+// refresh cookie.
 function session(profile, user) {
   return {
     session: { user, accessToken: signAccessToken({ id: profile.id, role: profile.role }) },
     role: profile.role,
+    tokenVersion: profile.token_version ?? 0,
   }
 }
 

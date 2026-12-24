@@ -116,6 +116,15 @@ await check('#5  staff listing makes a student a club admin', async () => {
   return allowed
 })
 
+// #11 A student resets their own token_version to revive revoked sessions.
+await check('#11 student edits own token_version', async () => {
+  const { data: before } = await admin.from('profiles').select('token_version').eq('id', student.id).single()
+  await student.client.from('profiles').update({ token_version: before.token_version + 100 }).eq('id', student.id)
+  const { data } = await admin.from('profiles').select('token_version').eq('id', student.id).single()
+  await admin.from('profiles').update({ token_version: before.token_version }).eq('id', student.id)
+  return data.token_version !== before.token_version
+})
+
 // #13 A club admin overwrites counters.
 await check('#13 club admin overwrites follower_count', async () => {
   const { data: before } = await admin.from('clubs').select('follower_count').eq('id', ieee.id).single()
