@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { cn } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
+import { BACKEND_ENABLED } from '../../lib/backend'
 
 export function Login() {
   const navigate = useNavigate()
@@ -18,6 +19,7 @@ export function Login() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mode, setMode] = useState<'student' | 'admin'>('student')
+  const demoEmail = mode === 'student' ? 'youssef.mahmoud@guc.edu.eg' : 'sara.ahmed@guc.edu.eg'
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -99,41 +101,31 @@ export function Login() {
       >
         <div className={cn('rounded-2xl px-4 py-3 border border-dashed', isDark ? 'bg-surface border-brand-text/40' : 'bg-brand-tint/40 border-brand/30')}>
           <div className="flex items-center justify-between mb-1.5">
-            <span className={cn('text-[10px] font-bold uppercase tracking-wider font-display', 'text-brand-text')}>Demo Account</span>
+            <span className={cn('text-[10px] font-bold uppercase tracking-wider font-display', 'text-brand-text')}>
+              {BACKEND_ENABLED ? 'Demo Account (local)' : 'Demo Mode'}
+            </span>
             <button
               type="button"
               onClick={() => {
-                setEmail(mode === 'student' ? 'youssef.mahmoud@guc.edu.eg' : 'sara.ahmed@guc.edu.eg')
-                setPassword('demo1234')
+                setEmail(demoEmail)
+                // Offline demo mode takes any password; with the API you type yours
+                if (!BACKEND_ENABLED) setPassword('demo')
               }}
               className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border active:scale-95 transition-transform font-body', 'text-brand-text border-brand-text/40')}
             >
               Autofill
             </button>
           </div>
-          {mode === 'student' ? (
-            <div className="space-y-0.5">
-              <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-                <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Email: </span>
-                youssef.mahmoud@guc.edu.eg
-              </p>
-              <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-                <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Password: </span>
-                demo1234
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-0.5">
-              <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-                <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Email: </span>
-                sara.ahmed@guc.edu.eg
-              </p>
-              <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-                <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Password: </span>
-                demo1234
-              </p>
-            </div>
-          )}
+          <div className="space-y-0.5">
+            <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
+              <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Email: </span>
+              {demoEmail}
+            </p>
+            <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
+              <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Password: </span>
+              {BACKEND_ENABLED ? 'the DEMO_PASSWORD you chose locally' : 'any password works offline'}
+            </p>
+          </div>
         </div>
       </motion.div>
 

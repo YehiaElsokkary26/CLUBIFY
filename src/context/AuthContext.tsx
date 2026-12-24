@@ -68,7 +68,6 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-const DEMO_PASSWORD = 'demo1234'
 const USERS_KEY = 'clubify_users'
 const CREDENTIALS_KEY = 'clubify_credentials'
 
@@ -263,7 +262,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await new Promise((r) => setTimeout(r, 800))
     const key = email.trim().toLowerCase()
     if (key === studentUser.email.toLowerCase()) {
-      if (password !== DEMO_PASSWORD) return false
+      // Offline demo mode has no real accounts, so any password opens the demo
+      // student. With the API, sign-in is checked by Supabase Auth instead.
+      if (!password) return false
       saveSession(studentUser, 'student')
       return true
     }
@@ -287,7 +288,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (BACKEND_ENABLED) return apiLogin(email, password, 'admin')
     await new Promise((r) => setTimeout(r, 800))
     const managedClubId = getAdminClubId(email.trim())
-    if (!managedClubId || password !== DEMO_PASSWORD) return false
+    // Offline demo mode: any password opens a demo admin account (see login above)
+    if (!managedClubId || !password) return false
     const normalized = email.trim().toLowerCase()
     // Same demo accounts as supabase/seed.sql: Sara for INSIDER, a club officer for every other club
     const club = getClub(managedClubId)
