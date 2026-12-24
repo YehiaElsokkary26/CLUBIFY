@@ -20,10 +20,14 @@ function setRefreshCookie(res, user, role, tokenVersion) {
   res.cookie('refreshToken', signRefreshToken({ id: user.id, role, tv: tokenVersion }), COOKIE_OPTS)
 }
 
+// No session until the email is confirmed; the client shows "check your inbox".
 async function register(req, res) {
-  const { session, role, tokenVersion } = await authService.register(req.body)
-  setRefreshCookie(res, session.user, role, tokenVersion)
-  return sendSuccess(res, session, 201)
+  const result = await authService.register(req.body)
+  return sendSuccess(res, result, 202)
+}
+
+async function resendVerification(req, res) {
+  return sendSuccess(res, await authService.resendVerification(req.body))
 }
 
 async function login(req, res) {
@@ -78,4 +82,4 @@ async function updateMe(req, res) {
   return sendSuccess(res, { user })
 }
 
-module.exports = { register, login, logout, refresh, me, updateMe }
+module.exports = { register, resendVerification, login, logout, refresh, me, updateMe }

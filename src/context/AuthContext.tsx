@@ -61,10 +61,15 @@ interface AuthContextValue {
   logout: () => void
   updateUser: (updates: Partial<User>) => void
   attendEvent: (eventId: string) => void
-  registerUser: (name: string, email: string, password: string) => Promise<boolean>
+  // 'signed_in' (offline demo), 'check_email' (API: confirm the email
+  // first) or false if the email is taken
+  registerUser: (name: string, email: string, password: string) => Promise<RegisterResult>
+  resendVerification: (email: string) => Promise<void>
   joinClub: (clubId: string) => void
   leaveClub: (clubId: string) => void
 }
+
+export type RegisterResult = 'signed_in' | 'check_email' | false
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
@@ -191,19 +196,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const registerUser = async (name: string, email: string, password: string): Promise<boolean> => {
+  const registerUser = async (name: string, email: string, password: string): Promise<RegisterResult> => {
     if (BACKEND_ENABLED) {
-      try {
-        const { user: u, accessToken: t } = await apiRequest<ApiSession>('/auth/register', {
-          method: 'POST',
-          body: { name: name.trim(), email: email.trim().toLowerCase(), password },
-        })
-        saveSession(u, u.role, false, t)
-        await hydrateFromApi()
-        return true
-      } catch (err) {
-        return rethrowUnexpected(err)
-      }
+      // The API emails a confirmation link and starts no session; the user
+      // signs in after confirming.
+      await apiRequest('/auth/register', {
+        method: 'POST',
+        body: { name: name.trim(), email: email.trim().toLowerCase(), password },
+      })
+      return 'check_email'
     }
     const key = email.trim().toLowerCase()
     const users = readStore<User>(USERS_KEY)
@@ -230,7 +231,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     creds[key] = await hashPassword(key, password)
     localStorage.setItem(CREDENTIALS_KEY, JSON.stringify(creds))
     saveSession(newUser, 'student')
-    return true
+    return 'signed_in'
+  }
+
+  const resendVerification = async (email: string): Promise<void> => {
+    if (!BACKEND_ENABLED) return
+    await apiRequest('/auth/resend-verification', { method: 'POST', body: { email: email.trim().toLowerCase() } })
   }
 
   // Signs in through the API; `want` is the tab the user picked on the login page.
@@ -382,7 +388,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, role, isGuest, isLoading, accessToken, login, loginAsGuest, loginAsAdmin, loginAsDemo, logout, updateUser, attendEvent, registerUser, joinClub, leaveClub }}>
+    <AuthContext.Provider value={{ user, role, isGuest, isLoading, accessToken, login, loginAsGuest, loginAsAdmin, loginAsDemo, logout, updateUser, attendEvent, registerUser, resendVerification, joinClub, leaveClub }}>
       {children}
     </AuthContext.Provider>
   )

@@ -1,16 +1,18 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { cn } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
 import { BACKEND_ENABLED } from '../../lib/backend'
+import { ApiError } from '../../lib/api'
 
 export function Login() {
   const navigate = useNavigate()
-  const { login, loginAsGuest, loginAsAdmin } = useAuth()
+  const { login, loginAsGuest, loginAsAdmin, resendVerification } = useAuth()
+  const [params] = useSearchParams()
   const { isDark } = useTheme()
 
   const [email, setEmail] = useState('')
@@ -19,11 +21,37 @@ export function Login() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mode, setMode] = useState<'student' | 'admin'>('student')
+  // Sign-in was refused because the email isn't confirmed yet
+  const [unconfirmed, setUnconfirmed] = useState(false)
+  const [resent, setResent] = useState(false)
+  // Back from the confirmation email's link: 'ok' or 'expired'. Read once,
+  // before the effect below cleans the address bar.
+  const [verified] = useState<'ok' | 'expired' | null>(() => {
+    if (params.get('verified') !== '1') return null
+    return new URLSearchParams(window.location.hash.slice(1)).get('error') ? 'expired' : 'ok'
+  })
+
+  useEffect(() => {
+    // Supabase puts its own session tokens after the #. The app doesn't use
+    // them, so take them out of the address bar and history right away.
+    if (verified) window.history.replaceState(null, '', window.location.pathname)
+  }, [verified])
+
+  const resend = async () => {
+    try {
+      await resendVerification(email)
+      setResent(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send the email. Please try again.')
+    }
+  }
   const demoEmail = mode === 'student' ? 'youssef.mahmoud@guc.edu.eg' : 'sara.ahmed@guc.edu.eg'
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    setUnconfirmed(false)
+    setResent(false)
     if (!email.endsWith('@guc.edu.eg')) {
       setError('Please use your GUC email (@guc.edu.eg)')
       return
@@ -45,6 +73,7 @@ export function Login() {
         }
       }
     } catch (err) {
+      if (err instanceof ApiError && err.status === 403) setUnconfirmed(true)
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
     } finally {
       setLoading(false)
@@ -172,10 +201,33 @@ export function Login() {
             </div>
           </div>
 
+          {verified && !error && (
+            <div className={cn('flex items-center gap-2 px-3 py-2.5 rounded-xl border', verified === 'ok' ? 'bg-success/10 border-success/20' : 'bg-danger/10 border-danger/20')}>
+              {verified === 'ok'
+                ? <CheckCircle size={14} className="text-success flex-shrink-0" />
+                : <AlertCircle size={14} className="text-danger flex-shrink-0" />}
+              <p className={cn('text-xs font-body', verified === 'ok' ? 'text-success' : 'text-danger')}>
+                {verified === 'ok'
+                  ? 'Email confirmed. Sign in to continue.'
+                  : 'That link has expired or was already used. If you already confirmed, just sign in.'}
+              </p>
+            </div>
+          )}
+
           {error && (
             <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-danger/10 border border-danger/20">
               <AlertCircle size={14} className="text-danger flex-shrink-0" />
-              <p className="text-xs text-danger font-body">{error}</p>
+              <p className="text-xs text-danger font-body">
+                {error}
+                {unconfirmed && (
+                  <>
+                    {' '}
+                    {resent
+                      ? <span className="font-semibold">Sent. Check your inbox.</span>
+                      : <button type="button" onClick={resend} className="font-semibold underline">Resend the email</button>}
+                  </>
+                )}
+              </p>
             </div>
           )}
 

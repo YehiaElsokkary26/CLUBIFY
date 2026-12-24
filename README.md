@@ -54,7 +54,9 @@ npm run dev
 `supabase/migrations/` in order, then `supabase/seed.sql`. Don't create the demo accounts
 there: `scripts/create-demo-accounts.mjs` only runs against `localhost`. Put the project's URL and
 `service_role` key (Project Settings → API) in `server/.env`. The service role key is a
-server secret: never put it in the app's `.env` or commit it.
+server secret: never put it in the app's `.env` or commit it. Under Authentication, keep
+"Confirm email" on, set up an email sender (SMTP), and add the app's `/login` URL to the
+allowed redirect URLs; Supabase's built-in sender is only meant for testing.
 
 How it fits together:
 
@@ -72,6 +74,9 @@ How it fits together:
   to the API in order. If the server refuses one (say, a slot someone else just booked),
   you get a message and the app reloads the server's data.
 - Club admins can only change their own club; the API checks this on every request.
+- New accounts must confirm their email before signing in. Locally no email leaves your
+  machine: the confirmation emails land in Mailpit at http://localhost:54324. Open the
+  link there, and you're sent back to the sign-in page. Demo accounts are already confirmed.
 - Not yet stored in the database: feed posts, notifications inbox, onboarding answers and
   settings. These still live in the browser in both modes.
 
@@ -83,7 +88,8 @@ How it fits together:
 
 ### Student
 - `youssef.mahmoud@guc.edu.eg`
-- Or create an account on the Sign Up screen with any `@guc.edu.eg` email
+- Or create an account on the Sign Up screen with any `@guc.edu.eg` email. With the API,
+  confirm it from the email in Mailpit (http://localhost:54324) first.
 
 ### Club admin
 - Switch to the "Admin" tab on the login screen
