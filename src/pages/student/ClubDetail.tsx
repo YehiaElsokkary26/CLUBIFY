@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Heart, Globe, Users, Calendar, Mail, Star, ChevronRight, UserPlus, UserCheck } from 'lucide-react'
+import { ArrowLeft, Heart, Globe, Users, Calendar, Mail, ChevronRight, UserPlus, UserCheck } from 'lucide-react'
 import { InstagramIcon, FacebookIcon, LinkedinIcon } from '../../components/shared/SocialIcons'
 import { useClub } from '../../hooks/useClubs'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
@@ -77,8 +77,6 @@ export function ClubDetail() {
       </div>
     )
   }
-
-  const memberOfMonth = club.members.find((m) => m.isMonthStar)
 
   return (
     <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
@@ -251,26 +249,6 @@ export function ClubDetail() {
 
         {activeTab === 'Members' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-            {/* Member of the month */}
-            {memberOfMonth && (
-              <div className="rounded-2xl overflow-hidden mb-4" style={{ background: isDark ? '#2A2266' : '#4B2BEE' }}>
-                <div className="p-4 flex items-center gap-3">
-                  <div className="relative">
-                    <img src={memberOfMonth.avatar} alt={memberOfMonth.name} className="w-14 h-14 rounded-xl border-2 border-white/30" />
-                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent flex items-center justify-center">
-                      <Star size={10} fill="white" className="text-white" />
-                    </div>
-                  </div>
-                  <div>
-                    <span className="text-white/60 text-[10px] font-bold uppercase tracking-wider font-body">Member of the Month</span>
-                    <h4 className="text-white text-sm font-bold font-display tracking-wide">{memberOfMonth.name}</h4>
-                    <p className="text-white/70 text-xs font-body">{memberOfMonth.role}</p>
-                    {memberOfMonth.quote && <p className="text-white/60 text-xs italic font-body mt-1">"{memberOfMonth.quote}"</p>}
-                  </div>
-                </div>
-              </div>
-            )}
-
             {/* All members */}
             {club.members.map((member) => (
               <div key={member.id} className={cn('flex items-center gap-3 p-3 rounded-2xl', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
@@ -279,11 +257,6 @@ export function ClubDetail() {
                   <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{member.name}</p>
                   <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{member.role}</p>
                 </div>
-                {member.isMonthStar && (
-                  <div className="ml-auto">
-                    <Star size={14} fill="currentColor" className="text-brand-text" />
-                  </div>
-                )}
               </div>
             ))}
           </motion.div>

@@ -27,8 +27,6 @@ export interface ClubMember {
   name: string
   role: string
   avatar: string
-  isMonthStar?: boolean
-  quote?: string
 }
 
 export interface ClubEvent {
@@ -49,12 +47,6 @@ export interface SpotlightContent {
     subtitle: string
     description: string
     image: string
-  }
-  memberOfMonth?: {
-    name: string
-    role: string
-    quote: string
-    avatar: string
   }
 }
 

@@ -72,7 +72,7 @@ for (const a of announcementPool) {
 out.push('\n-- Leadership boards (club_staff)')
 for (const c of clubs) {
   c.members.forEach((m, i) => {
-    out.push(`INSERT INTO public.club_staff (id, club_id, name, role, avatar_url, display_order, is_month_star, quote) VALUES (${q(uuidFor('staff', m.id))}, ${q(uuidFor('club', c.id))}, ${q(m.name)}, ${q(m.role)}, ${q(m.avatar)}, ${i}, ${b(m.isMonthStar)}, ${q(m.quote)}) ON CONFLICT (id) DO NOTHING;`)
+    out.push(`INSERT INTO public.club_staff (id, club_id, name, role, avatar_url, display_order) VALUES (${q(uuidFor('staff', m.id))}, ${q(uuidFor('club', c.id))}, ${q(m.name)}, ${q(m.role)}, ${q(m.avatar)}, ${i}) ON CONFLICT (id) DO NOTHING;`)
   })
 }
 
