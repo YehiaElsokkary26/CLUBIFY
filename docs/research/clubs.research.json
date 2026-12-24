@@ -1,0 +1,1427 @@
+{
+  "generated": "2026-12-24",
+  "scope": "Public sources only; Instagram not browsed",
+  "clubs": [
+    {
+      "slug": "mun",
+      "name": "GUC MUN (Model United Nations)",
+      "instagram_handle": "gucmun",
+      "verified_handle": false,
+      "founded_year": 2008,
+      "summary": "The German University in Cairo Model United Nations simulates the UN, specifically the Security Council and the General Assembly Third Committee, with formal titles and protocol. It aims to build students' personal, intellectual and social skills, and runs side projects such as a high-school Junior Ambassadors program.",
+      "about_short": "GUC MUN has run UN simulations on campus since 2008, with a Security Council and a General Assembly Third Committee. Members practise formal debate, diplomacy and research, and the club also runs outreach such as its Junior Ambassadors program for high-school students.",
+      "hook": "Debate like a diplomat in GUC's UN simulation since 2008.",
+      "why_join": [
+        "Practise public speaking and negotiation under real UN protocol",
+        "Sit on simulated committees such as the Security Council",
+        "Run outreach like the Junior Ambassadors high-school program"
+      ],
+      "genre_primary": "debate_simulation",
+      "tags": [
+        "debate",
+        "public-speaking",
+        "research",
+        "leadership",
+        "conferences-trips",
+        "social-impact"
+      ],
+      "committees": [
+        {
+          "name": "Security Council",
+          "description": "Simulated UN Security Council (GUC page).",
+          "kind": "simulation_committee"
+        },
+        {
+          "name": "General Assembly Third Committee",
+          "description": "Simulated GA Third Committee (social, humanitarian, cultural) (GUC page).",
+          "kind": "simulation_committee"
+        },
+        {
+          "name": "ECOSOC",
+          "description": "Listed in our sheet; GUC page mentions ECOSOC projects in 2018.",
+          "kind": "simulation_committee"
+        }
+      ],
+      "member_count_min": 200,
+      "member_count_max": 300,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found in public sources."
+      },
+      "ideal_member": {
+        "majors": [
+          "Any"
+        ],
+        "skills": [
+          "Public speaking",
+          "Research",
+          "Writing"
+        ],
+        "traits": [
+          "Curious about world affairs",
+          "Comfortable debating"
+        ]
+      },
+      "events": [
+        {
+          "title": "Launched the Junior Ambassadors program for high-school students",
+          "type": "program",
+          "event_date": "2014",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Attended a real UN conference at UN headquarters, New York",
+          "type": "trip",
+          "event_date": "2015",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "New York, USA",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Launched eco-friendly ECOSOC project 'Shagarha'",
+          "type": "project",
+          "event_date": "2018",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "ECOSOC 'redpoints' event by Soha Abo Gharara",
+          "type": "talk",
+          "event_date": "2018",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Break Cancer awareness campaign with Run for Yellow",
+          "type": "campaign",
+          "event_date": "2019",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        }
+      ],
+      "latest_activity_date": "2019",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "innovators",
+      "name": "GUC Innovators",
+      "instagram_handle": null,
+      "verified_handle": false,
+      "founded_year": 2016,
+      "summary": "GUC Innovators is a multidisciplinary student team that designs and builds battery-electric vehicles. It has competed in Shell Eco-marathon Asia since 2017 and the Electric Vehicle Egyptian Rally (EVER) since 2020, with members from Engineering, Computer Science, Applied Arts and Management Technology.",
+      "about_short": "GUC Innovators designs and builds battery-electric vehicles and has entered Shell Eco-marathon Asia every year since 2017. The team mixes engineering, computer science, applied arts and management students.",
+      "hook": "Build an electric car and race it for efficiency.",
+      "why_join": [
+        "Design and build a real battery-electric vehicle",
+        "Compete in Shell Eco-marathon Asia and Egypt's EVER rally",
+        "Work in a team spanning engineering, CS, design and management"
+      ],
+      "genre_primary": "engineering_competition",
+      "tags": [
+        "engineering",
+        "automotive",
+        "sustainability",
+        "competitions",
+        "hands-on-building",
+        "design-art",
+        "entrepreneurship"
+      ],
+      "committees": [],
+      "member_count_min": 50,
+      "member_count_max": 100,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found. Competition teams are usually demanding, but this is an inference, not a source."
+      },
+      "ideal_member": {
+        "majors": [
+          "Engineering and Materials Science",
+          "Computer Science",
+          "Applied Arts",
+          "Management Technology"
+        ],
+        "skills": [
+          "Mechanical or electrical design",
+          "Embedded software",
+          "Industrial design",
+          "Sponsorship and management"
+        ],
+        "traits": [
+          "Hands-on",
+          "Team player"
+        ]
+      },
+      "events": [
+        {
+          "title": "Shell Eco-marathon (SEM) 2017: designed and built a prototype battery-electric vehicle",
+          "type": "competition",
+          "event_date": "2017",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "SEM 2018: designed and built an Urban Concept battery-electric vehicle",
+          "type": "competition",
+          "event_date": "2018",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Won 1st place, Technical Innovation award; ranked 12th in Asia and Africa",
+          "type": "award",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "medium"
+        },
+        {
+          "title": "First entry in the Electric Vehicle Egyptian Rally (EVER)",
+          "type": "competition",
+          "event_date": "2020",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Egypt",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Shell Egypt local Eco-Marathon: 2nd in pitching, 1st in Car Inspection Awards",
+          "type": "competition",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Egypt",
+          "source_url": "https://www.dailynewsegypt.com/?p=803479",
+          "confidence": "medium"
+        }
+      ],
+      "latest_activity_date": "2020",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Daily News Egypt: Shell Egypt hosts local Shell Eco-Marathon (date not shown in result)",
+          "url": "https://www.dailynewsegypt.com/?p=803479",
+          "type": "news",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "GoDaddy case study: GUC Innovators electric vehicle (promotional)",
+          "url": "https://www.godaddy.com/resources/ae/advocacy/guc-innovators-electric-vehicle",
+          "type": "third_party",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "revive",
+      "name": "REVIVE",
+      "instagram_handle": "revive.guc",
+      "verified_handle": false,
+      "founded_year": 2011,
+      "summary": "The GUC page lists REVIVE (est. 2011) under Entrepreneurship and Sustainability: a platform for university and high-school students to work with business and academic leaders on entrepreneurial projects that improve the Egyptian community. Our sheet instead describes a fashion and social-events club, which no public source confirms.",
+      "about_short": "Not ready: the official description (entrepreneurship) and our sheet (fashion and social events) disagree. Confirm with the club before writing copy.",
+      "hook": "Not ready: needs the club to confirm its current focus.",
+      "why_join": [
+        "Not ready: depends on the current focus",
+        "Not ready",
+        "Not ready"
+      ],
+      "genre_primary": "unclear",
+      "tags": [
+        "entrepreneurship",
+        "sustainability",
+        "event-organising",
+        "fashion",
+        "social"
+      ],
+      "committees": [
+        {
+          "name": "TD",
+          "description": "From our sheet only; meaning not stated (likely Talent Development).",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Marketing",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Branding",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Projects",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        }
+      ],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found."
+      },
+      "ideal_member": {
+        "majors": [
+          "Not found"
+        ],
+        "skills": [
+          "Not found"
+        ],
+        "traits": [
+          "Not found"
+        ]
+      },
+      "events": [],
+      "latest_activity_date": null,
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "inspire",
+      "name": "INSPIRE",
+      "instagram_handle": "gucinspire",
+      "verified_handle": false,
+      "founded_year": 2013,
+      "summary": "INSPIRE is GUC's athletic club, founded in March 2013 to promote both athletic conduct and health awareness. It organises the GUC Premier League and an Olympics every year, plus cycling and 'fast miles' events, and has partnered with Egyptian American-football teams.",
+      "about_short": "INSPIRE has run GUC's yearly Premier League, campus Olympics and cycling events since 2013. It is the only GUC club that pairs athletic competition with health awareness.",
+      "hook": "Play, compete and run GUC's biggest sports leagues.",
+      "why_join": [
+        "Organise or play in the yearly GUC Premier League and Olympics",
+        "Run cycling and fast-mile events for the whole campus",
+        "Join the club that pairs sport with health awareness"
+      ],
+      "genre_primary": "sports_fitness",
+      "tags": [
+        "sports",
+        "health-fitness",
+        "event-organising",
+        "competitions",
+        "social"
+      ],
+      "committees": [
+        {
+          "name": "HR",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "PR",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Events",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Marketing",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Logistics",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        }
+      ],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found."
+      },
+      "ideal_member": {
+        "majors": [
+          "Any"
+        ],
+        "skills": [
+          "Event logistics",
+          "Sports"
+        ],
+        "traits": [
+          "Active",
+          "Organised"
+        ]
+      },
+      "events": [
+        {
+          "title": "Founded",
+          "type": "milestone",
+          "event_date": "2013-03",
+          "event_date_precision": "month",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Organised the Fencing World Cup in Egypt",
+          "type": "competition",
+          "event_date": "2016",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Egypt",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "GUC Premier League (yearly)",
+          "type": "tournament",
+          "event_date": "Not found",
+          "event_date_precision": "recurring_yearly",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "GUC Olympics",
+          "type": "tournament",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Cycling and Fast Miles events (yearly)",
+          "type": "sports_event",
+          "event_date": "Not found",
+          "event_date_precision": "recurring_yearly",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Organised the national league for EFAF (American football federation)",
+          "type": "tournament",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "medium"
+        }
+      ],
+      "latest_activity_date": "2016",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "tedx",
+      "name": "TEDxGUC",
+      "instagram_handle": "tedxguc_",
+      "verified_handle": false,
+      "founded_year": 2012,
+      "summary": "TEDxGUC independently organises TEDx events at the German University in Cairo under a TED licence. TED's listings show a yearly pattern: a smaller Salon in May and a main University-type event in late September or October. The GUC page says the club is licensed for 1,000+ attendees at its main events.",
+      "about_short": "TEDxGUC brings TED-style talks to GUC, with a Salon every May and a main event every autumn. Members curate speakers and run marketing, media and logistics for an audience of 1,000+.",
+      "hook": "Put on GUC's 1,000-seat ideas stage every autumn.",
+      "why_join": [
+        "Curate and coach speakers for a 1,000+ audience",
+        "Run a licensed TEDx event end to end",
+        "Two flagship moments a year: a May Salon and an autumn main event"
+      ],
+      "genre_primary": "talks_media",
+      "tags": [
+        "talks-ideas",
+        "event-organising",
+        "media",
+        "marketing",
+        "public-speaking"
+      ],
+      "committees": [
+        {
+          "name": "Curation",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Marketing",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Media",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "PR",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "Logistics",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        },
+        {
+          "name": "HR",
+          "description": "From our sheet only.",
+          "kind": "internal_team"
+        }
+      ],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found. Event pattern suggests peaks in April–May and September–October (inferred)."
+      },
+      "ideal_member": {
+        "majors": [
+          "Any"
+        ],
+        "skills": [
+          "Event production",
+          "Design and media",
+          "Speaker outreach"
+        ],
+        "traits": [
+          "Curious",
+          "Organised"
+        ]
+      },
+      "events": [
+        {
+          "title": "TEDxGUC (main event, University type), 4–9 pm",
+          "type": "conference",
+          "event_date": "2025-09-27",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events/65988",
+          "confidence": "high"
+        },
+        {
+          "title": "TEDxGUC Salon",
+          "type": "salon",
+          "event_date": "2025-05-10",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "GUC, New Cairo",
+          "source_url": "https://www.ted.com/tedx/events/63917",
+          "confidence": "high"
+        },
+        {
+          "title": "TEDxGUC (speakers incl. Dr. Amir Roushdy, Haitham Gheita, Manal Olama)",
+          "type": "conference",
+          "event_date": "2024-09-28",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events/59932",
+          "confidence": "high"
+        },
+        {
+          "title": "TEDxGUC Salon",
+          "type": "salon",
+          "event_date": "2024-05-11",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events/58700",
+          "confidence": "high"
+        },
+        {
+          "title": "TEDxGUC",
+          "type": "conference",
+          "event_date": "2023-10-09",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events/56129",
+          "confidence": "high"
+        },
+        {
+          "title": "TEDxGUC",
+          "type": "conference",
+          "event_date": "2021-06-16",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "confidence": "medium"
+        },
+        {
+          "title": "TEDxGUC",
+          "type": "conference",
+          "event_date": "2019-09-28",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "confidence": "medium"
+        },
+        {
+          "title": "TEDxGUC",
+          "type": "conference",
+          "event_date": "2017-09-23",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "confidence": "medium"
+        },
+        {
+          "title": "TEDxGUC",
+          "type": "conference",
+          "event_date": "2016-08-06",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "confidence": "medium"
+        },
+        {
+          "title": "TEDxGUC",
+          "type": "conference",
+          "event_date": "2015-08-28",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "confidence": "medium"
+        },
+        {
+          "title": "TEDxGUC (first listed event)",
+          "type": "conference",
+          "event_date": "2013-04-26",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Cairo",
+          "source_url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "confidence": "medium"
+        }
+      ],
+      "latest_activity_date": "2025-09-27",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "TED.com TEDx event listing, past events for TEDxGUC",
+          "url": "https://www.ted.com/tedx/events?when=past&q=TEDxGUC",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "TED.com event page: TEDxGUC, 27 Sep 2025",
+          "url": "https://www.ted.com/tedx/events/65988",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "TED.com event page: TEDxGUC Salon, 10 May 2025",
+          "url": "https://www.ted.com/tedx/events/63917",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "TED.com event page: TEDxGUC, 28 Sep 2024",
+          "url": "https://www.ted.com/tedx/events/59932",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "TED.com event page: TEDxGUC Salon, 11 May 2024",
+          "url": "https://www.ted.com/tedx/events/58700",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "TED.com event page: TEDxGUC, 9 Oct 2023",
+          "url": "https://www.ted.com/tedx/events/56129",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Linktree page 'tedxguc26' (seen in search results only, not opened)",
+          "url": "https://linktr.ee/tedxguc26",
+          "type": "third_party",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "athar",
+      "name": "ATHAR",
+      "instagram_handle": "athar_guc",
+      "verified_handle": false,
+      "founded_year": 2013,
+      "summary": "ATHAR is a GUC community-development club working in Mansheyet Nasser. It provides education, healthcare and job-opportunity services and aims to build sustainable models for education and economic empowerment. Yearly activities include a clothes donation drive and 'El Eidya Fel Dolab'.",
+      "about_short": "ATHAR has worked with the Mansheyet Nasser community since 2013 on education, healthcare and jobs. Members also run yearly drives such as Clothes Donation and El Eidya Fel Dolab.",
+      "hook": "Teach, support and build futures in Mansheyet Nasser.",
+      "why_join": [
+        "Work directly with one community, Mansheyet Nasser, over time",
+        "Help run education, health and job programs",
+        "Lead yearly drives like Clothes Donation and El Eidya Fel Dolab"
+      ],
+      "genre_primary": "community_service",
+      "tags": [
+        "charity-volunteering",
+        "teaching",
+        "community-development",
+        "health-fitness",
+        "social-impact"
+      ],
+      "committees": [],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found."
+      },
+      "ideal_member": {
+        "majors": [
+          "Any"
+        ],
+        "skills": [
+          "Teaching",
+          "Organising"
+        ],
+        "traits": [
+          "Empathetic",
+          "Reliable"
+        ]
+      },
+      "events": [
+        {
+          "title": "Took part in Cairo Runners",
+          "type": "sports_event",
+          "event_date": "2021",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Took part in Cairo Runners",
+          "type": "sports_event",
+          "event_date": "2022",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Clothes Donation (yearly)",
+          "type": "drive",
+          "event_date": "Not found",
+          "event_date_precision": "recurring_yearly",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "El Eidya Fel Dolab (yearly)",
+          "type": "drive",
+          "event_date": "Not found",
+          "event_date_precision": "recurring_yearly",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Participation with the Egyptian Food Bank",
+          "type": "partnership",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        }
+      ],
+      "latest_activity_date": "2022",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "ayb",
+      "name": "AYB GUC (Alashanek ya Balady)",
+      "instagram_handle": "ayb_guc",
+      "verified_handle": false,
+      "founded_year": 2009,
+      "summary": "AYB-GUC is the GUC franchise of the AYB sustainable development association. It follows a 'family-based' development approach and aims to fight poverty through sustainable development, not only instant aid. Long-running programs include a Ramadan Squad (11 years), a football league (9 editions) and a Junior AYB program for high-school students (6 editions).",
+      "about_short": "AYB GUC fights poverty through sustainable, family-based development, not just one-off aid. Its Ramadan Squad has run for 11 years, alongside a charity football league and a Junior AYB program.",
+      "hook": "Fight poverty with sustainable projects, not one-off aid.",
+      "why_join": [
+        "Join a Ramadan Squad with an 11-year track record",
+        "Help organise the charity football league",
+        "Mentor high-school students in Junior AYB"
+      ],
+      "genre_primary": "community_service",
+      "tags": [
+        "charity-volunteering",
+        "community-development",
+        "teaching",
+        "sports",
+        "social-impact"
+      ],
+      "committees": [],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found. Ramadan is likely a peak (inferred from the Ramadan Squad)."
+      },
+      "ideal_member": {
+        "majors": [
+          "Any"
+        ],
+        "skills": [
+          "Fundraising",
+          "Organising",
+          "Teaching"
+        ],
+        "traits": [
+          "Committed",
+          "Community-minded"
+        ]
+      },
+      "events": [
+        {
+          "title": "Et7arak (Get Moving) campaign run with Cairo Runners and Bescletta",
+          "type": "sports_event",
+          "event_date": "2013-02-01",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "GUC campus",
+          "source_url": "https://www.dailynewsegypt.com/2013/03/03/running-for-a-better-world-at-guc/",
+          "confidence": "high"
+        },
+        {
+          "title": "Ramadan Squad charity activities (11 years running)",
+          "type": "campaign",
+          "event_date": "Not found",
+          "event_date_precision": "recurring_yearly",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "GU League football tournament (9 editions)",
+          "type": "tournament",
+          "event_date": "Not found",
+          "event_date_precision": "recurring",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Junior AYB Program for high-school students (6 editions)",
+          "type": "program",
+          "event_date": "Not found",
+          "event_date_precision": "recurring",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Ramadan campaign for families in need (named in CairoScene roundup)",
+          "type": "campaign",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://cairoscene.com/lifestyle/7-egyptian-student-charity-organisations-bringing-smiles-to-faces-in-need-this-ramadan",
+          "confidence": "medium"
+        }
+      ],
+      "latest_activity_date": "2013-02-01",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Daily News Egypt, 3 Mar 2013: Running for a better world at GUC",
+          "url": "https://www.dailynewsegypt.com/2013/03/03/running-for-a-better-world-at-guc/",
+          "type": "news",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "CairoScene: 7 Egyptian student charity organisations (Ramadan roundup, date not shown)",
+          "url": "https://cairoscene.com/lifestyle/7-egyptian-student-charity-organisations-bringing-smiles-to-faces-in-need-this-ramadan",
+          "type": "news",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "ieee",
+      "name": "IEEE GUC Student Branch",
+      "instagram_handle": "ieeegucsb",
+      "verified_handle": false,
+      "founded_year": 2013,
+      "summary": "The IEEE GUC Student Branch is GUC's branch of the global IEEE. It runs events, workshops and technical sessions, and says it is the main supplier of engineering students' hardware packages. It has hosted the 33rd International Conference on Microelectronics, a national radio conference, an antenna propagation workshop and a Line Follower robotics competition.",
+      "about_short": "IEEE GUC runs technical workshops, talks and competitions, and supplies hardware packages to engineering students. It has hosted national and international conferences on campus.",
+      "hook": "Workshops, competitions and conferences for GUC's builders.",
+      "why_join": [
+        "Learn hands-on skills in technical sessions and workshops",
+        "Help host conferences and robotics competitions",
+        "Join a global network of 400,000+ IEEE members"
+      ],
+      "genre_primary": "technical_professional",
+      "tags": [
+        "engineering",
+        "electronics-robotics",
+        "workshops",
+        "talks-ideas",
+        "competitions",
+        "leadership"
+      ],
+      "committees": [],
+      "member_count_min": 200,
+      "member_count_max": 300,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found."
+      },
+      "ideal_member": {
+        "majors": [
+          "Engineering",
+          "Computer Science",
+          "Media Engineering"
+        ],
+        "skills": [
+          "Electronics",
+          "Programming"
+        ],
+        "traits": [
+          "Curious",
+          "Hands-on"
+        ]
+      },
+      "events": [
+        {
+          "title": "Line Follower technical competition",
+          "type": "competition",
+          "event_date": "2021-08-21",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://edu.ieee.org/eg-guc/services/",
+          "confidence": "medium"
+        },
+        {
+          "title": "Intro session on GitHub and version control",
+          "type": "workshop",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://edu.ieee.org/eg-guc/services/",
+          "confidence": "medium"
+        },
+        {
+          "title": "Talk by Telecommunications Minister Amr Talaat",
+          "type": "talk",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Hosted the 33rd International Conference on Microelectronics",
+          "type": "conference",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Hosted the National Radio Conference",
+          "type": "conference",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "GUC",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "Took part in the Sumo Cup robotics competition",
+          "type": "competition",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        }
+      ],
+      "latest_activity_date": "2021-08-21",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "IEEE GUC Student Branch site, Technical events page (blocked for direct fetch; seen via search snippet)",
+          "url": "https://edu.ieee.org/eg-guc/services/",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "insider",
+      "name": "The Insider GUC",
+      "instagram_handle": "insiderguc",
+      "verified_handle": false,
+      "founded_year": 2011,
+      "summary": "The Insider GUC was founded as the first independent student-run newspaper at GUC and grew into a platform: a newspaper, what it calls the largest Facebook page at GUC, intellectual events and social-media campaigns. The GUC page credits it with 12 issues. The model later expanded to other Egyptian universities, such as Insider NU at Nile University.",
+      "about_short": "The Insider is GUC's first independent student newspaper, with 12 issues so far. Members write, shoot and design for the paper, its large Facebook page and its campus events.",
+      "hook": "Write, report and design for GUC's independent student paper.",
+      "why_join": [
+        "Publish in GUC's first independent student newspaper",
+        "Reach a large audience through the paper and its Facebook page",
+        "Run intellectual events and social-media campaigns"
+      ],
+      "genre_primary": "media_journalism",
+      "tags": [
+        "journalism-writing",
+        "media",
+        "design-art",
+        "talks-ideas",
+        "social"
+      ],
+      "committees": [],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found."
+      },
+      "ideal_member": {
+        "majors": [
+          "Any"
+        ],
+        "skills": [
+          "Writing",
+          "Editing",
+          "Photography",
+          "Design"
+        ],
+        "traits": [
+          "Curious",
+          "Independent-minded"
+        ]
+      },
+      "events": [
+        {
+          "title": "First issue published",
+          "type": "milestone",
+          "event_date": "2011-05",
+          "event_date_precision": "month",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://media.journoportfolio.com/users/413418/uploads/1a060c5c-eab0-4f93-a6fc-7c8294287c66.pdf",
+          "confidence": "medium"
+        },
+        {
+          "title": "12 issues produced (count as of the GUC page)",
+          "type": "milestone",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "2025 special issue",
+          "type": "publication",
+          "event_date": "2025",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://media.journoportfolio.com/users/413418/uploads/1a060c5c-eab0-4f93-a6fc-7c8294287c66.pdf",
+          "confidence": "medium"
+        }
+      ],
+      "latest_activity_date": "2025",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "The Insider 2025 special issue PDF (hosted on a journalist portfolio; seen via search snippet)",
+          "url": "https://media.journoportfolio.com/users/413418/uploads/1a060c5c-eab0-4f93-a6fc-7c8294287c66.pdf",
+          "type": "third_party",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Nile University: Insider NU student activity page",
+          "url": "https://nu.edu.eg/students/student-activities/insider-nu",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Global Voices, 12 Aug 2012 (cites The Insider as GUC's student-led outlet)",
+          "url": "https://globalvoices.org/2012/08/12/egypt-the-presidents-son-fails-admission-test/",
+          "type": "news",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "cura",
+      "name": "CURA",
+      "instagram_handle": "curaxguc",
+      "verified_handle": false,
+      "founded_year": 2022,
+      "summary": "CURA (est. 2022, Technology and Innovation) is a student community using technology to address amputation and paraplegia. It builds prototypes of assistive devices, connects GUC students with local disability organisations, and wants locally developed prosthetics to reshape Egypt's assistive-device market. A member's public profile mentions an EMG-controlled prosthetic arm.",
+      "about_short": "CURA builds assistive-technology prototypes for people with amputations and paraplegia. Founded in 2022, it links GUC students with local disability organisations.",
+      "hook": "Engineer prosthetics and assistive tech that change real lives.",
+      "why_join": [
+        "Prototype assistive devices such as prosthetic limbs",
+        "Work with local organisations that support people with disabilities",
+        "Join a multidisciplinary engineering and design team"
+      ],
+      "genre_primary": "engineering_impact",
+      "tags": [
+        "engineering",
+        "electronics-robotics",
+        "biomedical",
+        "hands-on-building",
+        "social-impact",
+        "research"
+      ],
+      "committees": [],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found."
+      },
+      "ideal_member": {
+        "majors": [
+          "Mechatronics",
+          "Engineering",
+          "Pharmacy and Biotechnology",
+          "Applied Arts"
+        ],
+        "skills": [
+          "CAD",
+          "Electronics",
+          "Embedded systems"
+        ],
+        "traits": [
+          "Mission-driven",
+          "Hands-on"
+        ]
+      },
+      "events": [
+        {
+          "title": "Founded",
+          "type": "milestone",
+          "event_date": "2022",
+          "event_date_precision": "year",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "EMG-controlled prosthetic arm project (self-reported by a member)",
+          "type": "project",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://eg.linkedin.com/in/ziadelnaggar01",
+          "confidence": "low"
+        }
+      ],
+      "latest_activity_date": "2022",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Public LinkedIn profile of a CURA technical head (self-reported)",
+          "url": "https://eg.linkedin.com/in/ziadelnaggar01",
+          "type": "self_reported",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slug": "vgs",
+      "name": "Vector Game Studio (VGS)",
+      "instagram_handle": "vgsguc",
+      "verified_handle": false,
+      "founded_year": 2017,
+      "summary": "Vector Game Studio is an educational club that teaches video-game creation from scratch through two tracks: Game Art and Design (GAD) and Game Design and Development (GDD). By year's end, GAD and GDD members should be able to build a full game together. The club has hosted several game jams.",
+      "about_short": "VGS teaches you to make a video game from scratch, on an art track or a development track. By year's end, mixed teams ship a full game, and the club runs game jams along the way.",
+      "hook": "Learn to make a full video game in one year.",
+      "why_join": [
+        "Pick a track: Game Art and Design, or Game Design and Development",
+        "Ship a complete game with a mixed team by year's end",
+        "Compete in the club's game jams"
+      ],
+      "genre_primary": "creative_tech",
+      "tags": [
+        "game-development",
+        "programming",
+        "design-art",
+        "competitions",
+        "workshops"
+      ],
+      "committees": [
+        {
+          "name": "Game Art and Design (GAD)",
+          "description": "Learning track (GUC page).",
+          "kind": "project_team"
+        },
+        {
+          "name": "Game Design and Development (GDD)",
+          "description": "Learning track (GUC page).",
+          "kind": "project_team"
+        }
+      ],
+      "member_count_min": 100,
+      "member_count_max": 200,
+      "member_count_source": "data/club_info.csv",
+      "active_this_semester": null,
+      "recruitment_months": [],
+      "time_commitment": {
+        "level": "unknown",
+        "notes": "Not found. Tracks run over the academic year (GUC page)."
+      },
+      "ideal_member": {
+        "majors": [
+          "Computer Science",
+          "Media Engineering",
+          "Applied Arts"
+        ],
+        "skills": [
+          "Programming",
+          "2D/3D art",
+          "Game design"
+        ],
+        "traits": [
+          "Creative",
+          "Persistent"
+        ]
+      },
+      "events": [
+        {
+          "title": "Hosted and organised multiple game jams",
+          "type": "competition",
+          "event_date": "Not found",
+          "event_date_precision": "unknown",
+          "post_date": null,
+          "location": "Not found",
+          "source_url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "confidence": "high"
+        },
+        {
+          "title": "VGS Game Jam 2023 on itch.io (organiser not confirmed as GUC's VGS)",
+          "type": "competition",
+          "event_date": "2023-05-04",
+          "event_date_precision": "day",
+          "post_date": null,
+          "location": "Online",
+          "source_url": "https://itch.io/jam/vgs-game-jam-2023",
+          "confidence": "low"
+        }
+      ],
+      "latest_activity_date": "2023-05-04",
+      "sources": [
+        {
+          "title": "GUC Clubs and Organizations page (official)",
+          "url": "https://guc.edu.eg/en/student_life/clubs_organizations",
+          "type": "official",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "itch.io: VGS Game Jam 2023 (organiser not confirmed as GUC's VGS)",
+          "url": "https://itch.io/jam/vgs-game-jam-2023",
+          "type": "third_party",
+          "accessed": "2026-12-24"
+        },
+        {
+          "title": "Our internal sheet data/club_info.csv (admin-provided, not a public source)",
+          "url": "data/club_info.csv",
+          "type": "internal",
+          "accessed": "2026-12-24"
+        }
+      ]
+    }
+  ]
+}

@@ -50,7 +50,22 @@ const addSlotValidator = [
 ]
 const slotIdValidator = [clubId, param('slotId').isUUID()]
 
+const postFields = (required) => [
+  required
+    ? body('title').trim().notEmpty().withMessage('Title is required').isLength({ max: 200 })
+    : body('title').optional().trim().notEmpty().isLength({ max: 200 }),
+  required
+    ? body('body').trim().notEmpty().withMessage('Write something for the post').isLength({ max: 5000 })
+    : body('body').optional().trim().notEmpty().isLength({ max: 5000 }),
+  body('targetAudience').optional().isIn(['All', 'Members']),
+  str('imageUrl', 2000),
+]
+const addPostValidator = [clubId, body('id').optional().isUUID(), ...postFields(true)]
+const updatePostValidator = [clubId, param('postId').isUUID(), ...postFields(false)]
+const postIdValidator = [clubId, param('postId').isUUID()]
+
 module.exports = {
+  addPostValidator, updatePostValidator, postIdValidator,
   clubId, updateClubValidator, recruitingValidator,
   addEventValidator, updateEventValidator, eventIdValidator,
   addSlotValidator, slotIdValidator,

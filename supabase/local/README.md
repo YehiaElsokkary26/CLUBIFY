@@ -1,13 +1,15 @@
 # Local Supabase
 
 A small Supabase for development, built from Docker Hub images: Postgres,
-Auth (GoTrue), the REST API (PostgREST) and an nginx gateway that serves them
+Auth (GoTrue), the REST API (PostgREST), Mailpit (a local inbox for Auth's emails)
+and an nginx gateway that serves Auth and the REST API
 on one URL like a hosted project.
 
 | What | Where |
 |---|---|
 | API URL (`SUPABASE_URL`) | `http://localhost:54321` |
 | Postgres | `postgres://postgres:postgres@localhost:54322/postgres` |
+| Mailpit (catches Auth emails) | `http://localhost:54324` |
 
 ```bash
 npm run db:up      # start the containers

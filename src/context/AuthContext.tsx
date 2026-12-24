@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import type { User } from '../data/types'
 import { studentUser, adminUser, guestUser } from '../data/users'
-import { initDB, getAdminClubId, replaceAll, clearPrivateData } from '../lib/db'
+import { initDB, getAdminClubId, getClub, replaceAll, clearPrivateData } from '../lib/db'
 import type { Application, InterviewSlot } from '../lib/db'
 import type { Club, ClubEvent } from '../data/types'
 import { apiRequest, ApiError } from '../lib/api'
@@ -61,14 +61,18 @@ interface AuthContextValue {
   logout: () => void
   updateUser: (updates: Partial<User>) => void
   attendEvent: (eventId: string) => void
-  registerUser: (name: string, email: string, password: string) => Promise<boolean>
+  // 'signed_in' (offline demo), 'check_email' (API: confirm the email
+  // first) or false if the email is taken
+  registerUser: (name: string, email: string, password: string) => Promise<RegisterResult>
+  resendVerification: (email: string) => Promise<void>
   joinClub: (clubId: string) => void
   leaveClub: (clubId: string) => void
 }
 
+export type RegisterResult = 'signed_in' | 'check_email' | false
+
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-const DEMO_PASSWORD = 'demo1234'
 const USERS_KEY = 'clubify_users'
 const CREDENTIALS_KEY = 'clubify_credentials'
 
@@ -192,19 +196,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const registerUser = async (name: string, email: string, password: string): Promise<boolean> => {
+  const registerUser = async (name: string, email: string, password: string): Promise<RegisterResult> => {
     if (BACKEND_ENABLED) {
-      try {
-        const { user: u, accessToken: t } = await apiRequest<ApiSession>('/auth/register', {
-          method: 'POST',
-          body: { name: name.trim(), email: email.trim().toLowerCase(), password },
-        })
-        saveSession(u, u.role, false, t)
-        await hydrateFromApi()
-        return true
-      } catch (err) {
-        return rethrowUnexpected(err)
-      }
+      // The API emails a confirmation link and starts no session; the user
+      // signs in after confirming.
+      await apiRequest('/auth/register', {
+        method: 'POST',
+        body: { name: name.trim(), email: email.trim().toLowerCase(), password },
+      })
+      return 'check_email'
     }
     const key = email.trim().toLowerCase()
     const users = readStore<User>(USERS_KEY)
@@ -231,7 +231,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     creds[key] = await hashPassword(key, password)
     localStorage.setItem(CREDENTIALS_KEY, JSON.stringify(creds))
     saveSession(newUser, 'student')
-    return true
+    return 'signed_in'
+  }
+
+  const resendVerification = async (email: string): Promise<void> => {
+    if (!BACKEND_ENABLED) return
+    await apiRequest('/auth/resend-verification', { method: 'POST', body: { email: email.trim().toLowerCase() } })
   }
 
   // Signs in through the API; `want` is the tab the user picked on the login page.
@@ -263,7 +268,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await new Promise((r) => setTimeout(r, 800))
     const key = email.trim().toLowerCase()
     if (key === studentUser.email.toLowerCase()) {
-      if (password !== DEMO_PASSWORD) return false
+      // Offline demo mode has no real accounts, so any password opens the demo
+      // student. With the API, sign-in is checked by Supabase Auth instead.
+      if (!password) return false
       saveSession(studentUser, 'student')
       return true
     }
@@ -287,8 +294,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (BACKEND_ENABLED) return apiLogin(email, password, 'admin')
     await new Promise((r) => setTimeout(r, 800))
     const managedClubId = getAdminClubId(email.trim())
-    if (!managedClubId || password !== DEMO_PASSWORD) return false
-    const adminWithClub: User = { ...adminUser, managedClubId, email: email.trim().toLowerCase() }
+    // Offline demo mode: any password opens a demo admin account (see login above)
+    if (!managedClubId || !password) return false
+    const normalized = email.trim().toLowerCase()
+    // Same demo accounts as supabase/seed.sql: Sara for INSIDER, a club officer for every other club
+    const club = getClub(managedClubId)
+    const adminWithClub: User = normalized === adminUser.email
+      ? { ...adminUser, managedClubId }
+      : {
+          ...adminUser,
+          id: `admin-${managedClubId}`,
+          name: `${club?.name ?? 'Club'} Admin`,
+          email: normalized,
+          gucId: '',
+          faculty: 'GUC',
+          year: 4,
+          bio: `Club officer at ${club?.name ?? 'the club'}.`,
+          avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(club?.slug ?? managedClubId)}-admin`,
+          managedClubId,
+          joinedClubs: [managedClubId],
+        }
     saveSession(adminWithClub, 'admin')
     return true
   }
@@ -363,7 +388,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, role, isGuest, isLoading, accessToken, login, loginAsGuest, loginAsAdmin, loginAsDemo, logout, updateUser, attendEvent, registerUser, joinClub, leaveClub }}>
+    <AuthContext.Provider value={{ user, role, isGuest, isLoading, accessToken, login, loginAsGuest, loginAsAdmin, loginAsDemo, logout, updateUser, attendEvent, registerUser, resendVerification, joinClub, leaveClub }}>
       {children}
     </AuthContext.Provider>
   )

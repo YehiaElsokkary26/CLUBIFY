@@ -78,6 +78,9 @@ export interface BootstrapData<TClub, TEvent, TSlot, TApp, TUser> {
   events: TEvent[]
   slots: TSlot[]
   applications: TApp[]
+  // Club posts (Announcement shape) and saved card keys ("event:<id>")
+  posts?: unknown[]
+  saves?: string[]
   user: TUser | null
 }
 

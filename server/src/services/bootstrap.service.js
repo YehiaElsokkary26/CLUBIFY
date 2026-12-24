@@ -2,6 +2,7 @@ const supabase = require('../config/supabase')
 const clubsService = require('./clubs.service')
 const applicationsService = require('./applications.service')
 const authService = require('./auth.service')
+const postsService = require('./posts.service')
 const { toSlot } = require('../utils/mappers')
 const { dbError } = require('../utils/httpError')
 
@@ -9,8 +10,9 @@ const { dbError } = require('../utils/httpError')
 // committees, events, leadership boards), all events, interview slots, and
 // the applications this user may see. Guests get the public parts only.
 async function getBootstrap(reqUser) {
-  const [clubs, slotsRes, me] = await Promise.all([
+  const [clubs, posts, slotsRes, me] = await Promise.all([
     clubsService.listClubs(),
+    postsService.listPosts(),
     supabase.from('interview_slots').select('*').order('datetime'),
     reqUser ? authService.getUser(reqUser.id).catch(() => null) : null,
   ])
@@ -39,8 +41,12 @@ async function getBootstrap(reqUser) {
     return slot
   })
 
+  const saves = me ? await postsService.listSaves(me.profile.id) : []
+
   return {
     clubs,
+    posts: posts.filter((p) => p.targetAudience === 'All' || managedClubIds.includes(p.clubId) || (me?.user?.joinedClubs || []).includes(p.clubId)),
+    saves,
     events: clubs.flatMap((c) => c.events),
     slots,
     applications,

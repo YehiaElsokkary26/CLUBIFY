@@ -20,6 +20,10 @@ const loginValidator = [
   body('password').isString().notEmpty().withMessage('Password is required'),
 ]
 
+const resendValidator = [
+  body('email').trim().notEmpty().withMessage('Email is required').isEmail().withMessage('Must be a valid email'),
+]
+
 const updateMeValidator = [
   body('name').optional().trim().notEmpty().isLength({ max: 120 }),
   body('nickname').optional({ values: 'null' }).isString().isLength({ max: 60 }),
@@ -30,4 +34,4 @@ const updateMeValidator = [
   body('avatar').optional().isString().isLength({ max: 2000 }),
 ]
 
-module.exports = { registerValidator, loginValidator, updateMeValidator }
+module.exports = { registerValidator, loginValidator, resendValidator, updateMeValidator }

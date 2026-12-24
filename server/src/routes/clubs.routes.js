@@ -1,5 +1,6 @@
 const router = require('express').Router()
 const s = require('../services/clubs.service')
+const posts = require('../services/posts.service')
 const auth = require('../middleware/auth')
 const { optionalAuth } = require('../middleware/auth')
 const requireClubAdmin = require('../middleware/requireClubAdmin')
@@ -50,5 +51,12 @@ router.post('/:id/slots', admin, v.addSlotValidator, validate, async (req, res) 
   sendSuccess(res, { slot: await s.addSlot(req.params.id, req.body) }, 201))
 router.delete('/:id/slots/:slotId', admin, v.slotIdValidator, validate, async (req, res) =>
   sendSuccess(res, await s.deleteSlot(req.params.id, req.params.slotId)))
+
+router.post('/:id/posts', admin, v.addPostValidator, validate, async (req, res) =>
+  sendSuccess(res, { post: await posts.addPost(req.params.id, req.body, req.user) }, 201))
+router.patch('/:id/posts/:postId', admin, v.updatePostValidator, validate, async (req, res) =>
+  sendSuccess(res, { post: await posts.updatePost(req.params.id, req.params.postId, req.body) }))
+router.delete('/:id/posts/:postId', admin, v.postIdValidator, validate, async (req, res) =>
+  sendSuccess(res, await posts.deletePost(req.params.id, req.params.postId)))
 
 module.exports = router

@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Phase 1 research: internal-only Instagram screenshots, never committed
+docs/research/screenshots/

@@ -31,9 +31,10 @@ npm run preview      # serve the build
 You need Docker (for the local database) and Node 22+.
 
 ```bash
-# 1. Start a local Supabase and load the tables + demo data
+# 1. Start a local Supabase and load the tables + demo data.
+#    Pick your own password for the local demo accounts; it is never stored in the repo.
 npm run db:up
-npm run db:reset
+DEMO_PASSWORD='choose-a-password' npm run db:reset
 
 # 2. Configure and start the API
 cp server/.env.example server/.env
@@ -50,30 +51,45 @@ npm run dev
 ```
 
 **Using a hosted Supabase project instead:** in the Supabase SQL editor run the files in
-`supabase/migrations/` in order, then `supabase/seed.sql`. Put the project's URL and
+`supabase/migrations/` in order, then `supabase/seed.sql`. Don't create the demo accounts
+there: `scripts/create-demo-accounts.mjs` only runs against `localhost`. Put the project's URL and
 `service_role` key (Project Settings → API) in `server/.env`. The service role key is a
-server secret: never put it in the app's `.env` or commit it.
+server secret: never put it in the app's `.env` or commit it. Under Authentication, keep
+"Confirm email" on, set up an email sender (SMTP), and add the app's `/login` URL to the
+allowed redirect URLs; Supabase's built-in sender is only meant for testing.
 
 How it fits together:
 
 - `supabase/migrations/` holds the schema. `supabase/seed.sql` is generated from
   `src/data/clubs.ts` by `npm run db:seed:generate`; re-run it after changing the built-in clubs.
+  It contains no accounts or passwords.
+- Demo accounts are created through Supabase Auth by `npm run db:demo-accounts`
+  (`db:reset` runs it for you when `DEMO_PASSWORD` is set). Re-running it changes their password.
+- `DEMO_PASSWORD=... npm run security:check` signs in as the demo users and tries known
+  attacks on the local database (each should print `BLOCKED`), plus normal actions that
+  should still work.
 - At start-up and after sign-in the app loads clubs, events, interview slots and your
   applications from `GET /api/bootstrap` into its local cache. Changes (follow, apply, book
   a slot, accept/reject, edit a club, add/remove events) are saved locally at once and sent
   to the API in order. If the server refuses one (say, a slot someone else just booked),
   you get a message and the app reloads the server's data.
 - Club admins can only change their own club; the API checks this on every request.
+- New accounts must confirm their email before signing in. Locally no email leaves your
+  machine: the confirmation emails land in Mailpit at http://localhost:54324. Open the
+  link there, and you're sent back to the sign-in page. Demo accounts are already confirmed.
 - Not yet stored in the database: feed posts, notifications inbox, onboarding answers and
   settings. These still live in the browser in both modes.
 
 ## Demo Credentials
 
-Every demo account uses the password **`demo1234`**.
+- **Offline** (no `VITE_API_URL`): the app runs in demo mode with no real accounts, so any
+  password signs in to the demo accounts below.
+- **With the API**: use the `DEMO_PASSWORD` you chose when creating the local demo accounts.
 
 ### Student
 - `youssef.mahmoud@guc.edu.eg`
-- Or create an account on the Sign Up screen with any `@guc.edu.eg` email
+- Or create an account on the Sign Up screen with any `@guc.edu.eg` email. With the API,
+  confirm it from the email in Mailpit (http://localhost:54324) first.
 
 ### Club admin
 - Switch to the "Admin" tab on the login screen

@@ -6,6 +6,8 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { cn } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
+import { CheckInbox } from './CheckInbox'
+import type { RegisterResult } from '../../context/AuthContext'
 
 export function Signup() {
   const navigate = useNavigate()
@@ -18,6 +20,8 @@ export function Signup() {
   const [showPass, setShowPass] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  // Set once the API has sent the confirmation email
+  const [sentTo, setSentTo] = useState('')
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -31,7 +35,7 @@ export function Signup() {
       return
     }
     setLoading(true)
-    let created: boolean
+    let created: RegisterResult
     try {
       created = await registerUser(name, email, password)
     } catch (err) {
@@ -42,6 +46,10 @@ export function Signup() {
     setLoading(false)
     if (!created) {
       setError('An account with this email already exists. Sign in instead.')
+      return
+    }
+    if (created === 'check_email') {
+      setSentTo(email.trim().toLowerCase())
       return
     }
     const termsAccepted = localStorage.getItem('clubify_terms_accepted') === 'true'
@@ -62,6 +70,7 @@ export function Signup() {
         </motion.div>
       </div>
 
+      {sentTo ? <CheckInbox email={sentTo} /> : (
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex-1 px-6 space-y-4">
         <form onSubmit={handleSignup} className="space-y-4">
           <div>
@@ -134,6 +143,7 @@ export function Signup() {
           <Link to="/login" className="text-brand-text font-semibold">Sign In</Link>
         </p>
       </motion.div>
+      )}
     </div>
   )
 }

@@ -16,7 +16,7 @@ export const announcementPool: Announcement[] = [
 
     targetAudience: 'All',
     clubId: 'guc-tedx',
-    createdAt: '2026-08-10T10:00:00',
+    createdAt: '2026-12-14T10:00:00',
     author: 'Lina Karim',
   },
   {
@@ -25,7 +25,7 @@ export const announcementPool: Announcement[] = [
     body: 'TEDxGUC has run under TED\'s global framework since 2013, making GUC one of the few Egyptian universities with its own independently licensed event. With 110+ nationalities and 8 faculties on one campus, the speaker committee has a uniquely diverse pool to draw from every year.',
     targetAudience: 'All',
     clubId: 'guc-tedx',
-    createdAt: '2026-07-28T11:00:00',
+    createdAt: '2026-12-01T11:00:00',
     author: 'Dina Kamal',
   },
   {
@@ -34,7 +34,7 @@ export const announcementPool: Announcement[] = [
     body: 'The C5 Auditorium fills for TEDxGUC. What most people don\'t see is six months of student work before it. Four committees run the event — Speakers & Content, Marketing, Operations, and Partnerships — with no faculty oversight and no admin. Just GUC students building something the whole university shows up for.',
     targetAudience: 'All',
     clubId: 'guc-tedx',
-    createdAt: '2026-07-14T09:00:00',
+    createdAt: '2026-11-17T09:00:00',
     author: 'Dina Kamal',
   },
 
@@ -46,7 +46,7 @@ export const announcementPool: Announcement[] = [
     body: 'INSIDER\'s 11th issue is out — covering the GUC Grand Festival, campus culture, and a feature on GUC\'s visiting German professor series. Free printed copies at the Library Atrium and SCAD office. Every issue is also at insiderguc.wordpress.com.',
     targetAudience: 'All',
     clubId: 'guc-insider',
-    createdAt: '2026-08-05T09:00:00',
+    createdAt: '2026-12-09T09:00:00',
     author: 'Mariam Fouad',
   },
   {
@@ -55,7 +55,7 @@ export const announcementPool: Announcement[] = [
     body: 'INSIDER is one of GUC\'s oldest student organisations — 11+ issues, bilingual (English & Arabic), covering campus life, culture, and opinion across a student body from 110+ countries. Real editorial standards apply: pitching, fact-checking, editing, and design rounds before anything goes to print.',
     targetAudience: 'All',
     clubId: 'guc-insider',
-    createdAt: '2026-07-22T10:00:00',
+    createdAt: '2026-11-25T10:00:00',
     author: 'Mariam Fouad',
   },
   {
@@ -64,7 +64,7 @@ export const announcementPool: Announcement[] = [
     body: 'Writing & Editorial produces the articles. Design & Layout handles typography and page composition. Photography & Visuals shoots campus events. Digital Media & Social runs the WordPress site and @insiderguc. All four are what put a printed magazine in your hands each semester. Recruitment opens every semester.',
     targetAudience: 'All',
     clubId: 'guc-insider',
-    createdAt: '2026-07-07T12:00:00',
+    createdAt: '2026-11-10T12:00:00',
     author: 'Youssef Adel',
   },
 
@@ -76,7 +76,7 @@ export const announcementPool: Announcement[] = [
     body: 'IEEE GUC\'s Fall 2026 series kicks off September 8 in Engineering Labs (B1.204): PCB design with KiCad, a cybersecurity track with CTF challenges, and GitHub for collaborative engineering. All sessions are free for GUC students — no prior experience needed for most.',
     targetAudience: 'All',
     clubId: 'guc-ieee',
-    createdAt: '2026-08-12T11:00:00',
+    createdAt: '2026-12-16T11:00:00',
     author: 'Omar Tarek',
   },
   {
@@ -85,7 +85,7 @@ export const announcementPool: Announcement[] = [
     body: 'The IEEE GUC Student Branch launched in 2006 — four years after GUC was founded — making it one of Egypt\'s longest-running student branches. Membership connects you to IEEE\'s global 400,000+ network, Xplore research database access, and eligibility for international competitions and scholarships.',
     targetAudience: 'All',
     clubId: 'guc-ieee',
-    createdAt: '2026-07-30T09:00:00',
+    createdAt: '2026-12-03T09:00:00',
     author: 'Ibrahim Samir',
   },
   {
@@ -94,7 +94,7 @@ export const announcementPool: Announcement[] = [
     body: 'The Technical Committee runs the workshops (PCB, embedded systems, AI/ML, cybersecurity) in GUC\'s Engineering labs — built for IET and EMS students who want hands-on skills. The Organizing Committee handles event logistics, sponsorships, and outreach — the entry point for Management, Applied Sciences, and Law students who want to work alongside engineers. Both recruit every semester.',
     targetAudience: 'All',
     clubId: 'guc-ieee',
-    createdAt: '2026-07-15T14:00:00',
+    createdAt: '2026-11-18T14:00:00',
     author: 'Ibrahim Samir',
   },
 
@@ -106,7 +106,7 @@ export const announcementPool: Announcement[] = [
     body: 'ATHAR is recruiting GUC students as weekly tutors in Arabic, English, Math, and Science for its Mansheyet Nasser program. No teaching experience needed — transport is arranged from GUC\'s Main Gate. Sign up via @athar_guc on Instagram by September 1st.',
     targetAudience: 'All',
     clubId: 'guc-athar',
-    createdAt: '2026-08-08T14:00:00',
+    createdAt: '2026-12-12T14:00:00',
     author: 'Nour Hassan',
   },
   {
@@ -115,7 +115,7 @@ export const announcementPool: Announcement[] = [
     body: 'ATHAR\'s Tooth Guards campaign — run with GUC Pharmacy & Biotechnology students and a Cairo dental NGO — reached 82 children with free screenings and hygiene kits in a single session. The next campaign is October. Sign up via @athar_guc.',
     targetAudience: 'All',
     clubId: 'guc-athar',
-    createdAt: '2026-07-25T10:00:00',
+    createdAt: '2026-11-28T10:00:00',
     author: 'Nour Hassan',
   },
   {
@@ -124,7 +124,7 @@ export const announcementPool: Announcement[] = [
     body: 'Education Outreach runs weekly tutoring in Mansheyet Nasser. Health & Community runs medical campaigns with GUC Pharmacy students. Fund-Raising handles charity sales and sponsorships. Media & Marketing keeps @athar_guc\'s 2,000+ followers updated. Events & Logistics handles transport, permits, and execution. Any GUC faculty, any committee — recruitment is open.',
     targetAudience: 'All',
     clubId: 'guc-athar',
-    createdAt: '2026-07-10T13:00:00',
+    createdAt: '2026-11-13T13:00:00',
     author: 'Rania Youssef',
   },
 
@@ -136,7 +136,7 @@ export const announcementPool: Announcement[] = [
     body: 'The 9th Annual GUC Premier League is coming — 24 teams registered last year, record crowd. Played on GUC\'s dedicated sports courts (part of 70,400 m² of facilities), teams of 7, full multi-week bracket. Registration opens September 1st at @gucinspire.',
     targetAudience: 'All',
     clubId: 'guc-inspire',
-    createdAt: '2026-08-15T08:00:00',
+    createdAt: '2026-12-19T08:00:00',
     author: 'Karim Nabil',
   },
   {
@@ -145,7 +145,7 @@ export const announcementPool: Announcement[] = [
     body: 'Run as One is a charity marathon on GUC\'s campus. Fitness bootcamps run each semester on the outdoor sports grounds. The Leadership Summit brings external speakers and workshops that count toward co-curricular records. The football is the headline — the culture it builds is the point.',
     targetAudience: 'All',
     clubId: 'guc-inspire',
-    createdAt: '2026-07-29T11:00:00',
+    createdAt: '2026-12-02T11:00:00',
     author: 'Hana Mostafa',
   },
   {
@@ -154,7 +154,7 @@ export const announcementPool: Announcement[] = [
     body: 'Operations (venue, courts, logistics across GUC\'s 577,000 m² campus), Fund-Raising (sponsorships), Public Relations (partnerships with student bodies and alumni), and Media Production & Design (photos, reels, graphics). If you love sport but don\'t play — there\'s a committee for you. Recruitment every semester.',
     targetAudience: 'All',
     clubId: 'guc-inspire',
-    createdAt: '2026-07-12T15:00:00',
+    createdAt: '2026-11-15T15:00:00',
     author: 'Karim Nabil',
   },
 
@@ -166,7 +166,7 @@ export const announcementPool: Announcement[] = [
     body: 'Applications are open for delegates, chairs, and rapporteurs across five committees — Security Council, DISEC, ECOSOC, and more. GUCMUN draws 1,000+ participants annually and has sent delegations to the UN in New York. Applications close September 20th.',
     targetAudience: 'All',
     clubId: 'guc-mun',
-    createdAt: '2026-08-14T10:00:00',
+    createdAt: '2026-12-18T10:00:00',
     author: 'Sara Mahmoud',
   },
   {
@@ -175,7 +175,7 @@ export const announcementPool: Announcement[] = [
     body: 'You represent a real country, defend its actual foreign policy, negotiate bloc alliances, write resolutions, and vote. GUCMUN has been doing this since 2009 — one of GUC\'s oldest clubs. First-timers are placed in accessible committees with experienced chairs.',
     targetAudience: 'All',
     clubId: 'guc-mun',
-    createdAt: '2026-07-27T09:00:00',
+    createdAt: '2026-11-30T09:00:00',
     author: 'Ahmed Khaled',
   },
   {
@@ -184,7 +184,7 @@ export const announcementPool: Announcement[] = [
     body: 'The SC is the most competitive committee at GUCMUN — reserved for returning delegates who want a real challenge. In 2024, the SC dealt with a live crisis scenario with no position paper to fall back on. That\'s what GUC\'s top debaters compete for every year.',
     targetAudience: 'All',
     clubId: 'guc-mun',
-    createdAt: '2026-07-11T16:00:00',
+    createdAt: '2026-11-14T16:00:00',
     author: 'Sara Mahmoud',
   },
 
@@ -196,7 +196,7 @@ export const announcementPool: Announcement[] = [
     body: 'CURA is showing its first public prototypes on September 22nd — working assistive devices built by GUC students targeting limb amputation and paraplegia. Not renders. Physical prototypes, built and tested in GUC\'s Engineering labs. Free and open to all.',
     targetAudience: 'All',
     clubId: 'guc-cura',
-    createdAt: '2026-08-11T12:00:00',
+    createdAt: '2026-12-15T12:00:00',
     author: 'Ahmed Samy',
   },
   {
@@ -205,7 +205,7 @@ export const announcementPool: Announcement[] = [
     body: 'CURA builds prosthetic limb attachments and mobility aids — and it exists at GUC because Mechatronics, Digital Engineering, and Pharmacy students are all within 500 metres of each other on a 577,000 m² campus. Founded in 2022. September 22nd: come see what they\'ve built.',
     targetAudience: 'All',
     clubId: 'guc-cura',
-    createdAt: '2026-07-26T14:00:00',
+    createdAt: '2026-11-29T14:00:00',
     author: 'Yasmine Adel',
   },
   {
@@ -214,7 +214,7 @@ export const announcementPool: Announcement[] = [
     body: 'Engineering & Prototyping builds the devices. Community Outreach connects them to people who need them. Design & Research runs user research and ergonomics. Media & Marketing tells the story — because a device no one knows about helps no one. All faculties welcome; all committees recruit every semester.',
     targetAudience: 'All',
     clubId: 'guc-cura',
-    createdAt: '2026-07-09T10:00:00',
+    createdAt: '2026-11-12T10:00:00',
     author: 'Ahmed Samy',
   },
 
@@ -226,7 +226,7 @@ export const announcementPool: Announcement[] = [
     body: 'AYB and ATHAR are co-organising a Community Day on September 26th in El-Matareya: tutoring sessions, health screenings with GUC Pharmacy students, and a neighbourhood clean-up. Transport from GUC\'s Main Gate at 8:30 AM. Sign up via @ayb_guc before September 20th.',
     targetAudience: 'All',
     clubId: 'guc-ayb',
-    createdAt: '2026-08-09T16:00:00',
+    createdAt: '2026-12-13T16:00:00',
     author: 'Farah Ibrahim',
   },
   {
@@ -235,7 +235,7 @@ export const announcementPool: Announcement[] = [
     body: 'AYB was founded in 2016 to connect GUC\'s campus in Al-Tagamoa to El-Matareya — one of Cairo\'s most densely populated and economically marginalised districts. Ten years of sustained education and vocational programs, not one-off charity. Same streets, same families, every semester.',
     targetAudience: 'All',
     clubId: 'guc-ayb',
-    createdAt: '2026-07-24T11:00:00',
+    createdAt: '2026-11-27T11:00:00',
     author: 'Farah Ibrahim',
   },
   {
@@ -244,7 +244,7 @@ export const announcementPool: Announcement[] = [
     body: 'AYB\'s model is sustained capability-building: ongoing education projects, vocational training, and health programs that compound year over year in El-Matareya. The ask at recruitment is honest — are you here for the post, or for year two? Info session: September 8th at 5 PM in H7.101.',
     targetAudience: 'All',
     clubId: 'guc-ayb',
-    createdAt: '2026-07-06T09:00:00',
+    createdAt: '2026-11-09T09:00:00',
     author: 'Omar Salah',
   },
 
@@ -256,7 +256,7 @@ export const announcementPool: Announcement[] = [
     body: 'Five days of workshops, panels, and a live upcycling event across GUC\'s Main Courtyard. Theme: "Circular Campus." Highlights include a documentary screening with Q&A and a keynote from an environmental researcher. All events are free and open to every faculty.',
     targetAudience: 'All',
     clubId: 'guc-revive',
-    createdAt: '2026-08-07T13:00:00',
+    createdAt: '2026-12-11T13:00:00',
     author: 'Menna Ali',
   },
   {
@@ -265,7 +265,7 @@ export const announcementPool: Announcement[] = [
     body: 'GUC\'s campus runs a Solar City project that feeds renewable energy back into the university grid — one of the most visible sustainability commitments in Egypt\'s university sector. REVIVE runs year-round waste campaigns, campus green audits, and NGO partnerships to push that commitment further at the student level.',
     targetAudience: 'All',
     clubId: 'guc-revive',
-    createdAt: '2026-07-23T10:00:00',
+    createdAt: '2026-11-26T10:00:00',
     author: 'Menna Ali',
   },
   {
@@ -274,7 +274,7 @@ export const announcementPool: Announcement[] = [
     body: 'That\'s REVIVE\'s Circular Campus Challenge for Sustainability Week — participants track daily waste and log it live on @revive.guc. Last year\'s pilot with 120 students hit 38% reduction. This year\'s target: 500 participants. Sign up at the REVIVE booth in the Main Courtyard from September 14th.',
     targetAudience: 'All',
     clubId: 'guc-revive',
-    createdAt: '2026-07-08T12:00:00',
+    createdAt: '2026-11-11T12:00:00',
     author: 'Laila Saad',
   },
 
@@ -286,7 +286,7 @@ export const announcementPool: Announcement[] = [
     body: 'Fall Esports Tournament (FIFA, Valorant, Tekken) — register by September 10th at @vgsguc. 48-Hour Game Jam runs September 19–21 in C5\'s open labs: one surprise theme at kickoff, a playable game submitted 48 hours later. Open to all GUC students, no coding required.',
     targetAudience: 'All',
     clubId: 'guc-vgs',
-    createdAt: '2026-08-13T15:00:00',
+    createdAt: '2026-12-17T15:00:00',
     author: 'Ziad Mostafa',
   },
   {
@@ -295,7 +295,7 @@ export const announcementPool: Announcement[] = [
     body: 'One surprise theme. 48 hours. A playable game. The constraint forces you to scope fast, prototype under pressure, and ship something real. Past VGS Game Jam entries have been uploaded to itch.io and referenced in job interviews at Cairo-based studios. Solo or teams of up to 3.',
     targetAudience: 'All',
     clubId: 'guc-vgs',
-    createdAt: '2026-07-31T09:00:00',
+    createdAt: '2026-12-04T09:00:00',
     author: 'Nada Kamel',
   },
   {
@@ -304,7 +304,7 @@ export const announcementPool: Announcement[] = [
     body: 'Game Development (Unity, Unreal, Godot) is one of five committees. Digital Art & Design, Sound & Music Design, Esports & Tournaments, and Media & Content are the other four — for designers, musicians, organisers, and storytellers. Founded 2020. GUC\'s only club dedicated entirely to games as a craft.',
     targetAudience: 'All',
     clubId: 'guc-vgs',
-    createdAt: '2026-07-16T14:00:00',
+    createdAt: '2026-11-19T14:00:00',
     author: 'Ziad Mostafa',
   },
 ]
