@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Re-creates the CLUBIFY tables in the local Supabase (supabase/local) and
 # loads the seed data. Everything in the public schema is dropped first.
-# Usage: npm run db:reset
+# If DEMO_PASSWORD is set, the demo accounts are then created through
+# Supabase Auth (scripts/create-demo-accounts.mjs).
+# Usage: DEMO_PASSWORD=... npm run db:reset
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -42,4 +44,12 @@ echo "Loading supabase/seed.sql"
 
 # Tell the REST API to reload the schema
 $PSQL -c "NOTIFY pgrst, 'reload schema';"
+
+if [ -n "${DEMO_PASSWORD:-}" ]; then
+  echo "Creating demo accounts..."
+  node --experimental-strip-types scripts/create-demo-accounts.mjs
+else
+  echo "No DEMO_PASSWORD set, so no demo accounts were created."
+  echo "Run: DEMO_PASSWORD=... npm run db:demo-accounts"
+fi
 echo "Done."

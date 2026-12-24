@@ -12,7 +12,9 @@
     "db:up": "docker compose -f supabase/local/docker-compose.yml up -d",
     "db:down": "docker compose -f supabase/local/docker-compose.yml down",
     "db:reset": "./scripts/db-reset.sh",
-    "db:seed:generate": "node --experimental-strip-types scripts/generate-seed.mjs"
+    "db:seed:generate": "node --experimental-strip-types scripts/generate-seed.mjs",
+    "db:demo-accounts": "node --experimental-strip-types scripts/create-demo-accounts.mjs",
+    "security:check": "node scripts/security-check.mjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.11",
