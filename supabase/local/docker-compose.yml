@@ -59,6 +59,9 @@ services:
       GOTRUE_DISABLE_SIGNUP: "false"
       GOTRUE_JWT_ADMIN_ROLES: service_role
       GOTRUE_JWT_AUD: authenticated
+      # Same as hosted Supabase: users created through the Auth API get the
+      # "authenticated" database role in their tokens.
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
       GOTRUE_JWT_EXP: 3600
       GOTRUE_JWT_SECRET: *jwt_secret
       GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
