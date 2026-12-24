@@ -116,6 +116,74 @@ await check('#5  staff listing makes a student a club admin', async () => {
   return allowed
 })
 
+// #13 A club admin overwrites counters.
+await check('#13 club admin overwrites follower_count', async () => {
+  const { data: before } = await admin.from('clubs').select('follower_count').eq('id', ieee.id).single()
+  await ieeeAdmin.client.from('clubs').update({ follower_count: 99999 }).eq('id', ieee.id)
+  const { data } = await admin.from('clubs').select('follower_count').eq('id', ieee.id).single()
+  await admin.from('clubs').update({ follower_count: before.follower_count }).eq('id', ieee.id)
+  return data.follower_count === 99999
+})
+
+await check('#13 club admin creates an event with a fake RSVP count', async () => {
+  const { data } = await ieeeAdmin.client
+    .from('events')
+    .insert({ club_id: ieee.id, title: 'Check', date: '2027-01-01', rsvp_count: 500 })
+    .select('id')
+  if (data?.[0]) await admin.from('events').delete().eq('id', data[0].id)
+  return (data || []).length > 0
+})
+
+// Fixtures for #7 and #8, made with the service role and removed at the end.
+const { data: other } = await admin.from('profiles').select('id').eq('email', 'sara.ahmed@guc.edu.eg').single()
+await admin.from('club_follows').upsert({ club_id: ieee.id, user_id: other.id }, { onConflict: 'club_id,user_id' })
+const { data: slot } = await admin
+  .from('interview_slots')
+  .insert({ club_id: ieee.id, datetime: '2027-01-10T10:00:00Z', is_booked: true, booked_by: other.id })
+  .select('id').single()
+const { data: post } = await admin
+  .from('announcements')
+  .insert({ club_id: ieee.id, club_name: 'IEEE', title: 'Members only check', body: 'x', audience: 'members' })
+  .select('id').single()
+const { data: letter } = await admin
+  .from('newsletters')
+  .insert({ club_id: ieee.id, title: 'Members only check', body: 'x', is_members_only: true })
+  .select('id').single()
+
+// #7 Who follows or booked what is private.
+await check('#7  signed-out read of club follows', async () => {
+  const { data } = await anon.from('club_follows').select('user_id')
+  return (data || []).length > 0
+})
+
+await check('#7  student reads other users\' follows', async () => {
+  const { data } = await student.client.from('club_follows').select('user_id').neq('user_id', student.id)
+  return (data || []).length > 0
+})
+
+await check('#7  student sees who booked an interview slot', async () => {
+  const { data } = await student.client.from('interview_slots').select('booked_by').eq('id', slot.id)
+  return (data || []).some((s) => s.booked_by)
+})
+
+// #8 Members-only content.
+await check('#8  non-member reads a members-only announcement', async () => {
+  const { data } = await student.client.from('announcements').select('id').eq('id', post.id)
+  return (data || []).length > 0
+})
+
+await check('#8  signed-out read of a members-only newsletter', async () => {
+  const { data } = await anon.from('newsletters').select('id').eq('id', letter.id)
+  return (data || []).length > 0
+})
+
+// #10 Anonymous feedback while signed out.
+await check('#10 signed-out user posts anonymous feedback', async () => {
+  const { error } = await anon.from('anonymous_feedback').insert({ club_id: ieee.id, text: 'check' })
+  if (!error) await admin.from('anonymous_feedback').delete().eq('text', 'check')
+  return !error
+})
+
 // Normal use that the fixes must not break. These print WORKS (good).
 const normal = []
 async function works(name, action) {
@@ -155,6 +223,55 @@ await works('club admin edits own club', async () => {
   await admin.from('clubs').update({ description: ieee.description }).eq('id', ieee.id)
   return data.description === 'changed by admin'
 })
+
+await works('club admin creates an event', async () => {
+  const { data } = await ieeeAdmin.client
+    .from('events')
+    .insert({ club_id: ieee.id, title: 'Check', date: '2027-01-01' })
+    .select('id')
+  if (data?.[0]) await admin.from('events').delete().eq('id', data[0].id)
+  return (data || []).length === 1
+})
+
+await works('club admin reads own club\'s followers', async () => {
+  const { data } = await ieeeAdmin.client.from('club_follows').select('user_id').eq('club_id', ieee.id)
+  return (data || []).some((f) => f.user_id === other.id)
+})
+
+await works('student follows a club and the count updates', async () => {
+  await admin.from('club_follows').delete().eq('club_id', mun.id).eq('user_id', student.id)
+  const { data: before } = await admin.from('clubs').select('follower_count').eq('id', mun.id).single()
+  const { error } = await student.client.from('club_follows').insert({ club_id: mun.id, user_id: student.id })
+  const { data: after } = await admin.from('clubs').select('follower_count').eq('id', mun.id).single()
+  return !error && after.follower_count === before.follower_count + 1
+})
+
+await works('student reads own follows', async () => {
+  const { data } = await student.client.from('club_follows').select('club_id').eq('user_id', student.id)
+  return (data || []).length > 0
+})
+
+await works('signed-out user reads public posts', async () => {
+  const { data } = await anon.from('announcements').select('id').eq('audience', 'all').limit(1)
+  return (data || []).length === 1
+})
+
+await works('club admin reads own members-only post', async () => {
+  const { data } = await ieeeAdmin.client.from('announcements').select('id').eq('id', post.id)
+  return (data || []).length === 1
+})
+
+await works('signed-in student posts anonymous feedback', async () => {
+  const { error } = await student.client.from('anonymous_feedback').insert({ club_id: ieee.id, text: 'check-ok' })
+  await admin.from('anonymous_feedback').delete().eq('text', 'check-ok')
+  return !error
+})
+
+// Remove the fixtures
+await admin.from('club_follows').delete().eq('club_id', ieee.id).eq('user_id', other.id)
+await admin.from('interview_slots').delete().eq('id', slot.id)
+await admin.from('announcements').delete().eq('id', post.id)
+await admin.from('newsletters').delete().eq('id', letter.id)
 
 const all = [...results, ...normal]
 const width = Math.max(...all.map(([n]) => n.length))
