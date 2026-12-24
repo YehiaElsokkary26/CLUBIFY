@@ -17,13 +17,6 @@ interface SpotlightEdit {
   image: string
 }
 
-interface MemberEdit {
-  name: string
-  role: string
-  quote: string
-  avatar: string
-}
-
 function Section({ id, title, expanded, onExpand, children }: {
   id: string; title: string; expanded: string | null; onExpand: (id: string | null) => void; children: React.ReactNode
 }) {
@@ -90,13 +83,6 @@ export function AdminManage() {
     image: adminClub?.spotlightContent.clubOfWeek?.image || adminClub?.coverImage || '',
   })
 
-  const [memberEdit, setMemberEdit] = useLocalStorage<MemberEdit>('admin_member_month', {
-    name: adminClub?.spotlightContent.memberOfMonth?.name || '',
-    role: adminClub?.spotlightContent.memberOfMonth?.role || '',
-    quote: adminClub?.spotlightContent.memberOfMonth?.quote || '',
-    avatar: adminClub?.spotlightContent.memberOfMonth?.avatar || '',
-  })
-
   const [events, setEvents] = useState<ClubEvent[]>(() => getEvents(adminClub?.id))
   const [socialLinks, setSocialLinks] = useLocalStorage('admin_socials', adminClub?.socialLinks ?? {})
   const [expandedSection, setExpandedSection] = useState<string | null>('spotlight')
@@ -130,31 +116,6 @@ export function AdminManage() {
                 })
               }
               toast('Club spotlight saved!', 'success')
-            }}
-              className="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold font-body flex items-center justify-center gap-2">
-              <Save size={14} /> Save Changes
-            </motion.button>
-          </div>
-        </Section>
-
-        {/* Member of the Month */}
-        <Section id="member" title="🏆 Member of the Month" expanded={expandedSection} onExpand={setExpandedSection}>
-          <div className="space-y-3">
-            <Field label="Name" value={memberEdit.name} onChange={(v) => setMemberEdit((m) => ({ ...m, name: v }))} />
-            <Field label="Role" value={memberEdit.role} onChange={(v) => setMemberEdit((m) => ({ ...m, role: v }))} />
-            <Field label="Quote" value={memberEdit.quote} onChange={(v) => setMemberEdit((m) => ({ ...m, quote: v }))} textarea />
-            <Field label="Photo URL" value={memberEdit.avatar} onChange={(v) => setMemberEdit((m) => ({ ...m, avatar: v }))} />
-            {memberEdit.avatar && <img src={memberEdit.avatar} alt="preview" className="w-16 h-16 rounded-xl object-cover" />}
-            <motion.button whileTap={{ scale: 0.97 }} onClick={() => {
-              if (adminClub) {
-                updateClub(adminClub.id, {
-                  spotlightContent: {
-                    ...adminClub.spotlightContent,
-                    memberOfMonth: { name: memberEdit.name, role: memberEdit.role, quote: memberEdit.quote, avatar: memberEdit.avatar },
-                  },
-                })
-              }
-              toast('Member of the Month saved!', 'success')
             }}
               className="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold font-body flex items-center justify-center gap-2">
               <Save size={14} /> Save Changes

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import type { User } from '../data/types'
 import { studentUser, adminUser, guestUser } from '../data/users'
-import { initDB, getAdminClubId, replaceAll, clearPrivateData } from '../lib/db'
+import { initDB, getAdminClubId, getClub, replaceAll, clearPrivateData } from '../lib/db'
 import type { Application, InterviewSlot } from '../lib/db'
 import type { Club, ClubEvent } from '../data/types'
 import { apiRequest, ApiError } from '../lib/api'
@@ -288,7 +288,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await new Promise((r) => setTimeout(r, 800))
     const managedClubId = getAdminClubId(email.trim())
     if (!managedClubId || password !== DEMO_PASSWORD) return false
-    const adminWithClub: User = { ...adminUser, managedClubId, email: email.trim().toLowerCase() }
+    const normalized = email.trim().toLowerCase()
+    // Same demo accounts as supabase/seed.sql: Sara for INSIDER, a club officer for every other club
+    const club = getClub(managedClubId)
+    const adminWithClub: User = normalized === adminUser.email
+      ? { ...adminUser, managedClubId }
+      : {
+          ...adminUser,
+          id: `admin-${managedClubId}`,
+          name: `${club?.name ?? 'Club'} Admin`,
+          email: normalized,
+          gucId: '',
+          faculty: 'GUC',
+          year: 4,
+          bio: `Club officer at ${club?.name ?? 'the club'}.`,
+          avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(club?.slug ?? managedClubId)}-admin`,
+          managedClubId,
+          joinedClubs: [managedClubId],
+        }
     saveSession(adminWithClub, 'admin')
     return true
   }
