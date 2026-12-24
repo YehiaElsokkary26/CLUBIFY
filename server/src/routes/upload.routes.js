@@ -1,15 +1,13 @@
 const router = require('express').Router()
-const c = require('../controllers/upload.controller')
-const auth = require('../middleware/auth')
-const requireRole = require('../middleware/requireRole')
-const upload = require('../config/multer')
-const requireClubAdmin = require('../middleware/requireClubAdmin')
-const requireSelf = require('../middleware/requireSelf')
+const { sendError } = require('../utils/response')
 
-const adminRoles = requireRole('club_admin', 'super_admin')
+// Image uploads are turned off until they are stored in Supabase Storage.
+// The old handlers wrote files to local disk, trusted the MIME type the
+// client sent, and stored nothing. Admins paste image URLs in the meantime.
+const notAvailable = (req, res) => sendError(res, 'Image uploads are not available yet. Paste an image URL instead.', 501)
 
-router.post('/club-logo/:clubId', auth, adminRoles, requireClubAdmin('clubId'), upload.single('file'), c.uploadClubLogo)
-router.post('/club-cover/:clubId', auth, adminRoles, requireClubAdmin('clubId'), upload.single('file'), c.uploadClubCover)
-router.post('/avatar/:userId', auth, requireSelf('userId'), upload.single('file'), c.uploadAvatar)
+router.post('/club-logo/:clubId', notAvailable)
+router.post('/club-cover/:clubId', notAvailable)
+router.post('/avatar/:userId', notAvailable)
 
 module.exports = router

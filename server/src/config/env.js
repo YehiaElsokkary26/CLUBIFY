@@ -34,5 +34,4 @@ module.exports = {
   SUPABASE_URL: process.env.SUPABASE_URL,
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
   EMAIL_FROM: process.env.EMAIL_FROM,
-  UPLOAD_DIR: process.env.UPLOAD_DIR,
 }
