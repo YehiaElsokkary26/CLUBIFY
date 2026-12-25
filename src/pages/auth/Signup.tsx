@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Mail, Lock, User, Eye, EyeOff, AlertCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
-import { cn } from '../../lib/utils'
+import { cn, isGucEmail } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
 import { CheckInbox } from './CheckInbox'
 import type { RegisterResult } from '../../context/AuthContext'
@@ -26,8 +26,8 @@ export function Signup() {
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
-    if (!email.endsWith('@guc.edu.eg')) {
-      setError('Please use your GUC email (@guc.edu.eg)')
+    if (!isGucEmail(email)) {
+      setError('Please use your GUC email (@student.guc.edu.eg or @guc.edu.eg)')
       return
     }
     if (password.length < 8) {
@@ -96,7 +96,7 @@ export function Signup() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@guc.edu.eg"
+                placeholder="name@student.guc.edu.eg"
                 className={cn('flex-1 bg-transparent text-sm outline-none font-body', isDark ? 'text-white placeholder:text-ink-muted' : 'text-ink placeholder:text-ink-subtle')}
                 required
               />
