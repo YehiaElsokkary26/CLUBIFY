@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Moon, Sun, Bell, Globe, Info, LogOut, ChevronRight, X, FileText } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Moon, Sun, Bell, Info, LogOut, ChevronRight, FileText } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
@@ -14,8 +13,6 @@ export function Settings() {
   const { isDark, toggleDark } = useTheme()
   const { toast } = useToast()
   const [notifs, setNotifs] = useLocalStorage('clubify_notifs_enabled', true)
-  const [showLanguage, setShowLanguage] = useState(false)
-  const [language, setLanguage] = useLocalStorage<'English' | 'Arabic'>('clubify_language', 'English')
 
   const handleLogout = () => {
     logout()
@@ -96,17 +93,6 @@ export function Settings() {
             onClick={() => { setNotifs((v) => !v); toast(!notifs ? 'Notifications on' : 'Notifications off', 'info') }}
             right={<Toggle value={notifs} onChange={() => { setNotifs((v) => !v); toast(!notifs ? 'Notifications on' : 'Notifications off', 'info') }} />}
           />
-          <Row
-            icon={<Globe size={16} />}
-            label="Language"
-            onClick={() => setShowLanguage(true)}
-            right={
-              <div className="flex items-center gap-2">
-                <span className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{language}</span>
-                <ChevronRight size={16} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />
-              </div>
-            }
-          />
         </Section>
 
         <Section title="About">
@@ -140,48 +126,6 @@ export function Settings() {
           />
         </Section>
       </div>
-
-      {/* Language bottom sheet */}
-      <AnimatePresence>
-        {showLanguage && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.5 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black z-40"
-              onClick={() => setShowLanguage(false)}
-            />
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className={cn('fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] rounded-t-3xl z-50 px-5 pb-10 pt-5', isDark ? 'bg-surface' : 'bg-[#FFFFFF]')}
-            >
-              <div className="flex items-center justify-between mb-6">
-                <h3 className={cn('text-lg font-bold font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Select Language</h3>
-                <button onClick={() => setShowLanguage(false)} className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-surface-2' : 'bg-surface-2')}>
-                  <X size={16} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
-                </button>
-              </div>
-              {(['English', 'Arabic'] as const).map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => { setLanguage(lang); setShowLanguage(false); toast(`Language set to ${lang}`, 'success') }}
-                  className={cn(
-                    'w-full flex items-center justify-between px-4 py-4 rounded-2xl mb-2 border-2 transition-all',
-                    language === lang ? 'border-brand bg-brand/5' : isDark ? 'border-surface-2 bg-surface-2' : 'border-border'
-                  )}
-                >
-                  <span className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{lang}</span>
-                  {language === lang && <div className="w-4 h-4 rounded-full bg-brand" />}
-                </button>
-              ))}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
     </div>
   )
 }
