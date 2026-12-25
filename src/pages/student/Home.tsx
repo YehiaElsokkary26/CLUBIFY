@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bell, Search, ChevronRight, Compass } from 'lucide-react'
+import { Bell, Search, ChevronRight, Compass, GraduationCap } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useNotifications } from '../../hooks/useNotifications'
 import { useToast } from '../../components/shared/Toast'
@@ -170,6 +170,23 @@ export function Home() {
               </span>
               <ChevronRight size={16} className="text-ink-muted flex-shrink-0" />
             </motion.button>
+          )}
+
+          {(filter === 'for-you' || filter === 'events') && (
+            <button
+              type="button"
+              onClick={() => navigate('/student/ushering')}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-border text-left"
+            >
+              <span className="w-10 h-10 rounded-xl bg-brand-tint text-brand-text flex items-center justify-center flex-shrink-0">
+                <GraduationCap size={20} />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-sm font-black font-display uppercase tracking-wide text-ink">Ushering</span>
+                <span className="block text-xs font-body text-ink-muted truncate">Graduation and Orientation</span>
+              </span>
+              <ChevronRight size={16} className="text-ink-muted flex-shrink-0" />
+            </button>
           )}
 
           {/* Pinboard */}
