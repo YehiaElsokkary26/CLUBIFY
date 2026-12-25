@@ -10,15 +10,6 @@ import type { InterviewSlot } from '../../lib/db'
 import { cn, formatDate } from '../../lib/utils'
 import type { Committee } from '../../data/types'
 
-const FALLBACK_SLOTS: InterviewSlot[] = [
-  { id: 'fb-1', clubId: '', committeeId: '', datetime: '2026-12-10T10:00:00', isBooked: false },
-  { id: 'fb-2', clubId: '', committeeId: '', datetime: '2026-12-10T12:00:00', isBooked: false },
-  { id: 'fb-3', clubId: '', committeeId: '', datetime: '2026-12-11T09:00:00', isBooked: false },
-  { id: 'fb-4', clubId: '', committeeId: '', datetime: '2026-12-11T14:00:00', isBooked: false },
-  { id: 'fb-5', clubId: '', committeeId: '', datetime: '2026-12-12T11:00:00', isBooked: false },
-  { id: 'fb-6', clubId: '', committeeId: '', datetime: '2026-12-12T15:00:00', isBooked: false },
-]
-
 function slotDate(slot: InterviewSlot) {
   return new Date(slot.datetime).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
@@ -35,10 +26,8 @@ export function Apply() {
   const { user } = useAuth()
   const club = getClub(clubId || '')
 
-  const slots = (() => {
-    const dbSlots = club ? getSlots(club.id).filter((s) => !s.isBooked) : []
-    return dbSlots.length > 0 ? dbSlots : FALLBACK_SLOTS
-  })()
+  // Only times the club has really opened; with none, there is no interview step
+  const slots = club ? getSlots(club.id).filter((s) => !s.isBooked) : []
 
   const [step, setStep] = useState(0)
   const [selectedCommittee, setSelectedCommittee] = useState<Committee | null>(null)
@@ -54,7 +43,7 @@ export function Apply() {
   }
 
   const handleSubmit = () => {
-    if (!selectedCommittee || !selectedSlot || !user) return
+    if (!selectedCommittee || (slots.length > 0 && !selectedSlot) || !user) return
     try {
       const app = submitApplication({
         studentId: user.id,
@@ -64,7 +53,7 @@ export function Apply() {
         committeeId: selectedCommittee.id,
         committeeName: selectedCommittee.name,
       })
-      if (selectedSlot.id && !selectedSlot.id.startsWith('fb-')) {
+      if (selectedSlot) {
         try { assignSlotToApplication(app.id, selectedSlot.id, user.id) } catch {}
       }
       setSuccess(true)
@@ -78,8 +67,10 @@ export function Apply() {
     }
   }
 
-  const stepTitles = ['Choose Committee', 'Pick Interview Slot', 'Confirm']
-  const canNext = (step === 0 && selectedCommittee) || (step === 1 && selectedSlot)
+  const steps = slots.length > 0 ? (['committee', 'slot', 'confirm'] as const) : (['committee', 'confirm'] as const)
+  const current = steps[Math.min(step, steps.length - 1)]
+  const stepTitles = { committee: 'Choose Committee', slot: 'Pick Interview Slot', confirm: 'Confirm' }
+  const canNext = (current === 'committee' && selectedCommittee) || (current === 'slot' && selectedSlot)
 
   const Confetti = () => {
     const colors = ['#4B2BEE', '#C8F23A', '#FF7A2F', '#DCD5FF', '#15122B']
@@ -122,9 +113,11 @@ export function Apply() {
           <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
             Committee: <span className="font-semibold">{selectedCommittee?.name}</span>
           </p>
-          <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-            Interview: <span className="font-semibold">{selectedSlot ? slotDate(selectedSlot) : ''} at {selectedSlot ? slotTime(selectedSlot) : ''}</span>
-          </p>
+          {selectedSlot && (
+            <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
+              Interview: <span className="font-semibold">{slotDate(selectedSlot)} at {slotTime(selectedSlot)}</span>
+            </p>
+          )}
         </motion.div>
         <motion.button
           initial={{ opacity: 0, y: 20 }}
@@ -153,14 +146,14 @@ export function Apply() {
           </div>
           <div>
             <h1 className={cn('text-lg font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Apply to {club.name}</h1>
-            <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Step {step + 1} of 3 — {stepTitles[step]}</p>
+            <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Step {step + 1} of {steps.length} — {stepTitles[current]}</p>
           </div>
         </div>
 
         {/* Progress */}
         <div className="flex gap-1.5">
-          {[0, 1, 2].map((s) => (
-            <div key={s} className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? '#1E1A36' : '#E4E2EC' }}>
+          {steps.map((name, s) => (
+            <div key={name} className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? '#1E1A36' : '#E4E2EC' }}>
               <motion.div
                 animate={{ width: step >= s ? '100%' : '0%' }}
                 className="h-full rounded-full bg-brand"
@@ -174,7 +167,7 @@ export function Apply() {
       {/* Step content */}
       <div className="flex-1 px-5 overflow-y-auto">
         <AnimatePresence mode="wait">
-          {step === 0 && (
+          {current === 'committee' && (
             <motion.div key="step0" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
               <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Which committee interests you?</h2>
               <div className="space-y-3">
@@ -194,10 +187,12 @@ export function Apply() {
                       <div className="flex-1">
                         <h3 className={cn('text-sm font-bold font-body', isDark ? 'text-white' : 'text-ink')}>{cm.name}</h3>
                         <p className={cn('text-xs mt-1 leading-relaxed font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{cm.description}</p>
-                        <div className="flex items-center gap-1 mt-2">
-                          <Users size={12} className="text-brand-text" />
-                          <span className="text-xs font-semibold font-body text-brand-text">{cm.spotsAvailable} spots available</span>
-                        </div>
+                        {cm.spotsAvailable > 0 && (
+                          <div className="flex items-center gap-1 mt-2">
+                            <Users size={12} className="text-brand-text" />
+                            <span className="text-xs font-semibold font-body text-brand-text">{cm.spotsAvailable} spots available</span>
+                          </div>
+                        )}
                       </div>
                       {selectedCommittee?.id === cm.id && (
                         <div className="w-5 h-5 rounded-full bg-brand flex items-center justify-center flex-shrink-0 ml-3 mt-0.5">
@@ -211,7 +206,7 @@ export function Apply() {
             </motion.div>
           )}
 
-          {step === 1 && (
+          {current === 'slot' && (
             <motion.div key="step1" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
               <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Choose an interview slot</h2>
               <div className="grid grid-cols-2 gap-3">
@@ -241,7 +236,7 @@ export function Apply() {
             </motion.div>
           )}
 
-          {step === 2 && (
+          {current === 'confirm' && (
             <motion.div key="step2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
               <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Confirm your application</h2>
               <div className={cn('rounded-2xl p-5 space-y-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
@@ -259,20 +254,26 @@ export function Apply() {
                     <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committee</span>
                     <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{selectedCommittee?.name}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Interview Date</span>
-                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>
-                      {selectedSlot && new Date(selectedSlot.datetime).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Interview Time</span>
-                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{selectedSlot ? slotTime(selectedSlot) : ''}</span>
-                  </div>
+                  {selectedSlot && (
+                    <>
+                      <div className="flex justify-between text-sm">
+                        <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Interview Date</span>
+                        <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>
+                          {new Date(selectedSlot.datetime).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Interview Time</span>
+                        <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{slotTime(selectedSlot)}</span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
               <p className={cn('text-xs text-center mt-4 font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
-                By submitting, you confirm you'll attend the interview slot.
+                {selectedSlot
+                  ? "By submitting, you confirm you'll attend the interview slot."
+                  : 'This club has no interview times listed yet.'}
               </p>
             </motion.div>
           )}
@@ -281,7 +282,7 @@ export function Apply() {
 
       {/* Footer button */}
       <div className="px-5 pb-10 pt-4">
-        {step < 2 ? (
+        {current !== 'confirm' ? (
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={() => setStep(step + 1)}
