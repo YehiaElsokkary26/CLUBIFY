@@ -106,14 +106,14 @@ How it fits together:
 - **Clubs** — Searchable/filterable grid of 18 GUC clubs with favorites (persisted to localStorage)
 - **Club Detail** — Full club page with About/Events/Members tabs, social links, recruitment status
 - **Recruit** — Open recruitment listings with urgency indicators, deadline countdowns, spot progress bars
-- **Apply** — 3-step application flow: choose committee → pick interview slot → confirm + confetti success screen
+- **Apply** — Application flow: choose committee → pick interview slot (when the club has opened times) → confirm + confetti success screen
 - **Profile** — User card, attendance tracker, bio editing, joined clubs, upcoming activities
 - **Settings** — Dark mode toggle, notifications, language selector (bottom sheet), sign out
 - **Notifications** — Categorized notification feed with read/unread states
 
 ### Admin Shell (Club Officer)
 - **Feed Manager** — Create/edit/delete club announcements with image support
-- **Manage** — Edit Club of the Week, events, and social links
+- **Manage** — Edit Club of the Week, events, interview times, and social links
 - **Club Preview** — Toggle between student view and edit mode
 - **Stats** — Quick stat cards, monthly activity bar chart, application funnel
 
