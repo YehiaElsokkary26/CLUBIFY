@@ -1,3 +1,4 @@
+const { notifyClubAudience } = require('./notifications.service')
 const supabase = require('../config/supabase')
 const { toClub, toEvent, toSlot, fromClubUpdates, fromEventUpdates } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
@@ -59,6 +60,18 @@ async function addEvent(clubId, body) {
   if (body.id) row.id = body.id
   const { data, error } = await supabase.from('events').insert(row).select().single()
   if (error) throw dbError(error, 'An event with this id already exists')
+  // Nothing to announce for an event that has already happened
+  if (data.date >= new Date().toISOString().slice(0, 10)) {
+    const when = new Date(`${data.date}T00:00:00Z`)
+      .toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+    void notifyClubAudience({
+      clubId,
+      membersOnly: data.is_members_only === true,
+      type: 'event',
+      title: (club) => `New event from ${club}`,
+      body: [data.title, when, data.time, data.location].filter(Boolean).join(' · '),
+    })
+  }
   return toEvent(data)
 }
 

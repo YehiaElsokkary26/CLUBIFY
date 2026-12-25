@@ -1,6 +1,7 @@
 const supabase = require('../config/supabase')
 const { toPost } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
+const { notifyClubAudience } = require('./notifications.service')
 
 // ── Club posts (stored in the announcements table) ────────────────────────
 async function listPosts() {
@@ -36,6 +37,13 @@ async function addPost(clubId, body, user) {
     .select()
     .single()
   if (error) throw dbError(error)
+  void notifyClubAudience({
+    clubId,
+    membersOnly: data.audience === 'members',
+    type: 'announcement',
+    title: (club) => `New post from ${club}`,
+    body: data.title,
+  })
   return toPost(data)
 }
 

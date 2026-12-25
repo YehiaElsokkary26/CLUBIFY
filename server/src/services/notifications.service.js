@@ -101,4 +101,30 @@ async function markAllRead(userId) {
   }
 }
 
-module.exports = { createNotification, broadcastNotification, getByUser, markRead, markAllRead }
+// Alerts a club's students about something new: members and followers, or
+// members only. Best effort: a failed alert never fails the club's request.
+async function notifyClubAudience({ clubId, membersOnly, type, title, body }) {
+  try {
+    const lists = await Promise.all(
+      (membersOnly ? ['club_members'] : ['club_members', 'club_follows']).map((table) =>
+        supabase.from(table).select('user_id').eq('club_id', clubId))
+    )
+    const failed = lists.find((r) => r.error)
+    if (failed) throw new Error(failed.error.message)
+    const userIds = [...new Set(lists.flatMap((r) => r.data.map((row) => row.user_id)))]
+    if (!userIds.length) return
+
+    const { data: club } = await supabase.from('clubs').select('name').eq('id', clubId).maybeSingle()
+    const name = club?.name || 'A club'
+    const { error } = await supabase.from('notifications').insert(
+      userIds.map((userId) => ({
+        user_id: userId, club_id: clubId, club_name: name, type, title: title(name), body,
+      }))
+    )
+    if (error) throw new Error(error.message)
+  } catch (err) {
+    console.error('[notify]', err.message)
+  }
+}
+
+module.exports = { createNotification, broadcastNotification, notifyClubAudience, getByUser, markRead, markAllRead }
