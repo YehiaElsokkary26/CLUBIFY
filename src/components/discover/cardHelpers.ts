@@ -32,7 +32,8 @@ export function dayLabel(date: string, daysAway?: number): string {
   return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 }
 
-export function closesLabel(daysAway = 0): string {
+export function closesLabel(daysAway?: number): string {
+  if (daysAway === undefined) return 'Open now'
   if (daysAway === 0) return 'Closes today'
   if (daysAway === 1) return 'Closes tomorrow'
   return `Closes in ${daysAway} days`

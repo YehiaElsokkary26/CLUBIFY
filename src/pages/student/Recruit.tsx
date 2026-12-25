@@ -8,6 +8,7 @@ import { RecruitmentCardSkeleton } from '../../components/shared/LoadingSkeleton
 import { EmptyState } from '../../components/shared/EmptyState'
 import { SearchBar } from '../../components/shared/SearchBar'
 import { cn } from '../../lib/utils'
+import { daysUntil } from '../../lib/discover'
 import type { ClubCategory, Recruitment } from '../../data/types'
 
 type SortOption = 'Deadline' | 'Spots' | 'Category'
@@ -23,8 +24,6 @@ export function Recruit() {
   const [sort, setSort] = useState<SortOption>('Deadline')
   const [categoryFilter, setCategoryFilter] = useState<ClubCategory | 'All'>('All')
 
-  const today = useMemo(() => new Date(), [])
-
   const recruitments: Recruitment[] = useMemo(() => (recruitingClubs ?? []).map((c) => ({
     id: c.id,
     clubId: c.id,
@@ -32,7 +31,8 @@ export function Recruit() {
     clubLogo: c.logo,
     category: c.category,
     deadline: c.recruitmentDeadline ?? '',
-    spotsLeft: c.spotsLeft ?? c.committees.reduce((s, cm) => s + cm.spotsAvailable, 0),
+    // 0 means the club hasn't given a number
+    spotsLeft: c.spotsLeft ?? 0,
     totalSpots: c.committees.reduce((s, cm) => s + cm.spotsAvailable, 0),
     committees: c.committees,
     urgencyLabel: (c.spotsLeft ?? 0) > 0 && (c.spotsLeft ?? 0) <= 5 ? 'Only a few spots left!' : undefined,
@@ -45,20 +45,23 @@ export function Recruit() {
       r.category.toLowerCase().includes(search.toLowerCase())
     )
 
+    const byName = (a: Recruitment, b: Recruitment) => a.clubName.localeCompare(b.clubName)
+
     if (sort === 'Deadline') {
-      list = list.filter((r) => new Date(r.deadline) >= today)
-      list = [...list].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime())
+      // Open until the end of its deadline day; clubs without a date go last
+      list = list.filter((r) => !r.deadline || daysUntil(r.deadline) >= 0)
+      list = [...list].sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999') || byName(a, b))
     } else if (sort === 'Spots') {
-      list = [...list].sort((a, b) => a.spotsLeft - b.spotsLeft)
+      list = [...list].sort((a, b) => (a.spotsLeft || Infinity) - (b.spotsLeft || Infinity) || byName(a, b))
     } else {
       if (categoryFilter !== 'All') {
         list = list.filter((r) => r.category === categoryFilter)
       }
-      list = [...list].sort((a, b) => a.clubName.localeCompare(b.clubName))
+      list = [...list].sort(byName)
     }
 
     return list
-  }, [search, sort, categoryFilter, today, recruitments])
+  }, [search, sort, categoryFilter, recruitments])
 
   return (
     <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
@@ -71,7 +74,7 @@ export function Recruit() {
           </span>
         </div>
         <p className={cn('text-xs mb-4', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-          Apply now before spots fill up!
+          Clubs taking applications now.
         </p>
         <SearchBar value={search} onChange={setSearch} placeholder="Search clubs..." className="mb-3" />
 

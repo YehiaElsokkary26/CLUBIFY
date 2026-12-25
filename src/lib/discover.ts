@@ -59,10 +59,12 @@ export function buildDiscoverFeed(followedIds: string[] = [], now = new Date()):
       if (d < 0) continue
       items.push({ kind: 'event', id: event.id, club, event, daysAway: d, score: (d === 0 ? 100 : 80 - d) + (fav ? 15 : 0) })
     }
-    if (club.isRecruiting && club.recruitmentDeadline) {
-      const d = daysUntil(club.recruitmentDeadline, now)
-      if (d >= 0) {
-        items.push({ kind: 'recruiting', id: `recruiting-${club.id}`, club, daysAway: d, score: (d <= 3 ? 90 : 60 - d / 2) + (fav ? 10 : 0) })
+    if (club.isRecruiting) {
+      // A club that hasn't set a deadline is still open, just with no date
+      const d = club.recruitmentDeadline ? daysUntil(club.recruitmentDeadline, now) : undefined
+      if (d === undefined || d >= 0) {
+        const urgency = d === undefined ? 45 : d <= 3 ? 90 : 60 - d / 2
+        items.push({ kind: 'recruiting', id: `recruiting-${club.id}`, club, daysAway: d, score: urgency + (fav ? 10 : 0) })
       }
     }
     if (!fav) items.push({ kind: 'club', id: `club-${club.id}`, club, score: 30 })
@@ -103,7 +105,7 @@ export function filterDiscover(items: DiscoverItem[], filter: DiscoverFilter): D
     case 'for-you': return items
     case 'today': return items.filter((i) => i.kind === 'event' && i.daysAway === 0)
     case 'events': return items.filter((i) => i.kind === 'event').sort((a, b) => (a.daysAway ?? 0) - (b.daysAway ?? 0))
-    case 'recruiting': return items.filter((i) => i.kind === 'recruiting').sort((a, b) => (a.daysAway ?? 0) - (b.daysAway ?? 0))
+    case 'recruiting': return items.filter((i) => i.kind === 'recruiting').sort((a, b) => (a.daysAway ?? 9999) - (b.daysAway ?? 9999))
     default: return items.filter((i) => i.club.category.toLowerCase() === filter.toLowerCase())
   }
 }

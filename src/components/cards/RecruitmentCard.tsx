@@ -3,7 +3,8 @@ import { Calendar, Users, AlertTriangle, ChevronRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
 import { StatusBadge } from '../shared/StatusBadge'
-import { cn, formatDateShort, daysUntil } from '../../lib/utils'
+import { cn, formatDateShort } from '../../lib/utils'
+import { daysUntil } from '../../lib/discover'
 import type { Recruitment } from '../../data/types'
 
 interface RecruitmentCardProps {
@@ -14,10 +15,12 @@ interface RecruitmentCardProps {
 export function RecruitmentCard({ recruitment, index = 0 }: RecruitmentCardProps) {
   const navigate = useNavigate()
   const { isDark } = useTheme()
-  const days = daysUntil(recruitment.deadline)
-  const fillPercent = Math.round(
-    ((recruitment.totalSpots - recruitment.spotsLeft) / Math.max(recruitment.totalSpots, 1)) * 100
-  )
+  const { deadline, spotsLeft, totalSpots } = recruitment
+  const days = deadline ? daysUntil(deadline) : null
+  // A "filled" share only makes sense when both numbers are known and agree
+  const fillPercent = spotsLeft > 0 && totalSpots >= spotsLeft
+    ? Math.round(((totalSpots - spotsLeft) / totalSpots) * 100)
+    : null
 
   return (
     <motion.div
@@ -53,33 +56,41 @@ export function RecruitmentCard({ recruitment, index = 0 }: RecruitmentCardProps
             </div>
           )}
 
-          {/* Progress bar */}
-          <div className="mt-3">
-            <div className="flex justify-between text-xs mb-1">
-              <span className={isDark ? 'text-ink-subtle' : 'text-ink-muted'}>
-                <span className="font-semibold text-brand-text">{recruitment.spotsLeft}</span> spots left
-              </span>
-              <span className={isDark ? 'text-ink-muted' : 'text-ink-subtle'}>{fillPercent}% filled</span>
+          {/* Spots, only when the club has given a number */}
+          {(spotsLeft > 0 || totalSpots > 0) && (
+            <div className="mt-3">
+              <div className="flex justify-between text-xs mb-1">
+                <span className={isDark ? 'text-ink-subtle' : 'text-ink-muted'}>
+                  <span className="font-semibold text-brand-text">{spotsLeft || totalSpots}</span> {spotsLeft > 0 ? 'spots left' : 'spots'}
+                </span>
+                {fillPercent !== null && (
+                  <span className={isDark ? 'text-ink-muted' : 'text-ink-subtle'}>{fillPercent}% filled</span>
+                )}
+              </div>
+              {fillPercent !== null && (
+                <div className={cn('h-1 rounded-full overflow-hidden', isDark ? 'bg-surface-2' : 'bg-border')}>
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${fillPercent}%` }}
+                    transition={{ delay: index * 0.08 + 0.3, duration: 0.6 }}
+                    className="h-full rounded-full"
+                    style={{ background: fillPercent > 80 ? 'var(--signal)' : 'var(--brand)' }}
+                  />
+                </div>
+              )}
             </div>
-            <div className={cn('h-1 rounded-full overflow-hidden', isDark ? 'bg-surface-2' : 'bg-border')}>
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${fillPercent}%` }}
-                transition={{ delay: index * 0.08 + 0.3, duration: 0.6 }}
-                className="h-full rounded-full"
-                style={{ background: fillPercent > 80 ? 'var(--signal)' : 'var(--brand)' }}
-              />
-            </div>
-          </div>
+          )}
 
           <div className={cn('flex items-center gap-3 mt-2 text-xs font-mono', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
             <span className="flex items-center gap-1">
               <Calendar size={11} />
-              Deadline: {formatDateShort(recruitment.deadline)}
+              Deadline: {deadline ? formatDateShort(deadline) : 'to be announced'}
             </span>
-            <span className={cn('font-semibold', days <= 0 ? 'text-danger' : days <= 7 ? 'px-2 py-0.5 rounded-full bg-signal text-ink-fixed' : isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-              {days <= 0 ? 'Closed' : `${days}d left`}
-            </span>
+            {days !== null && (
+              <span className={cn('font-semibold', days < 0 ? 'text-danger' : days <= 7 ? 'px-2 py-0.5 rounded-full bg-signal text-ink-fixed' : 'text-ink-muted')}>
+                {days < 0 ? 'Closed' : days === 0 ? 'Last day' : `${days}d left`}
+              </span>
+            )}
           </div>
         </div>
       </div>
