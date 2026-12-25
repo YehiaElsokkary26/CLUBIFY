@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
 import { pushNotification } from '../../hooks/useNotifications'
+import { BACKEND_ENABLED } from '../../lib/backend'
 import { cn } from '../../lib/utils'
 import { addPost, getClub, getPosts, newId, removePost, updatePost } from '../../lib/db'
 import { DiscoverCard } from '../../components/discover/DiscoverCard'
@@ -96,7 +97,11 @@ export function AdminFeed() {
         author: user?.name || 'Admin',
       }
       addPost(newPost)
-      pushNotification({ type: 'announcement', title: newPost.title, body: newPost.body, timestamp: newPost.createdAt })
+      // With the API the server alerts the club's students. A copy kept here would
+      // sit in this browser for whoever signs in next, so it's only for offline.
+      if (!BACKEND_ENABLED) {
+        pushNotification({ type: 'announcement', title: newPost.title, body: newPost.body, timestamp: newPost.createdAt })
+      }
       toast('Post published!', 'success')
     }
     refresh()
