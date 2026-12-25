@@ -52,7 +52,8 @@ export function AdminProfile() {
   const [showPhotoMenu, setShowPhotoMenu] = useState(false)
   const [showSignOutConfirm, setShowSignOutConfirm] = useState(false)
 
-  const [extra, setExtra] = useLocalStorage<AdminExtra>('admin_profile_extra', {
+  // Kept on this device only, separately for each account
+  const [extra, setExtra] = useLocalStorage<AdminExtra>(`admin_profile_extra:${user?.id}`, {
     position: 'President',
     phone: '',
     instagramHandle: '',
