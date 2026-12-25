@@ -5,7 +5,6 @@ import { InstagramIcon, FacebookIcon, LinkedinIcon, TikTokIcon } from '../../com
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { SlotEditor } from '../../components/admin/SlotEditor'
 import { getClub, updateClub, addEvent, getEvents, removeEvent, newId } from '../../lib/db'
 import { cn } from '../../lib/utils'
@@ -77,7 +76,8 @@ export function AdminManage() {
   const { user } = useAuth()
   const adminClub = getClub(user?.managedClubId ?? '') ?? undefined
 
-  const [spotlight, setSpotlight] = useLocalStorage<SpotlightEdit>('admin_spotlight', {
+  // Not kept in the browser: the next admin to sign in would get this club's text
+  const [spotlight, setSpotlight] = useState<SpotlightEdit>({
     title: adminClub?.spotlightContent.clubOfWeek?.title || 'Club of the Week',
     subtitle: adminClub?.spotlightContent.clubOfWeek?.subtitle || adminClub?.name || '',
     description: adminClub?.spotlightContent.clubOfWeek?.description || adminClub?.description || '',
@@ -85,7 +85,7 @@ export function AdminManage() {
   })
 
   const [events, setEvents] = useState<ClubEvent[]>(() => getEvents(adminClub?.id))
-  const [socialLinks, setSocialLinks] = useLocalStorage('admin_socials', adminClub?.socialLinks ?? {})
+  const [socialLinks, setSocialLinks] = useState(adminClub?.socialLinks ?? {})
   const [expandedSection, setExpandedSection] = useState<string | null>('spotlight')
 
   const [newEvent, setNewEvent] = useState<Partial<ClubEvent>>({ type: 'Workshop', clubId: adminClub?.id ?? '' })

@@ -5,7 +5,6 @@ import { InstagramIcon, FacebookIcon, LinkedinIcon, TikTokIcon } from '../../com
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
-import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { StatusBadge } from '../../components/shared/StatusBadge'
 import { getClub, updateClub } from '../../lib/db'
 import { cn } from '../../lib/utils'
@@ -67,7 +66,9 @@ export function AdminClub() {
   const logoRef = useRef<HTMLInputElement>(null)
   const coverRef = useRef<HTMLInputElement>(null)
 
-  const [profile, setProfile] = useLocalStorage<ClubProfileEdit>('admin_club_profile', {
+  // The forms start from the club's saved details every time. Keeping drafts in
+  // the browser showed one club's details to the next admin who signed in.
+  const toForm = (): ClubProfileEdit & { socialLinks: SocialLinks } => ({
     name: adminClub?.name ?? '',
     category: adminClub?.category ?? 'Technology',
     description: adminClub?.description ?? '',
@@ -77,9 +78,11 @@ export function AdminClub() {
     coverImage: adminClub?.coverImage ?? '',
     isRecruiting: adminClub?.isRecruiting ?? false,
     tags: adminClub?.tags ?? [],
+    socialLinks: adminClub?.socialLinks ?? {},
   })
-
-  const [socialLinks, setSocialLinks] = useLocalStorage<SocialLinks>('admin_socials', adminClub?.socialLinks ?? {})
+  const [loaded, setLoaded] = useState(toForm)
+  const [profile, setProfile] = useState<ClubProfileEdit>(loaded)
+  const [socialLinks, setSocialLinks] = useState<SocialLinks>(loaded.socialLinks)
   const [newTag, setNewTag] = useState('')
 
   const handleImageFile = (file: File | null | undefined, target: 'logo' | 'coverImage') => {
@@ -107,18 +110,14 @@ export function AdminClub() {
 
   const saveAll = () => {
     if (adminClub) {
-      updateClub(adminClub.id, {
-        name: profile.name,
-        category: profile.category,
-        description: profile.description,
-        mission: profile.mission,
-        contactEmail: profile.contactEmail,
-        logo: profile.logo,
-        coverImage: profile.coverImage,
-        isRecruiting: profile.isRecruiting,
-        tags: profile.tags,
-        socialLinks,
-      })
+      // Send only what was changed here, so a screen opened a while ago doesn't
+      // undo another admin's newer edits to other fields
+      const next = { ...profile, socialLinks }
+      const changes = Object.fromEntries(
+        Object.entries(next).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(loaded[key as keyof typeof next]))
+      ) as Partial<typeof next>
+      if (Object.keys(changes).length) updateClub(adminClub.id, changes)
+      setLoaded(next)
     }
     toast('Club profile saved!', 'success')
     setMode('preview')
