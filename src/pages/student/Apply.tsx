@@ -26,8 +26,13 @@ export function Apply() {
   const { user } = useAuth()
   const club = getClub(clubId || '')
 
-  // Only times the club has really opened; with none, there is no interview step
-  const slots = club ? getSlots(club.id).filter((s) => !s.isBooked) : []
+  // Only upcoming times the club has really opened; with none, there is no interview step
+  const [openedAt] = useState(() => Date.now())
+  const slots = club
+    ? getSlots(club.id)
+        .filter((s) => !s.isBooked && Date.parse(s.datetime) > openedAt)
+        .sort((x, y) => Date.parse(x.datetime) - Date.parse(y.datetime))
+    : []
 
   const [step, setStep] = useState(0)
   const [selectedCommittee, setSelectedCommittee] = useState<Committee | null>(null)

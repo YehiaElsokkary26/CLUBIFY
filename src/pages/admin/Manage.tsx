@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { SlotEditor } from '../../components/admin/SlotEditor'
 import { getClub, updateClub, addEvent, getEvents, removeEvent, newId } from '../../lib/db'
 import { cn } from '../../lib/utils'
 import type { ClubEvent } from '../../data/types'
@@ -192,6 +193,13 @@ export function AdminManage() {
             </button>
           </div>
         </Section>
+
+        {/* Interview times */}
+        {adminClub && (
+          <Section id="slots" title="🗓️ Interview Times" expanded={expandedSection} onExpand={setExpandedSection}>
+            <SlotEditor club={adminClub} />
+          </Section>
+        )}
 
         {/* Social Links */}
         <Section id="socials" title="🔗 Social Links" expanded={expandedSection} onExpand={setExpandedSection}>
