@@ -13,6 +13,8 @@ import { EventCard } from '../../components/cards/EventCard'
 import { getEvents } from '../../lib/db'
 import { cn, formatDate } from '../../lib/utils'
 import { ClubLogo } from '../../components/shared/ClubLogo'
+import { getApplication } from '../../lib/db'
+import { APPLICATION_STATUS } from '../../lib/applicationStatus'
 
 type Tab = 'About' | 'Events' | 'Members'
 
@@ -45,6 +47,7 @@ export function ClubDetail() {
   const [favs, setFavs] = useLocalStorage<string[]>('clubify_favorites', [])
   const isFav = club ? favs.includes(club.id) : false
   const isFollowing = club ? (user?.joinedClubs ?? []).includes(club.id) : false
+  const application = user && club ? getApplication(user.id, club.id) : undefined
 
   const toggleFav = () => {
     if (!club) return
@@ -185,7 +188,16 @@ export function ClubDetail() {
           {isFollowing ? <UserCheck size={13} /> : <UserPlus size={13} />}
           {isFollowing ? 'Following' : 'Follow'}
         </motion.button>
-        {club.isRecruiting && (
+        {application && (
+          <button
+            type="button"
+            onClick={() => navigate('/student/profile')}
+            className={cn('px-4 py-2 rounded-xl text-xs font-bold font-body flex items-center gap-1.5', APPLICATION_STATUS[application.status].className)}
+          >
+            Applied · {APPLICATION_STATUS[application.status].label}
+          </button>
+        )}
+        {!application && club.isRecruiting && (
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => navigate(`/student/apply/${club.id}`)}

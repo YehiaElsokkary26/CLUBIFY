@@ -89,7 +89,7 @@ export interface Recruitment {
 
 export interface Notification {
   id: string
-  type: 'event' | 'recruitment' | 'announcement' | 'reminder'
+  type: 'event' | 'recruitment' | 'announcement' | 'reminder' | 'application'
   title: string
   body: string
   timestamp: string

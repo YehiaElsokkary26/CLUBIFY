@@ -7,10 +7,10 @@
  * API through syncWrite.
  */
 
-import type { Announcement, Club, ClubEvent } from '../data/types'
+import type { Announcement, Club, ClubEvent, Notification } from '../data/types'
 import { clubs as SEED_CLUBS } from '../data/clubs'
 import { announcementPool as SEED_POSTS } from '../data/announcements'
-import { syncWrite } from './backend'
+import { BACKEND_ENABLED, authedRequest, getToken, syncWrite, writesSettled } from './backend'
 
 // ─── Extra types not in types.ts yet ──────────────────────────────────────────
 
@@ -54,6 +54,7 @@ const K = {
   posts:        'clubify_db_posts',
   saves:        'clubify_db_saves',
   seeded:       'clubify_db_seeded_v10',
+  notifications: 'clubify_db_notifications',
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -143,6 +144,7 @@ export function replaceAll(data: {
 export function clearPrivateData(): void {
   write(K.applications, [] as Application[])
   write(K.saves, [] as string[])
+  localStorage.removeItem(K.notifications)
 }
 
 // ─── Clubs ────────────────────────────────────────────────────────────────────
@@ -316,6 +318,59 @@ export function updateApplicationStatus(applicationId: string, status: Applicati
   applications[idx] = { ...applications[idx], status }
   write(K.applications, applications)
   syncWrite('PATCH', `/applications/${applicationId}/status`, { status })
+}
+
+// ─── A student's updates from the server ─────────────────────────────────────
+
+interface ServerNotification {
+  id: string
+  type: string
+  title: string
+  body: string | null
+  created_at: string
+  club_id: string | null
+  club_name: string | null
+}
+
+/** The signed-in student's notifications, as last fetched from the server. */
+export function getServerNotifications(userId: string): Notification[] {
+  const cache = read<{ userId: string; items: Notification[] } | null>(K.notifications, null)
+  return cache?.userId === userId ? cache.items : []
+}
+
+/**
+ * Fetches the student's applications and notifications, so a decision shows
+ * up without signing in again. Offline, or if the server can't be reached,
+ * the cache is left as it is.
+ */
+export async function refreshStudentUpdates(userId: string): Promise<void> {
+  if (!BACKEND_ENABLED || !getToken()) return
+  const settled = writesSettled()
+  await settled
+  try {
+    const [mine, inbox] = await Promise.all([
+      authedRequest<{ applications: Application[] }>('/applications/my'),
+      authedRequest<{ notifications: ServerNotification[] }>('/notifications'),
+    ])
+    // Signed out, or changed something, while waiting: this answer is stale
+    if (!getToken() || writesSettled() !== settled) return
+    write(K.applications, mine.applications)
+    write(K.notifications, {
+      userId,
+      items: inbox.notifications.map((n): Notification => ({
+        id: n.id,
+        type: n.type === 'application_update' ? 'application' : n.type === 'event' ? 'event' : 'announcement',
+        title: n.title,
+        body: n.body ?? '',
+        timestamp: n.created_at,
+        isRead: false,
+        clubId: n.club_id ?? undefined,
+        clubName: n.club_name ?? undefined,
+      })),
+    })
+  } catch (err) {
+    console.error('[sync] could not load your updates:', err)
+  }
 }
 
 // ─── Admin Users ──────────────────────────────────────────────────────────────
