@@ -42,7 +42,7 @@ export function MyApplications({ studentId }: { studentId: string }) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-bold font-body text-ink truncate">{club?.name ?? 'Club'}</span>
                   <span className="block text-[10px] font-body text-ink-muted truncate">
-                    {app.committeeName} · applied {format(new Date(app.appliedAt), 'd MMM yyyy')}
+                    {app.committeeName ? `${app.committeeName} · applied` : 'Applied'} {format(new Date(app.appliedAt), 'd MMM yyyy')}
                   </span>
                   {slot && (
                     <span className="block text-[10px] font-body text-ink">

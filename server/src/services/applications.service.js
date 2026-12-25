@@ -44,23 +44,28 @@ async function apply(userId, clubId, { id, committeeId }) {
   if (!club) throw httpError(404, 'Club not found')
   if (!club.is_recruiting) throw httpError(409, 'RECRUITMENT_CLOSED')
 
-  const { data: committee } = await supabase
-    .from('committees').select('id, name').eq('id', committeeId).eq('club_id', clubId).maybeSingle()
-  if (!committee) throw httpError(400, 'Committee does not belong to this club')
+  // Clubs with committees take applications to one of them; a club with none
+  // takes applications to the club itself
+  const { data: committees, error: cmErr } = await supabase
+    .from('committees').select('id, name').eq('club_id', clubId)
+  if (cmErr) throw dbError(cmErr)
+  const committee = committeeId ? committees.find((c) => c.id === committeeId) : null
+  if (committeeId && !committee) throw httpError(400, 'Committee does not belong to this club')
+  if (!committee && committees.length) throw httpError(400, 'Choose a committee')
 
   const row = {
     user_id: userId,
     club_id: clubId,
-    committee_id: committee.id,
-    entity_type: 'committee',
-    entity_id: committee.id,
+    committee_id: committee?.id ?? null,
+    entity_type: committee ? 'committee' : 'club',
+    entity_id: committee?.id ?? clubId,
     status: 'pending',
   }
   if (id) row.id = id
   const { data, error } = await supabase.from('applications').insert(row).select('id').single()
   if (error) throw dbError(error, 'ALREADY_APPLIED')
 
-  notify(userId, club, 'Application received', `Your application to ${club.name} (${committee.name}) was submitted.`)
+  notify(userId, club, 'Application received', `Your application to ${club.name}${committee ? ` (${committee.name})` : ''} was submitted.`)
   return getOne(data.id)
 }
 
