@@ -39,6 +39,7 @@ export function EventCard({ event, compact }: EventCardProps) {
 
   const dateObj = new Date(event.date)
   const day = dateObj.getDate()
+  const year = dateObj.getFullYear()
   const month = dateObj.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
 
   if (compact) {
@@ -59,7 +60,7 @@ export function EventCard({ event, compact }: EventCardProps) {
           <Clock size={10} className="flex-shrink-0" />
           <span className="font-mono">{event.time}</span>
           <span className="mx-1 text-white/30">·</span>
-          <span>{month} {day}</span>
+          <span>{month} {day}, {year}</span>
         </div>
         <div className="flex items-center gap-1 text-white/60 text-[10px]">
           <MapPin size={10} className="flex-shrink-0" />
@@ -76,9 +77,10 @@ export function EventCard({ event, compact }: EventCardProps) {
 
       <div className="p-4 flex items-start gap-4">
         {/* Date block */}
-        <div className="flex-shrink-0 flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-white/15">
+        <div className="flex-shrink-0 flex flex-col items-center justify-center w-11 h-14 rounded-xl bg-white/15">
           <span className="text-white/70 text-[9px] font-bold uppercase leading-none">{month}</span>
           <span className="text-white text-lg font-black leading-none mt-0.5">{day}</span>
+          <span className="text-white/70 text-[9px] font-bold leading-none mt-0.5">{year}</span>
         </div>
 
         <div className="flex-1 min-w-0">

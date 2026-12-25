@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { getClubs } from '../../lib/db'
 import { cn } from '../../lib/utils'
+import { ClubLogo } from '../../components/shared/ClubLogo'
 
 type Interest = string
 
@@ -218,12 +219,19 @@ export function Onboarding() {
                   isDark ? 'bg-surface border border-surface-2' : 'bg-[#FFFFFF] border border-border shadow-sm'
                 )}
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' } as Record<string, string>)[club.category] ?? 'from-brand to-brand-strong'} select-none`}>
-                  {({ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' } as Record<string, string>)[club.category] ?? '🎓'}
-                </div>
+                <ClubLogo
+                  src={club.logo}
+                  alt=""
+                  className="w-12 h-12 rounded-xl flex-shrink-0 border border-border"
+                  fallback={
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' } as Record<string, string>)[club.category] ?? 'from-brand to-brand-strong'} select-none`}>
+                      {({ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' } as Record<string, string>)[club.category] ?? '🎓'}
+                    </div>
+                  }
+                />
                 <div className="flex-1">
                   <h4 className={cn('text-sm font-bold font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>{club.name}</h4>
-                  <p className={cn('text-xs mt-0.5 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{club.memberCount} members · {club.category}</p>
+                  <p className={cn('text-xs mt-0.5 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{club.memberCount}+ members · {club.category}</p>
                 </div>
                 {club.isRecruiting && (
                   <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-signal text-ink-fixed text-[10px] font-bold font-body">

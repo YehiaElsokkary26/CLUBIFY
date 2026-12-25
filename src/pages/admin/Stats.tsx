@@ -202,7 +202,6 @@ export function AdminStats() {
                   <p className={cn('text-xs font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{m.name}</p>
                   <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{m.role}</p>
                 </div>
-                <span className="text-xs font-bold font-body text-brand-text">98%</span>
               </div>
             ))}
           </div>

@@ -4,13 +4,18 @@ import { Heart, MapPin, Clock, Users } from 'lucide-react'
 import type { DiscoverItem } from '../../lib/discover'
 import { cn } from '../../lib/utils'
 import { cardRatio, categoryEmoji, closesLabel, dayLabel, posterGradient } from './cardHelpers'
+import { ClubLogo } from '../shared/ClubLogo'
 
-function Photo({ src, alt, category }: { src?: string; alt: string; category: string }) {
+function Photo({ src, alt, category, logo }: { src?: string; alt: string; category: string; logo?: string }) {
   const [failed, setFailed] = useState(false)
   return (
     <div className="absolute inset-0" style={{ background: posterGradient(category) }}>
-      {src && !failed && (
+      {src && !failed ? (
         <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className="w-full h-full object-cover" />
+      ) : (
+        <div className="absolute inset-x-0 top-[18%] flex justify-center">
+          <ClubLogo src={logo} alt="" className="w-20 h-20 rounded-2xl shadow-md" fallback={null} />
+        </div>
       )}
     </div>
   )
@@ -96,7 +101,7 @@ export function DiscoverCard({ item, saved, joined, onOpen, onSave, index }: Car
               </div>
             ) : (
               <>
-                <Photo src={item.post?.imageUrl || club.coverImage} alt="" category={club.category} />
+                <Photo src={item.post?.imageUrl || club.coverImage} alt="" category={club.category} logo={club.logo} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
                   {item.kind === 'club' ? (
@@ -111,7 +116,7 @@ export function DiscoverCard({ item, saved, joined, onOpen, onSave, index }: Car
                     <>
                       <p className="text-[15px] font-bold font-display leading-tight">{short}</p>
                       <p className="mt-0.5 text-[10px] font-body text-white/80 flex items-center gap-1">
-                        <Users size={10} />{club.memberCount} members · {club.category}
+                        <Users size={10} />{club.memberCount}+ members · {club.category}
                       </p>
                     </>
                   ) : (
@@ -124,9 +129,12 @@ export function DiscoverCard({ item, saved, joined, onOpen, onSave, index }: Car
 
           {/* Club line under the pin */}
           <div className="flex items-center gap-1.5 mt-1.5 px-0.5">
-            <span className="w-5 h-5 rounded-md flex items-center justify-center text-[11px] flex-shrink-0 bg-brand-tint" aria-hidden>
-              {categoryEmoji(club.category)}
-            </span>
+            <ClubLogo
+              src={club.logo}
+              alt=""
+              className="w-5 h-5 rounded-md flex-shrink-0 border border-border"
+              fallback={<span className="w-5 h-5 rounded-md flex items-center justify-center text-[11px] flex-shrink-0 bg-brand-tint" aria-hidden>{categoryEmoji(club.category)}</span>}
+            />
             <p className="text-[11px] font-semibold font-body truncate flex-1 text-ink-muted">{short}</p>
             {joined && <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" title="You follow this club" />}
           </div>
