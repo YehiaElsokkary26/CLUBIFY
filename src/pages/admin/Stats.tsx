@@ -101,14 +101,17 @@ export function AdminStats() {
           <h3 className={cn('text-sm font-bold font-display tracking-wide mb-4', isDark ? 'text-white' : 'text-ink')}>Monthly Activity</h3>
           <div className="flex items-end justify-between gap-2 h-32">
             {monthlyData.map((d, i) => (
-              <div key={d.month} className="flex-1 flex flex-col items-center gap-1">
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: `${(d.value / maxMonth) * 100}%` }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                  className="w-full rounded-t-xl min-h-[4px]"
-                  style={{ background: d.month === 'May' ? '#4B2BEE' : isDark ? '#2A2547' : '#E4E2EC' }}
-                />
+              <div key={d.month} className="flex-1 h-full flex flex-col items-center gap-1">
+                {/* The bar's % height needs a parent with a height of its own */}
+                <div className="flex-1 min-h-0 w-full flex items-end">
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={{ height: `${(d.value / maxMonth) * 100}%` }}
+                    transition={{ delay: i * 0.08, duration: 0.4 }}
+                    className="w-full rounded-t-xl min-h-[4px]"
+                    style={{ background: d.value > 0 ? '#4B2BEE' : isDark ? '#2A2547' : '#E4E2EC' }}
+                  />
+                </div>
                 <span className={cn('text-[10px] font-mono', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>{d.month}</span>
               </div>
             ))}

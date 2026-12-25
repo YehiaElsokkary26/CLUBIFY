@@ -164,7 +164,9 @@ export function Apply() {
   }
 
   return (
-    <div className="min-h-[844px] flex flex-col" style={{ background: 'var(--background)' }}>
+    // No taller than what is visible (42px is the frame above the page), so the
+    // button stays on screen and the step content scrolls instead
+    <div className="h-[min(844px,calc(100dvh-42px))] flex flex-col" style={{ background: 'var(--background)' }}>
       {/* Header */}
       <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <button onClick={() => navigate(-1)} className={cn('w-9 h-9 rounded-full flex items-center justify-center mb-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
@@ -314,8 +316,8 @@ export function Apply() {
         </AnimatePresence>
       </div>
 
-      {/* Footer button */}
-      <div className="px-5 pb-10 pt-4">
+      {/* Footer button, clear of the fixed bottom bar */}
+      <div className="px-5 pb-24 pt-4">
         {current !== 'confirm' ? (
           <motion.button
             whileTap={{ scale: 0.97 }}

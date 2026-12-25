@@ -512,9 +512,9 @@ export function Profile() {
                       value={editEmailPrefix}
                       onChange={(e) => setEditEmailPrefix(e.target.value)}
                       placeholder="ahmed.kabil"
-                      className={cn('flex-1 px-4 py-3 rounded-l-2xl text-sm outline-none border-2 border-r-0 transition-colors', isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand' : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand')}
+                      className={cn('flex-1 min-w-0 px-4 py-3 rounded-l-2xl text-sm outline-none border-2 border-r-0 transition-colors', isDark ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand' : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand')}
                     />
-                    <span className={cn('px-3 py-3 rounded-r-2xl text-xs border-2 border-l-0', isDark ? 'bg-surface-2 border-border-strong text-ink-subtle' : 'bg-surface-2 border-border text-ink-subtle')}>
+                    <span className={cn('flex-shrink-0 whitespace-nowrap px-3 py-3 rounded-r-2xl text-xs border-2 border-l-0', isDark ? 'bg-surface-2 border-border-strong text-ink-subtle' : 'bg-surface-2 border-border text-ink-subtle')}>
                       @student.guc.edu.eg
                     </span>
                   </div>
