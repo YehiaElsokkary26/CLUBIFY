@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Moon, Sun, Bell, Info, LogOut, ChevronRight, FileText } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Moon, Sun, Bell, Info, LogOut, ChevronRight, FileText, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
@@ -13,6 +14,7 @@ export function Settings() {
   const { isDark, toggleDark } = useTheme()
   const { toast } = useToast()
   const [notifs, setNotifs] = useLocalStorage('clubify_notifs_enabled', true)
+  const [showAbout, setShowAbout] = useState(false)
 
   const handleLogout = () => {
     logout()
@@ -105,6 +107,7 @@ export function Settings() {
           <Row
             icon={<Info size={16} />}
             label="About Clubify"
+            onClick={() => setShowAbout(true)}
             right={<ChevronRight size={16} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />}
           />
           <div className="px-4 py-3">
@@ -126,6 +129,42 @@ export function Settings() {
           />
         </Section>
       </div>
+
+      {/* About bottom sheet */}
+      <AnimatePresence>
+        {showAbout && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.5 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black z-40"
+              onClick={() => setShowAbout(false)}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="About Clubify"
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] rounded-t-3xl z-50 px-5 pb-10 pt-5 bg-surface"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold font-display tracking-wide text-ink">About Clubify</h3>
+                <button onClick={() => setShowAbout(false)} aria-label="Close" className="w-8 h-8 rounded-full flex items-center justify-center bg-surface-2">
+                  <X size={16} className="text-ink-muted" />
+                </button>
+              </div>
+              <div className="space-y-3 text-sm leading-relaxed font-body text-ink-muted">
+                <p>Clubify is for students at the German University in Cairo (GUC).</p>
+                <p>Discover student clubs, join the ones you like, see their events and posts, and apply when they are recruiting.</p>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
