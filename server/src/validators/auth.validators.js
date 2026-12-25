@@ -6,7 +6,7 @@ const registerValidator = [
     .trim()
     .notEmpty().withMessage('Email is required')
     .isEmail().withMessage('Must be a valid email')
-    .matches(/@(student\.)?guc\.edu\.eg$/i).withMessage('Please use your GUC email (@guc.edu.eg)'),
+    .matches(/@(student\.)?guc\.edu\.eg$/i).withMessage('Please use your GUC email (@student.guc.edu.eg or @guc.edu.eg)'),
   body('password')
     .isString().withMessage('Password is required')
     .isLength({ min: 8, max: 128 }).withMessage('Password must be at least 8 characters'),

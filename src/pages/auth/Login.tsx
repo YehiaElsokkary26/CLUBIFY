@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
-import { cn } from '../../lib/utils'
+import { cn, isGucEmail } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
 import { BACKEND_ENABLED } from '../../lib/backend'
 import { ApiError } from '../../lib/api'
@@ -52,8 +52,8 @@ export function Login() {
     setError('')
     setUnconfirmed(false)
     setResent(false)
-    if (!email.endsWith('@guc.edu.eg')) {
-      setError('Please use your GUC email (@guc.edu.eg)')
+    if (!isGucEmail(email)) {
+      setError('Please use your GUC email (@student.guc.edu.eg or @guc.edu.eg)')
       return
     }
     setLoading(true)
@@ -175,7 +175,7 @@ export function Login() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@guc.edu.eg"
+                placeholder={mode === 'student' ? 'name@student.guc.edu.eg' : 'name@guc.edu.eg'}
                 className={cn('flex-1 bg-transparent text-sm outline-none font-body', isDark ? 'text-white placeholder:text-ink-muted' : 'text-ink placeholder:text-ink-subtle')}
                 required
               />
