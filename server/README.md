@@ -54,7 +54,10 @@ All responses are `{ success, data }` or `{ success: false, message }`.
 | `PATCH /api/applications/:id/status` | that club's admins | accept / reject |
 | `GET /api/applications/my`, `GET /api/applications/club/:clubId` | applicant / that club's admins | list applications |
 
-The older `/api/volunteer`, `/api/notifications`, `/api/users`, `/api/admin`, and `/api/upload`
+`GET /api/notifications`, `PATCH /api/notifications/:id/read` and `PATCH /api/notifications/read-all`
+(signed in) work against the database, but the app does not call them yet.
+
+The older `/api/volunteer`, `/api/users`, `/api/admin`, and `/api/upload`
 routes are still mounted but were written against tables that are not in
 the schema yet, so they will return errors until they are updated.
 

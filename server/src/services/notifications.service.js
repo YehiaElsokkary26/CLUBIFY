@@ -1,6 +1,6 @@
 const supabase = require('../config/supabase')
 
-async function createNotification({ userId, message, type, clubId } = {}) {
+async function createNotification({ userId, title, body, type, clubId } = {}) {
   try {
     const { data: prefs } = await supabase
       .from('user_preferences')
@@ -11,7 +11,7 @@ async function createNotification({ userId, message, type, clubId } = {}) {
 
     const { data, error } = await supabase
       .from('notifications')
-      .insert({ user_id: userId, message, type, club_id: clubId || null })
+      .insert({ user_id: userId, title, body, type, club_id: clubId || null })
       .select()
       .single()
     if (error) throw new Error(error.message)
@@ -21,7 +21,7 @@ async function createNotification({ userId, message, type, clubId } = {}) {
   }
 }
 
-async function broadcastNotification({ message, type, clubId } = {}) {
+async function broadcastNotification({ title, body, type, clubId } = {}) {
   try {
     const { data: users, error: usersError } = await supabase
       .from('profiles')
@@ -37,7 +37,7 @@ async function broadcastNotification({ message, type, clubId } = {}) {
 
     const rows = (users || [])
       .filter((u) => !optedOutSet.has(u.id))
-      .map((u) => ({ user_id: u.id, message, type, club_id: clubId || null, read: false }))
+      .map((u) => ({ user_id: u.id, title, body, type, club_id: clubId || null, is_read: false }))
 
     if (rows.length === 0) return { sent: 0 }
     const { error } = await supabase.from('notifications').insert(rows)
@@ -55,7 +55,7 @@ async function getByUser(userId, { read, type } = {}) {
       .select('*')
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
-    if (read !== undefined) query = query.eq('read', read === 'true' || read === true)
+    if (read !== undefined) query = query.eq('is_read', read === 'true' || read === true)
     if (type) query = query.eq('type', type)
 
     const { data, error } = await query
@@ -65,7 +65,7 @@ async function getByUser(userId, { read, type } = {}) {
       .from('notifications')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', userId)
-      .eq('read', false)
+      .eq('is_read', false)
 
     return { notifications: data, unreadCount: count || 0 }
   } catch (err) {
@@ -77,7 +77,7 @@ async function markRead(id, userId) {
   try {
     const { error } = await supabase
       .from('notifications')
-      .update({ read: true })
+      .update({ is_read: true })
       .eq('id', id)
       .eq('user_id', userId)
     if (error) throw new Error(error.message)
@@ -91,9 +91,9 @@ async function markAllRead(userId) {
   try {
     const { error } = await supabase
       .from('notifications')
-      .update({ read: true })
+      .update({ is_read: true })
       .eq('user_id', userId)
-      .eq('read', false)
+      .eq('is_read', false)
     if (error) throw new Error(error.message)
     return { updated: true }
   } catch (err) {

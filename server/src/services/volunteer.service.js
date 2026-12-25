@@ -85,7 +85,8 @@ async function toggle(id) {
     if (newValue) {
       notificationsService
         .broadcastNotification({
-          message: `${current.title} is now open for volunteers!`,
+          title: 'Volunteering open',
+          body: `${current.title} is now open for volunteers!`,
           type: 'volunteer_open',
         })
         .catch(() => {})
