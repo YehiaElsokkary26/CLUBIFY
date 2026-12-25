@@ -127,7 +127,7 @@ export function Recruit() {
             title={sort === 'Deadline' ? 'No active recruitments' : 'No clubs found'}
             description={
               sort === 'Deadline'
-                ? 'All recruitment deadlines have passed. Check back next semester!'
+                ? 'No club has recruitment listed as open right now.'
                 : sort === 'Category' && categoryFilter !== 'All'
                 ? `No clubs in "${categoryFilter}" are currently recruiting.`
                 : 'Check back soon — clubs open recruitment at the start of each semester.'

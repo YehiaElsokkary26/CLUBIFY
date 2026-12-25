@@ -141,7 +141,7 @@ src/
 │   ├── student/      # Home, Clubs, ClubDetail, Recruit, Apply, Profile, Settings, Notifications
 │   └── admin/        # Feed, Manage, ClubPreview, Stats
 ├── context/          # AuthContext, ThemeContext
-├── data/             # clubs.ts (18 clubs), events.ts, recruitments.ts,
+├── data/             # clubs.ts (11 clubs), events.ts, recruitments.ts,
 │                     # notifications.ts, users.ts, announcements.ts, types.ts
 ├── hooks/            # useClubs, useLocalStorage, useNotifications
 └── lib/              # utils (cn, formatDate, daysUntil, getTimeOfDay)
@@ -149,8 +149,10 @@ src/
 
 ## Built-in Data
 
-`src/data/` holds the 10 GUC clubs (committees, events, leadership boards), sample feed posts
-and notifications. Offline mode uses it directly; `supabase/seed.sql` is generated from it.
+`src/data/` holds the 11 GUC clubs and the feed posts, taken from the sources listed in
+[`docs/research/app_data_sources.md`](docs/research/app_data_sources.md). Fields with no reliable
+source (recruitment, leadership, contact email) are empty. Offline mode uses it directly;
+`supabase/seed.sql` is generated from it.
 
 ## Brand Colours
 

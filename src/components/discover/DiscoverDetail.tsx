@@ -6,6 +6,7 @@ import type { DiscoverItem } from '../../lib/discover'
 import { DiscoverCard } from './DiscoverCard'
 import { categoryEmoji, closesLabel, dayLabel, posterGradient } from './cardHelpers'
 import { cn } from '../../lib/utils'
+import { ClubLogo } from '../shared/ClubLogo'
 
 interface Props {
   item: DiscoverItem
@@ -56,8 +57,12 @@ export function DiscoverDetail({ item, related, saved, joined, canAct, isSaved, 
     >
       {/* Hero */}
       <div className="relative h-[340px]" style={{ background: posterGradient(club.category) }}>
-        {photo && !imgFailed && (
+        {photo && !imgFailed ? (
           <img src={photo} alt="" onError={() => setImgFailed(true)} className="absolute inset-0 w-full h-full object-cover" />
+        ) : item.kind !== 'event' && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <ClubLogo src={club.logo} alt="" className="w-24 h-24 rounded-3xl shadow-lg" fallback={null} />
+          </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
         <button
@@ -100,13 +105,16 @@ export function DiscoverDetail({ item, related, saved, joined, canAct, isSaved, 
             onClick={() => navigate(`/student/clubs/${club.slug}`)}
             className="flex items-center gap-3 flex-1 min-w-0 text-left"
           >
-            <span className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0 bg-brand-tint" aria-hidden>
-              {categoryEmoji(club.category)}
-            </span>
+            <ClubLogo
+              src={club.logo}
+              alt=""
+              className="w-11 h-11 rounded-xl flex-shrink-0 border border-border"
+              fallback={<span className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0 bg-brand-tint" aria-hidden>{categoryEmoji(club.category)}</span>}
+            />
             <span className="min-w-0">
               <span className="block text-sm font-bold font-body text-ink truncate">{club.name}</span>
               <span className="flex items-center gap-1 text-[11px] font-body text-ink-muted">
-                <Users size={11} />{club.memberCount} members · {club.category}
+                <Users size={11} />{club.memberCount}+ members · {club.category}
               </span>
             </span>
           </button>

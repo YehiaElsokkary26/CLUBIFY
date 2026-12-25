@@ -153,7 +153,7 @@ export function AdminClub() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           {/* Cover */}
           <div className="relative h-56 overflow-hidden">
-            <img src={profile.coverImage} alt={profile.name} className="w-full h-full object-cover" />
+            {profile.coverImage && <img src={profile.coverImage} alt={profile.name} className="w-full h-full object-cover" />}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="absolute bottom-4 left-5 flex items-end gap-3">
               <img src={profile.logo} alt={profile.name} className="w-16 h-16 rounded-2xl border-2 border-white object-cover shadow-lg" />
@@ -238,7 +238,7 @@ export function AdminClub() {
                   <p className={cn('text-sm font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{cm.name}</p>
                   <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{cm.description}</p>
                 </div>
-                <span className="text-xs font-bold font-body text-brand-text">{cm.spotsAvailable} spots</span>
+                {cm.spotsAvailable > 0 && <span className="text-xs font-bold font-body text-brand-text">{cm.spotsAvailable} spots</span>}
               </div>
             ))}
           </div>
@@ -265,7 +265,7 @@ export function AdminClub() {
 
             <div>
               <button onClick={() => coverRef.current?.click()} className="relative w-full h-32 rounded-2xl overflow-hidden group">
-                <img src={profile.coverImage} alt="cover" className="w-full h-full object-cover" />
+                {profile.coverImage && <img src={profile.coverImage} alt="cover" className="w-full h-full object-cover" />}
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="flex items-center gap-2 text-white text-sm font-bold font-body">
                     <Camera size={16} /> Change cover

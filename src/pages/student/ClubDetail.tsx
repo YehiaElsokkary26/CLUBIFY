@@ -12,6 +12,7 @@ import { StatusBadge } from '../../components/shared/StatusBadge'
 import { EventCard } from '../../components/cards/EventCard'
 import { getEvents } from '../../lib/db'
 import { cn, formatDate } from '../../lib/utils'
+import { ClubLogo } from '../../components/shared/ClubLogo'
 
 type Tab = 'About' | 'Events' | 'Members'
 
@@ -105,17 +106,21 @@ export function ClubDetail() {
 
         {/* Logo + name */}
         <div className="absolute bottom-4 left-5 flex items-end gap-3">
-          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center border-2 border-white shadow-lg`}>
-              <span className="text-2xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
-            </div>
+          <ClubLogo
+            src={club.logo}
+            alt={`${club.name} logo`}
+            className="w-16 h-16 rounded-2xl border-2 border-white shadow-lg flex-shrink-0"
+            fallback={
+              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center border-2 border-white shadow-lg`}>
+                <span className="text-2xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
+              </div>
+            }
+          />
           <div>
             <h1 className="text-white text-xl font-black font-display tracking-wide leading-tight">{club.name}</h1>
             <div className="flex items-center gap-2 mt-1">
               <StatusBadge label={club.category} variant="category" category={club.category} />
-              {club.isRecruiting
-                ? <StatusBadge label="Recruiting now" variant="recruiting" />
-                : <StatusBadge label="Closed" variant="closed" />
-              }
+              {club.isRecruiting && <StatusBadge label="Recruiting now" variant="recruiting" />}
             </div>
           </div>
         </div>
@@ -124,7 +129,7 @@ export function ClubDetail() {
       {/* Stats row */}
       <div className={cn('px-5 py-4 flex items-center justify-between border-b', isDark ? 'bg-surface border-surface-2' : 'bg-[#FFFFFF] border-border')}>
         <div className="text-center">
-          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.memberCount}</p>
+          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.memberCount}+</p>
           <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Members</p>
         </div>
         <div className={cn('w-px h-8', isDark ? 'bg-surface-2' : 'bg-border')} />
@@ -139,8 +144,8 @@ export function ClubDetail() {
         </div>
         <div className={cn('w-px h-8', isDark ? 'bg-surface-2' : 'bg-border')} />
         <div className="text-center">
-          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.members.length}</p>
-          <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committee</p>
+          <p className={cn('text-lg font-black font-display', isDark ? 'text-white' : 'text-ink')}>{club.committees.length || '—'}</p>
+          <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committees</p>
         </div>
       </div>
 
@@ -224,24 +229,26 @@ export function ClubDetail() {
               <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Who Should Join?</h3>
               <p className={cn('text-sm leading-relaxed font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>{club.whoShouldJoin}</p>
             </div>
-            <div>
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Contact</h3>
-              <div className={cn('flex items-center gap-2 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-                <Mail size={14} className="text-brand-text" />
-                {club.contactEmail}
+            {club.contactEmail && (
+              <div>
+                <h3 className={cn('text-xs font-bold uppercase tracking-wider mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Contact</h3>
+                <div className={cn('flex items-center gap-2 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
+                  <Mail size={14} className="text-brand-text" />
+                  {club.contactEmail}
+                </div>
               </div>
-            </div>
+            )}
           </motion.div>
         )}
 
         {activeTab === 'Events' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
             {(() => {
-              const events = getEvents(club.id)
+              const events = [...getEvents(club.id)].sort((a, b) => b.date.localeCompare(a.date))
               return events.length > 0 ? events.map((event) => (
                 <EventCard key={event.id} event={event} />
               )) : (
-                <p className={cn('text-center py-8 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>No events scheduled yet</p>
+                <p className={cn('text-center py-8 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>No events listed yet</p>
               )
             })()}
           </motion.div>
@@ -249,6 +256,9 @@ export function ClubDetail() {
 
         {activeTab === 'Members' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
+            {club.members.length === 0 && (
+              <p className={cn('text-center py-8 text-sm font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>No leadership board listed yet</p>
+            )}
             {/* All members */}
             {club.members.map((member) => (
               <div key={member.id} className={cn('flex items-center gap-3 p-3 rounded-2xl', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>

@@ -53,7 +53,7 @@ const K = {
   admins:       'clubify_db_admins',
   posts:        'clubify_db_posts',
   saves:        'clubify_db_saves',
-  seeded:       'clubify_db_seeded_v9',
+  seeded:       'clubify_db_seeded_v10',
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -95,6 +95,7 @@ const SEED_ADMINS: AdminUser[] = [
   { email: 'ayb.admin@guc.edu.eg',      clubId: 'guc-ayb'      },
   { email: 'tedx.admin@guc.edu.eg',     clubId: 'guc-tedx'     },
   { email: 'insider.admin@guc.edu.eg',  clubId: 'guc-insider'  },
+  { email: 'innovators.admin@guc.edu.eg', clubId: 'guc-innovators' },
   { email: 'sara.ahmed@guc.edu.eg',       clubId: 'guc-insider'  },
 ]
 

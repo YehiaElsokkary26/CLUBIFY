@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../shared/Toast'
 import { cn } from '../../lib/utils'
 import type { Club } from '../../data/types'
+import { ClubLogo } from '../shared/ClubLogo'
 
 interface ClubCardProps {
   club: Club
@@ -64,11 +65,8 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
     >
       {/* Cover — gradient + emoji */}
       <div className={cn('relative h-28 overflow-hidden bg-gradient-to-br', gradient)}>
-        <div className="absolute inset-0 flex items-center justify-center text-5xl opacity-30">
-          {emoji}
-        </div>
         <div className="absolute inset-0 flex items-center justify-center text-5xl">
-          {emoji}
+          <ClubLogo src={club.logo} alt={club.name} className="w-20 h-20 rounded-2xl shadow-md" fallback={emoji} />
         </div>
 
         {/* Favorite button */}
@@ -96,9 +94,12 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
       {/* Emoji icon + info */}
       <div className="p-3">
         <div className="flex items-start gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-brand-tint flex items-center justify-center flex-shrink-0 text-lg">
-            {emoji}
-          </div>
+          <ClubLogo
+            src={club.logo}
+            alt=""
+            className="w-9 h-9 rounded-xl flex-shrink-0 border border-border"
+            fallback={<div className="w-9 h-9 rounded-xl bg-brand-tint flex items-center justify-center flex-shrink-0 text-lg">{emoji}</div>}
+          />
           <div className="flex-1 min-w-0">
             <h3
               className={cn(
@@ -117,7 +118,7 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
         <div className="flex items-center gap-1 mt-2.5">
           <Users size={12} className="text-ink-subtle" />
           <span className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-            {club.memberCount.toLocaleString()} members
+            {club.memberCount.toLocaleString()}+ members
           </span>
         </div>
       </div>
