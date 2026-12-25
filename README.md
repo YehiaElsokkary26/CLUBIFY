@@ -77,8 +77,9 @@ How it fits together:
 - New accounts must confirm their email before signing in. Locally no email leaves your
   machine: the confirmation emails land in Mailpit at http://localhost:54324. Open the
   link there, and you're sent back to the sign-in page. Demo accounts are already confirmed.
-- Not yet stored in the database: feed posts, notifications inbox, onboarding answers and
-  settings. These still live in the browser in both modes.
+- Not yet stored in the database: onboarding answers, settings and which notifications
+  you have read. These still live in the browser in both modes.
+- Students are notified about their applications. New posts don't notify them yet.
 
 ## Demo Credentials
 
@@ -107,7 +108,7 @@ How it fits together:
 - **Club Detail** — Full club page with About/Events/Members tabs, social links, recruitment status
 - **Recruit** — Open recruitment listings with urgency indicators, deadline countdowns, spot progress bars
 - **Apply** — Application flow: choose committee → pick interview slot (when the club has opened times) → confirm + confetti success screen
-- **Profile** — User card, attendance tracker, bio editing, joined clubs, upcoming activities
+- **Profile** — User card, application status, attendance tracker, bio editing, joined clubs, upcoming activities
 - **Settings** — Dark mode toggle, notifications, language selector (bottom sheet), sign out
 - **Notifications** — Categorized notification feed with read/unread states
 

@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import { cn } from '../../lib/utils'
 import { getClub, getApplications, updateApplicationStatus } from '../../lib/db'
 import { pushNotification } from '../../hooks/useNotifications'
+import { BACKEND_ENABLED } from '../../lib/backend'
 import { useState } from 'react'
 import type { Application } from '../../lib/db'
 
@@ -47,7 +48,9 @@ export function AdminStats() {
   const handleDecision = (appId: string, decision: 'accepted' | 'rejected') => {
     updateApplicationStatus(appId, decision)
     const app = apps.find((a) => a.id === appId)
-    if (app) {
+    // With the API the server notifies the applicant. A copy kept here would
+    // sit in this browser for whoever signs in next, so it's only for offline.
+    if (app && !BACKEND_ENABLED) {
       pushNotification({
         type: 'announcement',
         title: decision === 'accepted' ? '🎉 Application Accepted!' : 'Application Update',

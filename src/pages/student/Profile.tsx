@@ -10,6 +10,7 @@ import { getClubs, getSaves, getEvents, getPosts, resolveClubId } from '../../li
 import { dayLabel } from '../../components/discover/cardHelpers'
 import { daysUntil } from '../../lib/discover'
 import { getUpcomingEvents } from '../../data/events'
+import { MyApplications } from '../../components/student/MyApplications'
 
 function clubEmoji(category: string): string {
   const map: Record<string, string> = {
@@ -224,6 +225,8 @@ export function Profile() {
             </div>
           </div>
         </motion.div>
+
+        <MyApplications studentId={user.id} />
 
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3">

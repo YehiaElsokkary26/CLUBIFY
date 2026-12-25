@@ -1,4 +1,4 @@
-import { Bell, Calendar, Users, Megaphone, Clock, MoreVertical, Pin, Flag } from 'lucide-react'
+import { Bell, Calendar, Users, Megaphone, Clock, ClipboardCheck, MoreVertical, Pin, Flag } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { cn } from '../../lib/utils'
 import type { Notification } from '../../data/types'
@@ -8,6 +8,7 @@ const typeIcon: Record<string, React.ReactNode> = {
   recruitment:  <Users     size={16} className="text-success" />,
   announcement: <Megaphone size={16} className="text-purple-500" />,
   reminder:     <Clock     size={16} className="text-brand-text" />,
+  application:  <ClipboardCheck size={16} className="text-brand-text" />,
 }
 
 interface NotificationCardProps {

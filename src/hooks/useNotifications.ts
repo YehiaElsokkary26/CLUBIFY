@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import { useLocalStorage } from './useLocalStorage'
+import { useAuth } from '../context/AuthContext'
+import { getServerNotifications, refreshStudentUpdates } from '../lib/db'
 import { notifications as initialNotifications } from '../data/notifications'
 import type { Notification } from '../data/types'
 
@@ -13,6 +16,15 @@ export function pushNotification(n: Omit<Notification, 'id' | 'isRead'>): void {
 }
 
 export function useNotifications() {
+  const { user, role } = useAuth()
+  const studentId = role === 'student' && user ? user.id : ''
+  // Bumped when the fetch below finishes, to re-read the cache
+  const [, setFetched] = useState(0)
+
+  useEffect(() => {
+    if (studentId) void refreshStudentUpdates(studentId).then(() => setFetched((n) => n + 1))
+  }, [studentId])
+
   const [readIds, setReadIds] = useLocalStorage<string[]>('clubify_notifs_read', [])
   const [pinnedIds, setPinnedIds] = useLocalStorage<string[]>('clubify_notifs_pinned', [])
   const [flaggedIds, setFlaggedIds] = useLocalStorage<string[]>('clubify_notifs_flagged', [])
@@ -21,7 +33,7 @@ export function useNotifications() {
 
   const notifsEnabled = localStorage.getItem('clubify_notifs_enabled') !== 'false'
 
-  const allNotifs = [...inbox, ...initialNotifications]
+  const allNotifs = [...getServerNotifications(studentId), ...inbox, ...initialNotifications]
   const notifs: Notification[] = allNotifs
     .filter((n) => !deletedIds.includes(n.id))
     .map((n) => ({

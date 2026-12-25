@@ -5,7 +5,8 @@ import { ArrowLeft, Check, ChevronRight, Calendar, Users, CheckCircle } from 'lu
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
-import { submitApplication, getSlots, assignSlotToApplication, getClub } from '../../lib/db'
+import { submitApplication, getSlots, assignSlotToApplication, getClub, getApplication } from '../../lib/db'
+import { APPLICATION_STATUS } from '../../lib/applicationStatus'
 import type { InterviewSlot } from '../../lib/db'
 import { cn, formatDate } from '../../lib/utils'
 import type { Committee } from '../../data/types'
@@ -134,6 +135,22 @@ export function Apply() {
         >
           Back to Home
         </motion.button>
+      </div>
+    )
+  }
+
+  // Say so up front rather than failing after the last step
+  const existing = user ? getApplication(user.id, club.id) : undefined
+  if (existing) {
+    return (
+      <div className="min-h-[844px] flex flex-col items-center justify-center px-6 text-center" style={{ background: 'var(--background)' }}>
+        <h2 className="text-xl font-black font-display tracking-wide mb-2 text-ink">You've already applied to {club.name}</h2>
+        <span className={cn('px-3 py-1 rounded-full text-xs font-bold font-body', APPLICATION_STATUS[existing.status].className)}>
+          {APPLICATION_STATUS[existing.status].label}
+        </span>
+        <button onClick={() => navigate('/student/profile')} className="mt-8 px-8 py-4 rounded-2xl bg-brand text-white font-bold font-body">
+          See my applications
+        </button>
       </div>
     )
   }
