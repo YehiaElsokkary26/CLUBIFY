@@ -49,12 +49,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'insp-m1', name: 'Karim Nabil', role: 'Head of Operations', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=KarimNabil', isMonthStar: true, quote: 'Every event we run is a chance to show GUC what we\'re capable of building together.' },
+      { id: 'insp-m1', name: 'Karim Nabil', role: 'Head of Operations', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=KarimNabil' },
       { id: 'insp-m2', name: 'Salma Tarek', role: 'Media Production Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=SalmaTarek' },
       { id: 'insp-m3', name: 'Omar Hesham', role: 'Fund-Raising Director', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=OmarHesham' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Karim Nabil', role: 'Head of Operations', quote: 'Every event we run is a chance to show GUC what we\'re capable of building together.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=KarimNabil' },
     },
     whoShouldJoin: 'Any GUC student who loves sports, fitness, or building a healthier campus community. Whether you\'re athletic or just want to get moving — INSPIRE is for everyone.',
   },
@@ -106,12 +105,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'mun-m1', name: 'Sara Mahmoud', role: 'Secretary-General', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=SaraMahmoud', isMonthStar: true, quote: 'MUN taught me that the best negotiations happen when you truly understand the other side.' },
+      { id: 'mun-m1', name: 'Sara Mahmoud', role: 'Secretary-General', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=SaraMahmoud' },
       { id: 'mun-m2', name: 'Ahmed Khaled', role: 'Head of Delegate Affairs', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AhmedKhaled' },
       { id: 'mun-m3', name: 'Nour El-Din', role: 'Press Corps Editor', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=NourElDin' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Sara Mahmoud', role: 'Secretary-General', quote: 'MUN taught me that the best negotiations happen when you truly understand the other side.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=SaraMahmoud' },
     },
     whoShouldJoin: 'Students passionate about politics, international law, global affairs, debating, and leadership. Open to all faculties — you don\'t need a political science background to join.',
   },
@@ -124,13 +122,13 @@ export const clubs: Club[] = [
     category: 'Community',
     logo: 'https://placehold.co/80x80/2E8B57/FFFFFF?text=REV',
     coverImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80',
-    description: 'REVIVE is GUC\'s environmental and sustainability club, dedicated to reviving our relationship with the planet. Through awareness campaigns, clean-up drives, recycling initiatives, and eco-workshops, we empower students to become active agents of environmental change on campus and in the wider community.',
-    mission: 'To inspire and equip GUC students to take meaningful action on environmental issues, fostering a culture of sustainability on campus and beyond.',
+    description: 'REVIVE is a platform for university and high-school students to work with business and academic leaders on entrepreneurial projects that help people turn opportunities into real, sustainable progress for themselves and their communities.',
+    mission: 'Engage the next generation of entrepreneurial leaders to use innovation and business principles for the improvement of the Egyptian community.',
     memberCount: 90,
-    founded: 2018,
+    founded: 2011,
     contactEmail: 'revive@guc.edu.eg',
     socialLinks: { instagram: 'https://www.instagram.com/revive.guc/' },
-    tags: ['Environment', 'Sustainability', 'Eco', 'Community', 'Volunteering'],
+    tags: ['Entrepreneurship', 'Sustainability', 'Community'],
     isRecruiting: true,
     recruitmentDeadline: '2027-01-03',
     spotsLeft: 23,
@@ -163,14 +161,12 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'rev-m1', name: 'Menna Ali', role: 'Club President', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MennaAli', isMonthStar: true, quote: 'Sustainability isn\'t a hobby — it\'s a responsibility. And GUC students are ready for it.' },
+      { id: 'rev-m1', name: 'Menna Ali', role: 'Club President', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MennaAli' },
       { id: 'rev-m2', name: 'Laila Saad', role: 'Head of Events', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=LailaSaad' },
       { id: 'rev-m3', name: 'Youssef Ashraf', role: 'Environment Research Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=YoussefAshraf' },
     ],
-    spotlightContent: {
-      memberOfMonth: { name: 'Menna Ali', role: 'Club President', quote: 'Sustainability isn\'t a hobby — it\'s a responsibility. And GUC students are ready for it.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MennaAli' },
-    },
-    whoShouldJoin: 'Students who care about the environment and want to make a tangible difference. Whether you\'re passionate about climate change, recycling, or just love nature — REVIVE is your home.',
+    spotlightContent: {},
+    whoShouldJoin: 'Students who want to build entrepreneurial projects that improve the Egyptian community, working with business and academic leaders.',
   },
 
   // ── IEEE ─────────────────────────────────────────────────────────────────
@@ -220,12 +216,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'ieee-m1', name: 'Omar Tarek', role: 'Technical Committee Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=OmarTarek', isMonthStar: true, quote: 'The gap between what you learn in class and what industry needs is exactly where IEEE lives.' },
+      { id: 'ieee-m1', name: 'Omar Tarek', role: 'Technical Committee Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=OmarTarek' },
       { id: 'ieee-m2', name: 'Ibrahim Samir', role: 'Organizing Director', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=IbrahimSamir' },
       { id: 'ieee-m3', name: 'Rana Fouad', role: 'HR Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=RanaFouad' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Omar Tarek', role: 'Technical Committee Lead', quote: 'The gap between what you learn in class and what industry needs is exactly where IEEE lives.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=OmarTarek' },
     },
     whoShouldJoin: 'Engineering, CS, and DMET students who want practical technical skills beyond the classroom. IEEE is also open to anyone passionate about how technology works and wants to build real projects.',
   },
@@ -278,12 +273,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'vgs-m1', name: 'Ziad Mostafa', role: 'Game Dev Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ZiadMostafa', isMonthStar: true, quote: 'A game jam teaches you more about shipping software in 48 hours than a whole semester can.' },
+      { id: 'vgs-m1', name: 'Ziad Mostafa', role: 'Game Dev Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ZiadMostafa' },
       { id: 'vgs-m2', name: 'Nada Kamel', role: 'Digital Art Director', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=NadaKamel' },
       { id: 'vgs-m3', name: 'Ali Hassan', role: 'Esports Manager', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AliHassan' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Ziad Mostafa', role: 'Game Dev Lead', quote: 'A game jam teaches you more about shipping software in 48 hours than a whole semester can.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ZiadMostafa' },
     },
     whoShouldJoin: 'Gamers, developers, designers, musicians, and storytellers who want to turn their passion into real games. No prior experience needed — VGS has a place for every creative and technical skill.',
   },
@@ -336,12 +330,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'ath-m1', name: 'Nour Hassan', role: 'Education Outreach Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=NourHassan', isMonthStar: true, quote: 'Every child we teach is a reminder of why we chose to spend our university years this way.' },
+      { id: 'ath-m1', name: 'Nour Hassan', role: 'Education Outreach Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=NourHassan' },
       { id: 'ath-m2', name: 'Rania Youssef', role: 'Health & Community Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=RaniaYoussef' },
       { id: 'ath-m3', name: 'Mostafa Gamal', role: 'Events Coordinator', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MostafaGamal' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Nour Hassan', role: 'Education Outreach Lead', quote: 'Every child we teach is a reminder of why we chose to spend our university years this way.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=NourHassan' },
     },
     whoShouldJoin: 'Students who believe in giving back and want to make a real, hands-on difference. All faculties welcome — ATHAR needs educators, healthcare students, designers, and organisers alike.',
   },
@@ -383,12 +376,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'cur-m1', name: 'Ahmed Samy', role: 'Engineering Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AhmedSamy', isMonthStar: true, quote: 'We\'re not building prototypes. We\'re building someone\'s ability to reach their child.' },
+      { id: 'cur-m1', name: 'Ahmed Samy', role: 'Engineering Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AhmedSamy' },
       { id: 'cur-m2', name: 'Yasmine Adel', role: 'Design & Research Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=YasmineAdel' },
       { id: 'cur-m3', name: 'Tarek Mansour', role: 'Community Outreach', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=TarekMansour' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Ahmed Samy', role: 'Engineering Lead', quote: 'We\'re not building prototypes. We\'re building someone\'s ability to reach their child.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=AhmedSamy' },
     },
     whoShouldJoin: 'Engineering, DMET, pharmacy, and science students who want to use technology to genuinely change lives. CURA is multi-disciplinary — designers, researchers, and communicators are equally needed.',
   },
@@ -440,12 +432,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'ayb-m1', name: 'Farah Ibrahim', role: 'Community Development Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=FarahIbrahim', isMonthStar: true, quote: 'Development that doesn\'t involve the community isn\'t development — it\'s just charity.' },
+      { id: 'ayb-m1', name: 'Farah Ibrahim', role: 'Community Development Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=FarahIbrahim' },
       { id: 'ayb-m2', name: 'Omar Salah', role: 'Education Projects Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=OmarSalah' },
       { id: 'ayb-m3', name: 'Hana Rizk', role: 'Outreach & Partnerships', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=HanaRizk' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Farah Ibrahim', role: 'Community Development Lead', quote: 'Development that doesn\'t involve the community isn\'t development — it\'s just charity.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=FarahIbrahim' },
     },
     whoShouldJoin: 'Students who believe in using their university years to make a real, lasting difference in Egyptian society. AYB is for doers — people ready to show up, get involved, and help build something meaningful.',
   },
@@ -497,12 +488,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'tedx-m1', name: 'Lina Karim', role: 'Executive Director', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=LinaKarim', isMonthStar: true, quote: 'The best TEDx talks don\'t change what you think. They change how you think.' },
+      { id: 'tedx-m1', name: 'Lina Karim', role: 'Executive Director', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=LinaKarim' },
       { id: 'tedx-m2', name: 'Dina Kamal', role: 'Speakers Committee Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=DinaKamal' },
       { id: 'tedx-m3', name: 'Sherif Ramadan', role: 'Operations Director', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=SherifRamadan' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Lina Karim', role: 'Executive Director', quote: 'The best TEDx talks don\'t change what you think. They change how you think.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=LinaKarim' },
     },
     whoShouldJoin: 'Students who love ideas, storytelling, and bringing people together around conversations that matter. Organising a TEDx event is one of the most impactful things you can do in university.',
   },
@@ -554,12 +544,11 @@ export const clubs: Club[] = [
       },
     ],
     members: [
-      { id: 'ins-m1', name: 'Mariam Fouad', role: 'Editor-in-Chief', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MariamFouad', isMonthStar: true, quote: 'A student newspaper only matters if it\'s willing to ask the questions no one else will.' },
+      { id: 'ins-m1', name: 'Mariam Fouad', role: 'Editor-in-Chief', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MariamFouad' },
       { id: 'ins-m2', name: 'Youssef Adel', role: 'Digital Media Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=YoussefAdel' },
       { id: 'ins-m3', name: 'Hana Mostafa', role: 'Photography Lead', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=HanaMostafa' },
     ],
     spotlightContent: {
-      memberOfMonth: { name: 'Mariam Fouad', role: 'Editor-in-Chief', quote: 'A student newspaper only matters if it\'s willing to ask the questions no one else will.', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MariamFouad' },
     },
     whoShouldJoin: 'Students who love writing, journalism, photography, or design — in English or Arabic or both. If you have a story, an opinion, or a creative eye, INSIDER is your platform.',
   },
@@ -607,10 +596,4 @@ export function getClubHighlights(count = 4, clubsData: Club[] = clubs): Array<{
   return results
     .sort((a, b) => new Date(a.event.date).getTime() - new Date(b.event.date).getTime())
     .slice(0, count)
-}
-
-export function getAllMembersOfMonth(clubsData: Club[] = clubs) {
-  return clubsData
-    .filter((c) => c.spotlightContent.memberOfMonth)
-    .map((c) => ({ club: c, member: c.spotlightContent.memberOfMonth! }))
 }

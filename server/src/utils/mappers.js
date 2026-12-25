@@ -27,8 +27,6 @@ function toMember(r) {
     name: r.name,
     role: r.role,
     avatar: r.avatar_url || '',
-    ...(r.is_month_star ? { isMonthStar: true } : {}),
-    ...(r.quote ? { quote: r.quote } : {}),
   }
 }
 
