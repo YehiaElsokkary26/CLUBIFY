@@ -22,10 +22,12 @@ function buildFeed({ clubs, posts, followedIds = [], now = new Date() }) {
       items.push({ kind: 'event', id: e.id, clubId: c.id, date: e.date, daysAway: d, category: c.category, event: e,
         score: (d === 0 ? 100 : 80 - d) + (followed.has(c.id) ? 15 : 0) })
     }
-    if (c.isRecruiting && c.recruitmentDeadline) {
-      const d = daysUntil(c.recruitmentDeadline, now)
-      if (d >= 0) items.push({ kind: 'recruiting', id: `recruiting-${c.id}`, clubId: c.id, date: c.recruitmentDeadline, daysAway: d, category: c.category,
-        score: (d <= 3 ? 90 : 60 - d / 2) + (followed.has(c.id) ? 10 : 0) })
+    if (c.isRecruiting) {
+      // A club that hasn't set a deadline is still open, just with no date
+      const d = c.recruitmentDeadline ? daysUntil(c.recruitmentDeadline, now) : undefined
+      const urgency = d === undefined ? 45 : d <= 3 ? 90 : 60 - d / 2
+      if (d === undefined || d >= 0) items.push({ kind: 'recruiting', id: `recruiting-${c.id}`, clubId: c.id, date: c.recruitmentDeadline, daysAway: d, category: c.category,
+        score: urgency + (followed.has(c.id) ? 10 : 0) })
     }
     if (!followed.has(c.id)) items.push({ kind: 'club', id: `club-${c.id}`, clubId: c.id, category: c.category, score: 30 })
   }
@@ -64,7 +66,7 @@ function applyFilter(items, filter) {
     case 'all': case 'for-you': case undefined: return items
     case 'today': return items.filter((i) => i.kind === 'event' && i.daysAway === 0)
     case 'events': return items.filter((i) => i.kind === 'event').sort((a, b) => a.daysAway - b.daysAway)
-    case 'recruiting': return items.filter((i) => i.kind === 'recruiting').sort((a, b) => a.daysAway - b.daysAway)
+    case 'recruiting': return items.filter((i) => i.kind === 'recruiting').sort((a, b) => (a.daysAway ?? 9999) - (b.daysAway ?? 9999))
     default: return items.filter((i) => i.category.toLowerCase() === String(filter).toLowerCase())
   }
 }

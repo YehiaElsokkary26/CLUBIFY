@@ -72,9 +72,14 @@ export function DiscoverCard({ item, saved, joined, onOpen, onSave, index }: Car
             {closesLabel(item.daysAway)}
           </span>
           <p className="mt-2.5 text-sm font-bold font-display leading-snug text-ink">{short} is recruiting</p>
-          <p className="mt-1 text-[11px] font-body text-ink-muted">
-            {club.committees.length} committees{club.spotsLeft ? ` · ${club.spotsLeft} spots left` : ''}
-          </p>
+          {(club.committees.length > 0 || !!club.spotsLeft) && (
+            <p className="mt-1 text-[11px] font-body text-ink-muted">
+              {[
+                club.committees.length > 0 && `${club.committees.length} committees`,
+                !!club.spotsLeft && `${club.spotsLeft} spots left`,
+              ].filter(Boolean).join(' · ')}
+            </p>
+          )}
           <p className="mt-2.5 text-[11px] font-bold font-body text-brand-text">Apply now →</p>
         </div>
       ) : (
