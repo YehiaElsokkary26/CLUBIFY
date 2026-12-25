@@ -55,8 +55,8 @@ export function AdminStats() {
         type: 'announcement',
         title: decision === 'accepted' ? '🎉 Application Accepted!' : 'Application Update',
         body: decision === 'accepted'
-          ? `Congrats! Your application to ${adminClub?.name ?? 'the club'} (${app.committeeName}) was accepted.`
-          : `Your application to ${adminClub?.name ?? 'the club'} (${app.committeeName}) was not selected this round.`,
+          ? `Congrats! Your application to ${adminClub?.name ?? 'the club'}${app.committeeName ? ` (${app.committeeName})` : ''} was accepted.`
+          : `Your application to ${adminClub?.name ?? 'the club'}${app.committeeName ? ` (${app.committeeName})` : ''} was not selected this round.`,
         timestamp: new Date().toISOString(),
         clubId: adminClub?.id,
         clubName: adminClub?.name,
@@ -165,7 +165,7 @@ export function AdminStats() {
                     <div className="flex-1 min-w-0">
                       <p className={cn('text-xs font-bold font-body truncate', isDark ? 'text-white' : 'text-ink')}>{app.studentName}</p>
                       <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-                        {app.committeeName}
+                        {app.committeeName || 'No committee'}
                         {app.status === 'interview_scheduled' && ' · Interview booked'}
                       </p>
                     </div>

@@ -23,7 +23,7 @@ router.post(
   requireRole('student'),
   param('clubId').isUUID(),
   body('id').optional().isUUID(),
-  body('committeeId').isUUID().withMessage('Choose a committee'),
+  body('committeeId').optional({ values: 'falsy' }).isUUID().withMessage('Choose a committee'),
   validate,
   async (req, res) =>
     sendSuccess(res, { application: await s.apply(req.user.id, req.params.clubId, req.body) }, 201)

@@ -294,7 +294,8 @@ export function submitApplication(app: Omit<Application, 'id' | 'appliedAt' | 's
     appliedAt: new Date().toISOString(),
   }
   write(K.applications, [...applications, newApp])
-  syncWrite('POST', `/applications/club/${app.clubId}`, { id: newApp.id, committeeId: app.committeeId })
+  // No committee id when the club has no committees
+  syncWrite('POST', `/applications/club/${app.clubId}`, { id: newApp.id, ...(app.committeeId ? { committeeId: app.committeeId } : {}) })
   return newApp
 }
 

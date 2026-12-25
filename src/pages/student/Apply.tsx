@@ -49,15 +49,15 @@ export function Apply() {
   }
 
   const handleSubmit = () => {
-    if (!selectedCommittee || (slots.length > 0 && !selectedSlot) || !user) return
+    if ((hasCommittees && !selectedCommittee) || (slots.length > 0 && !selectedSlot) || !user) return
     try {
       const app = submitApplication({
         studentId: user.id,
         studentName: user.name,
         studentEmail: user.email,
         clubId: club.id,
-        committeeId: selectedCommittee.id,
-        committeeName: selectedCommittee.name,
+        committeeId: selectedCommittee?.id ?? '',
+        committeeName: selectedCommittee?.name ?? '',
       })
       if (selectedSlot) {
         try { assignSlotToApplication(app.id, selectedSlot.id, user.id) } catch {}
@@ -73,7 +73,13 @@ export function Apply() {
     }
   }
 
-  const steps = slots.length > 0 ? (['committee', 'slot', 'confirm'] as const) : (['committee', 'confirm'] as const)
+  // A club with no committees takes applications to the club itself
+  const hasCommittees = club.committees.length > 0
+  const steps = [
+    ...(hasCommittees ? (['committee'] as const) : []),
+    ...(slots.length > 0 ? (['slot'] as const) : []),
+    'confirm' as const,
+  ]
   const current = steps[Math.min(step, steps.length - 1)]
   const stepTitles = { committee: 'Choose Committee', slot: 'Pick Interview Slot', confirm: 'Confirm' }
   const canNext = (current === 'committee' && selectedCommittee) || (current === 'slot' && selectedSlot)
@@ -116,9 +122,11 @@ export function Apply() {
           <p className={cn('text-sm mb-1 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
             Application submitted to <span className="font-semibold text-brand-text">{club.name}</span>
           </p>
-          <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-            Committee: <span className="font-semibold">{selectedCommittee?.name}</span>
-          </p>
+          {selectedCommittee && (
+            <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
+              Committee: <span className="font-semibold">{selectedCommittee.name}</span>
+            </p>
+          )}
           {selectedSlot && (
             <p className={cn('text-sm font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
               Interview: <span className="font-semibold">{slotDate(selectedSlot)} at {slotTime(selectedSlot)}</span>
@@ -271,11 +279,14 @@ export function Apply() {
                     <p className={cn('text-xs font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{club.category}</p>
                   </div>
                 </div>
+                {(selectedCommittee || selectedSlot) && (
                 <div className={cn('border-t pt-4 space-y-3', isDark ? 'border-surface-2' : 'border-border')}>
-                  <div className="flex justify-between text-sm">
-                    <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committee</span>
-                    <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{selectedCommittee?.name}</span>
-                  </div>
+                  {selectedCommittee && (
+                    <div className="flex justify-between text-sm">
+                      <span className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Committee</span>
+                      <span className={cn('font-semibold font-body', isDark ? 'text-white' : 'text-ink')}>{selectedCommittee.name}</span>
+                    </div>
+                  )}
                   {selectedSlot && (
                     <>
                       <div className="flex justify-between text-sm">
@@ -291,6 +302,7 @@ export function Apply() {
                     </>
                   )}
                 </div>
+                )}
               </div>
               <p className={cn('text-xs text-center mt-4 font-body', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>
                 {selectedSlot
