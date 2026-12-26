@@ -92,4 +92,10 @@ async function updateMe(req, res) {
   return sendSuccess(res, { user })
 }
 
-module.exports = { register, resendVerification, forgotPassword, resetPassword, login, logout, refresh, me, updateMe }
+async function deleteMe(req, res) {
+  const result = await authService.deleteAccount(req.user.id, req.body.password)
+  res.clearCookie('refreshToken', { ...COOKIE_OPTS, maxAge: undefined })
+  return sendSuccess(res, result)
+}
+
+module.exports = { register, resendVerification, forgotPassword, resetPassword, login, logout, refresh, me, updateMe, deleteMe }

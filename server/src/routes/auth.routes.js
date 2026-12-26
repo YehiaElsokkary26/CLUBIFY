@@ -1,7 +1,7 @@
 const router = require('express').Router()
 const rateLimit = require('express-rate-limit')
 const c = require('../controllers/auth.controller')
-const { registerValidator, loginValidator, resendValidator, resetPasswordValidator, updateMeValidator } = require('../validators/auth.validators')
+const { registerValidator, loginValidator, resendValidator, resetPasswordValidator, deleteMeValidator, updateMeValidator } = require('../validators/auth.validators')
 const validate = require('../middleware/validate')
 const auth = require('../middleware/auth')
 
@@ -24,5 +24,6 @@ router.post('/logout', c.logout)
 router.post('/refresh', c.refresh)
 router.get('/me', auth, c.me)
 router.patch('/me', auth, updateMeValidator, validate, c.updateMe)
+router.delete('/me', credentialLimiter, auth, deleteMeValidator, validate, c.deleteMe)
 
 module.exports = router

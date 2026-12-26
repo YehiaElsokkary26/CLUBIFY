@@ -39,4 +39,17 @@ async function removePicture(folder, url) {
   if (error) console.error('[pictures] could not delete an old picture:', error.message)
 }
 
-module.exports = { savePicture, removePicture }
+/** Deletes every picture in `folder`. Throws if any can't be removed. */
+async function removeAllPictures(folder) {
+  const bucket = supabase.storage.from(BUCKET)
+  for (;;) {
+    const { data, error } = await bucket.list(folder, { limit: 100 })
+    if (error) throw httpError(502, `Could not delete the pictures: ${error.message}`)
+    if (!data.length) return
+    const { data: removed, error: removeErr } = await bucket.remove(data.map((f) => `${folder}/${f.name}`))
+    // Removing nothing would loop for ever
+    if (removeErr || !removed.length) throw httpError(502, 'Could not delete the pictures')
+  }
+}
+
+module.exports = { savePicture, removePicture, removeAllPictures }
