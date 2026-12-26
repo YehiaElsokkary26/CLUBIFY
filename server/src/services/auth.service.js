@@ -3,7 +3,7 @@ const { createAuthClient } = require('../config/supabase')
 const { signAccessToken } = require('../utils/jwt')
 const { toUser, fromProfileUpdates } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
-const { removePicture } = require('./pictures.service')
+const { removePicture, removeAllPictures } = require('./pictures.service')
 const { CLIENT_URL } = require('../config/env')
 
 const GUC_EMAIL_RE = /@(student\.)?guc\.edu\.eg$/i
@@ -180,4 +180,31 @@ async function updateMe(userId, body) {
   return (await getUser(userId)).user
 }
 
-module.exports = { register, resendVerification, forgotPassword, resetPassword, login, getUser, updateMe }
+// Removes a student's account and everything stored about them. The password is
+// asked for again, so an unlocked phone or a stolen token isn't enough.
+async function deleteAccount(userId, password) {
+  const { profile, user } = await getUser(userId)
+  // A club admin account runs a club: removing it would leave the club with no one
+  if (profile.role !== 'student' || user.managedClubId) {
+    throw httpError(403, 'Club admin accounts can’t be deleted in the app. Contact Clubify.')
+  }
+
+  const { data: found, error: findErr } = await supabase.auth.admin.getUserById(userId)
+  if (findErr || !found?.user) throw httpError(404, 'User not found')
+  const { error } = await createAuthClient().auth.signInWithPassword({ email: found.user.email, password })
+  if (error?.status === 429) throw httpError(429, 'Too many attempts. Please wait a few minutes and try again.')
+  // Not 401: that would tell the app its sign-in ran out
+  if (error) throw httpError(403, 'That password isn’t right.')
+
+  // Files aren't removed with the rows, so they go first
+  await removeAllPictures(`avatars/${userId}`)
+  // Every table that refers to the profile cascades from here
+  const { error: delErr } = await supabase.auth.admin.deleteUser(userId)
+  if (delErr) {
+    console.error('[auth] delete account', delErr.message)
+    throw httpError(502, 'Could not delete the account. Please try again.')
+  }
+  return { deleted: true }
+}
+
+module.exports = { register, resendVerification, forgotPassword, resetPassword, login, getUser, updateMe, deleteAccount }

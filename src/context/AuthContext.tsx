@@ -59,6 +59,8 @@ interface AuthContextValue {
   loginAsAdmin: (email: string, password: string) => Promise<boolean>
   loginAsDemo: (demoRole: 'student' | 'admin') => void
   logout: () => void
+  // Removes a student's account for good (API mode only), then signs out
+  deleteAccount: (password: string) => Promise<void>
   updateUser: (updates: Partial<User>) => void
   attendEvent: (eventId: string) => void
   // 'signed_in' (offline demo), 'check_email' (API: confirm the email
@@ -326,12 +328,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (BACKEND_ENABLED && getToken()) {
       void apiRequest('/auth/logout', { method: 'POST' }).catch(() => {})
     }
+    endSession()
+  }
+
+  // Forgets who was signed in on this device
+  const endSession = () => {
     localStorage.removeItem('clubify_session')
     setUser(null)
     setRole(null)
     setIsGuest(false)
     setAccessToken(null)
     if (BACKEND_ENABLED) clearPrivateData()
+  }
+
+  const deleteAccount = async (password: string): Promise<void> => {
+    await writesSettled() // anything still being saved needs the account
+    await authedRequest('/auth/me', { method: 'DELETE', body: { password } })
+    // Also what this device remembers about them
+    for (const key of ['clubify_onboarded', 'clubify_onboarding_prefs', 'clubify_terms_accepted', 'clubify_notifs_inbox']) {
+      localStorage.removeItem(key)
+    }
+    endSession()
   }
 
   const updateUser = (updates: Partial<User>) => {
@@ -388,7 +405,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, role, isGuest, isLoading, accessToken, login, loginAsGuest, loginAsAdmin, loginAsDemo, logout, updateUser, attendEvent, registerUser, resendVerification, joinClub, leaveClub }}>
+    <AuthContext.Provider value={{ user, role, isGuest, isLoading, accessToken, login, loginAsGuest, loginAsAdmin, loginAsDemo, logout, deleteAccount, updateUser, attendEvent, registerUser, resendVerification, joinClub, leaveClub }}>
       {children}
     </AuthContext.Provider>
   )

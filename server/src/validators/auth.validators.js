@@ -32,6 +32,10 @@ const resetPasswordValidator = [
     .isLength({ min: 8, max: 72 }).withMessage('Password must be 8 to 72 characters'),
 ]
 
+const deleteMeValidator = [
+  body('password').isString().isLength({ min: 1, max: 200 }).withMessage('Enter your password'),
+]
+
 const updateMeValidator = [
   body('name').optional().trim().notEmpty().isLength({ max: 120 }),
   body('nickname').optional({ values: 'null' }).isString().isLength({ max: 60 }),
@@ -42,4 +46,4 @@ const updateMeValidator = [
   body('avatar').optional().isString().isLength({ max: 2000 }),
 ]
 
-module.exports = { registerValidator, loginValidator, resendValidator, resetPasswordValidator, updateMeValidator }
+module.exports = { registerValidator, loginValidator, resendValidator, resetPasswordValidator, deleteMeValidator, updateMeValidator }

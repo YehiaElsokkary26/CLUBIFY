@@ -1,20 +1,25 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Moon, Sun, Bell, Info, LogOut, ChevronRight, FileText, X } from 'lucide-react'
+import { Moon, Sun, Bell, Info, LogOut, ChevronRight, FileText, X, Trash2 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
+import { BACKEND_ENABLED } from '../../lib/backend'
+import { DeleteAccountSheet } from './DeleteAccountSheet'
 import { cn } from '../../lib/utils'
 
 export function Settings() {
   const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { logout, isGuest, role } = useAuth()
   const { isDark, toggleDark } = useTheme()
   const { toast } = useToast()
   const [notifs, setNotifs] = useLocalStorage('clubify_notifs_enabled', true)
   const [showAbout, setShowAbout] = useState(false)
+  const [showDelete, setShowDelete] = useState(false)
+  // Guests have no account, and offline demo accounts live only on this device
+  const canDelete = BACKEND_ENABLED && !isGuest && role === 'student'
 
   const handleLogout = () => {
     logout()
@@ -127,8 +132,20 @@ export function Settings() {
             onClick={handleLogout}
             danger
           />
+          {canDelete && (
+            <Row
+              icon={<Trash2 size={16} />}
+              label="Delete Account"
+              onClick={() => setShowDelete(true)}
+              danger
+            />
+          )}
         </Section>
       </div>
+
+      <AnimatePresence>
+        {showDelete && <DeleteAccountSheet onClose={() => setShowDelete(false)} />}
+      </AnimatePresence>
 
       {/* About bottom sheet */}
       <AnimatePresence>
