@@ -217,6 +217,37 @@ await check('#10 signed-out user posts anonymous feedback', async () => {
   return !error
 })
 
+// Uploaded pictures go through the app's server, which checks who is asking.
+// Nobody may write to or list the storage bucket with their own Supabase session.
+const pictures = (client) => client.storage.from('pictures')
+const png = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhWpMIQAAAABJRU5ErkJggg==',
+  'base64'
+)
+const picture = `clubs/${ieee.id}/security-check.png`
+await pictures(admin).upload(picture, png, { contentType: 'image/png', upsert: true })
+
+await check('pictures: signed-out user uploads a file', async () => {
+  const { error } = await pictures(anon).upload(`clubs/${ieee.id}/anon.png`, png, { contentType: 'image/png' })
+  return !error
+})
+
+await check('pictures: student uploads straight to storage', async () => {
+  const { error } = await pictures(student.client).upload(`clubs/${ieee.id}/student.png`, png, { contentType: 'image/png' })
+  return !error
+})
+
+await check('pictures: student deletes a club\'s picture', async () => {
+  await pictures(student.client).remove([picture])
+  const { data } = await pictures(admin).download(picture)
+  return !data
+})
+
+await check('pictures: signed-out user lists the files', async () => {
+  const { data } = await pictures(anon).list(`clubs/${ieee.id}`)
+  return (data || []).length > 0
+})
+
 // Normal use that the fixes must not break. These print WORKS (good).
 const normal = []
 async function works(name, action) {
@@ -300,7 +331,13 @@ await works('signed-in student posts anonymous feedback', async () => {
   return !error
 })
 
+await works('anyone with a picture\'s link can view it', async () => {
+  const res = await fetch(pictures(anon).getPublicUrl(picture).data.publicUrl)
+  return res.ok
+})
+
 // Remove the fixtures
+await pictures(admin).remove([picture, `clubs/${ieee.id}/anon.png`, `clubs/${ieee.id}/student.png`])
 await admin.from('club_follows').delete().eq('club_id', ieee.id).eq('user_id', other.id)
 await admin.from('interview_slots').delete().eq('id', slot.id)
 await admin.from('announcements').delete().eq('id', post.id)

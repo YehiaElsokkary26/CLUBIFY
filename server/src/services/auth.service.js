@@ -3,6 +3,7 @@ const { createAuthClient } = require('../config/supabase')
 const { signAccessToken } = require('../utils/jwt')
 const { toUser, fromProfileUpdates } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
+const { removePicture } = require('./pictures.service')
 const { CLIENT_URL } = require('../config/env')
 
 const GUC_EMAIL_RE = /@(student\.)?guc\.edu\.eg$/i
@@ -110,8 +111,13 @@ async function updateMe(userId, body) {
   const row = fromProfileUpdates(body)
   if (Object.keys(row).length) {
     row.updated_at = new Date().toISOString()
+    // Remember the photo being replaced or removed, so its file can be deleted
+    const before = row.avatar_url !== undefined
+      ? (await supabase.from('profiles').select('avatar_url').eq('id', userId).maybeSingle()).data
+      : null
     const { error } = await supabase.from('profiles').update(row).eq('id', userId)
     if (error) throw dbError(error)
+    if (before && before.avatar_url !== row.avatar_url) await removePicture(`avatars/${userId}`, before.avatar_url)
   }
   return (await getUser(userId)).user
 }

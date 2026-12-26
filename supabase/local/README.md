@@ -1,9 +1,9 @@
 # Local Supabase
 
 A small Supabase for development, built from Docker Hub images: Postgres,
-Auth (GoTrue), the REST API (PostgREST), Mailpit (a local inbox for Auth's emails)
-and an nginx gateway that serves Auth and the REST API
-on one URL like a hosted project.
+Auth (GoTrue), the REST API (PostgREST), Storage (uploaded pictures), Mailpit (a
+local inbox for Auth's emails) and an nginx gateway that serves Auth, the REST API
+and Storage on one URL like a hosted project.
 
 | What | Where |
 |---|---|
@@ -19,6 +19,10 @@ npm run db:down    # stop them (data is kept in a Docker volume)
 
 `db:reset` wipes the `public` schema and all Auth users, then applies every
 file in `supabase/migrations/` in order and loads `supabase/seed.sql`.
+
+Uploaded pictures live in the public `pictures` bucket. Anyone with a picture's
+link can view it; only the API server can add or delete one, after checking who
+is asking and that the file is a JPG, PNG or WebP of at most 2 MB.
 
 ## Keys
 

@@ -11,6 +11,7 @@ import { useToast } from '../../components/shared/Toast'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { cn } from '../../lib/utils'
 import { getClub } from '../../lib/db'
+import { PICTURE_SIZE, uploadPicture } from '../../lib/pictures'
 
 interface AdminExtra {
   position: string
@@ -77,15 +78,15 @@ export function AdminProfile() {
     toast('Profile saved!', 'success')
   }
 
-  const handlePhotoFile = (file: File | null | undefined) => {
+  const handlePhotoFile = async (file: File | null | undefined) => {
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      updateUser({ avatar: reader.result as string })
-      toast('Photo updated!', 'success')
-    }
-    reader.readAsDataURL(file)
     setShowPhotoMenu(false)
+    try {
+      updateUser({ avatar: await uploadPicture(`avatar/${user.id}`, file, PICTURE_SIZE.avatar) })
+      toast('Photo updated!', 'success')
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Couldn’t upload that photo.', 'error')
+    }
   }
 
   const removePhoto = () => {
@@ -211,8 +212,8 @@ export function AdminProfile() {
       </div>
 
       {/* Hidden file inputs */}
-      <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => handlePhotoFile(e.target.files?.[0])} />
-      <input ref={cameraRef} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => handlePhotoFile(e.target.files?.[0])} />
+      <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { void handlePhotoFile(e.target.files?.[0]); e.target.value = '' }} />
+      <input ref={cameraRef} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => { void handlePhotoFile(e.target.files?.[0]); e.target.value = '' }} />
 
       {/* Photo menu */}
       <AnimatePresence>

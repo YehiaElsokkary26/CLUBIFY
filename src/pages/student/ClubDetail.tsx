@@ -89,6 +89,7 @@ export function ClubDetail() {
         <div className={`w-full h-full bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
           <span className="text-7xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
         </div>
+        {club.coverImage && <img src={club.coverImage} alt="" className="absolute inset-0 w-full h-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
         {/* Back button */}
