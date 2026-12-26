@@ -280,6 +280,14 @@ await check('post files: club admin points a record at any stored file', async (
 await admin.storage.from('post-files').remove([filePath])
 await admin.from('announcements').delete().eq('id', filePost.id)
 
+// Making someone a club admin is for the database owner only
+for (const [who, client] of [['signed-out user', anon], ['student', student.client]]) {
+  await check(`${who} makes themselves a club admin`, async () => {
+    const { error } = await client.schema('admin_tools').rpc('add_club_admin', { p_email: 'youssef.mahmoud@guc.edu.eg', p_club: 'ieee' })
+    return !error
+  })
+}
+
 // Normal use that the fixes must not break. These print WORKS (good).
 const normal = []
 async function works(name, action) {
