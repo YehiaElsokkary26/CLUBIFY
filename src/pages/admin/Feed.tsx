@@ -125,7 +125,7 @@ export function AdminFeed() {
   const sizeKb = (b: number) => (b / 1024).toFixed(0)
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+    <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       <div className={cn('sticky top-0 z-20 pt-12 pb-3 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <div className="flex items-center justify-between mb-1">
           <h1 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Feed Manager</h1>

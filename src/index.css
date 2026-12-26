@@ -71,6 +71,43 @@ body {
   background: var(--page);
 }
 
+/* ── Phone frame ────────────────────────────────────────────────────────── */
+/* On a computer the app is shown inside a drawing of a phone, 844px tall.
+   Screens size themselves with --screen-h, never with a fixed number. */
+:root {
+  --screen-h: 844px;
+  --flow-h: min(844px, calc(100dvh - 42px)); /* a screen that must fit the window */
+}
+
+.phone-page { min-height: 100vh; width: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; }
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: var(--screen-h);
+  overflow: hidden;
+  border-radius: 48px;
+  border: 10px solid #FFFFFF;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(0,0,0,0.05);
+}
+.phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 50; width: 112px; height: 28px; border-radius: 0 0 16px 16px; background: #E4E2EC; }
+.dark .phone-frame { border-color: #1E1A36; box-shadow: 0 40px 80px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.05); }
+.dark .phone-notch { background: #1E1A36; }
+
+/* On a real phone (upright or sideways) the app is the screen: no drawing */
+@media (max-width: 500px), (pointer: coarse) and (max-height: 500px) {
+  :root { --screen-h: 100dvh; --flow-h: 100dvh; }
+  #root { min-height: 100dvh; }
+  .phone-page { min-height: 100dvh; padding: 0; }
+  .phone-frame { max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+  .phone-notch { display: none; }
+}
+
+/* Sideways, a form is taller than the screen: let the page grow and scroll */
+@media (pointer: coarse) and (max-height: 500px) {
+  :root { --flow-h: auto; }
+}
+
 /* ── Typography utility classes ─────────────────────────────────────────── */
 .type-hero {
   font-family: var(--font-display);

@@ -48,7 +48,7 @@ export function Clubs() {
   }
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+    <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       {/* Header */}
       <div className={cn('sticky top-0 z-20 pt-12 pb-2 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <div className="flex items-center justify-between mb-3">

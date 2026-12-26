@@ -57,7 +57,7 @@ export function Signup() {
   }
 
   return (
-    <div className="min-h-[844px] flex flex-col" style={{ background: 'var(--background)' }}>
+    <div className="min-h-[var(--screen-h)] flex flex-col" style={{ background: 'var(--background)' }}>
       <div className="h-1 w-full bg-brand" />
 
       <div className="flex-shrink-0 pt-14 pb-8 px-6">

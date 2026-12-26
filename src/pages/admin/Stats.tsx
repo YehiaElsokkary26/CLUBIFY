@@ -81,7 +81,7 @@ export function AdminStats() {
   )
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+    <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <h1 className={cn('text-2xl font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>Club Stats</h1>
         <p className={cn('text-xs mt-1 font-mono', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{adminClub?.name ?? '—'} · Semester 2026</p>

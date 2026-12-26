@@ -102,7 +102,7 @@ export function AdminProfile() {
   }
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+    <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       {/* Header */}
       <div className={cn('pt-12 pb-4 px-5 flex items-center justify-between', isDark ? 'bg-background' : 'bg-background')}>
         <button onClick={() => navigate(-1)} className={cn('w-9 h-9 rounded-full flex items-center justify-center', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
