@@ -1,10 +1,10 @@
 const express = require('express')
-const rateLimit = require('express-rate-limit')
 const router = express.Router()
 const s = require('../services/clubs.service')
 const posts = require('../services/posts.service')
 const postFiles = require('../services/postFiles.service')
 const auth = require('../middleware/auth')
+const limits = require('../middleware/limits')
 const { optionalAuth } = require('../middleware/auth')
 const requireClubAdmin = require('../middleware/requireClubAdmin')
 const { isClubAdmin } = require('../middleware/requireClubAdmin')
@@ -15,13 +15,7 @@ const { sendSuccess, sendError } = require('../utils/response')
 
 const admin = [auth, requireClubAdmin('id')]
 
-const uploadLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: process.env.NODE_ENV === 'production' ? 60 : 1000,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many uploads. Please wait a few minutes and try again.' },
-})
+const uploadLimiter = limits.uploads('uploads')
 // The request body is the file itself. Read only after the sender is checked.
 const readFile = express.raw({ type: () => true, limit: '8mb' })
 
@@ -75,7 +69,7 @@ router.delete('/:id/posts/:postId', admin, v.postIdValidator, validate, async (r
 // ── Files on posts ────────────────────────────────────────────────────────
 router.get('/:id/posts/:postId/files', optionalAuth, v.postIdValidator, validate, async (req, res) =>
   sendSuccess(res, { files: await postFiles.listFiles(req.params.id, req.params.postId, req.user) }))
-router.post('/:id/posts/:postId/files', uploadLimiter, admin, v.addFileValidator, validate, readFile, async (req, res) =>
+router.post('/:id/posts/:postId/files', admin, uploadLimiter, v.addFileValidator, validate, readFile, async (req, res) =>
   sendSuccess(res, { file: await postFiles.addFile(req.params.id, req.params.postId, req.query.name, req.body) }, 201))
 router.delete('/:id/posts/:postId/files/:fileId', admin, v.fileIdValidator, validate, async (req, res) =>
   sendSuccess(res, await postFiles.removeFile(req.params.id, req.params.postId, req.params.fileId)))

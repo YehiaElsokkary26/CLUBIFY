@@ -3,9 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:host": "VITE_API_URL=/api npm run build",
+    "start": "NODE_ENV=production npm --prefix server start",
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "npm --prefix server run dev",

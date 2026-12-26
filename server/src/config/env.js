@@ -14,6 +14,11 @@ if (missing.length && process.env.NODE_ENV !== 'test') {
 }
 
 if (process.env.NODE_ENV === 'production') {
+  // Emailed links point here
+  if (!process.env.CLIENT_URL) {
+    console.error('CLIENT_URL must be set to the app’s public address in production.')
+    process.exit(1)
+  }
   for (const k of ['JWT_SECRET', 'JWT_REFRESH_SECRET']) {
     if ((process.env[k] || '').length < 32) {
       console.error(`${k} must be at least 32 characters in production.`)
@@ -22,7 +27,15 @@ if (process.env.NODE_ENV === 'production') {
   }
 }
 
+// Proxies in front of the server: hosts have at least one
+const TRUST_PROXY = Number(process.env.TRUST_PROXY ?? (process.env.NODE_ENV === 'production' ? 1 : 0))
+if (!Number.isInteger(TRUST_PROXY) || TRUST_PROXY < 0) {
+  console.error('TRUST_PROXY must be a number, such as 1.')
+  process.exit(1)
+}
+
 module.exports = {
+  TRUST_PROXY,
   PORT: process.env.PORT || 5000,
   NODE_ENV: process.env.NODE_ENV || 'development',
   // One origin, or several separated by commas

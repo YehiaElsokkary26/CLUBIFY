@@ -4,11 +4,11 @@ const { sendSuccess, sendError } = require('../utils/response')
 const { NODE_ENV } = require('../config/env')
 const supabase = require('../config/supabase')
 
-// In production the app and API usually live on different sites, which needs
-// SameSite=None; Secure for the refresh cookie to be sent.
+// The server serves the app too, so the refresh cookie never needs to travel
+// from another site. (Locally, two ports of localhost count as one site.)
 const COOKIE_OPTS = {
   httpOnly: true,
-  sameSite: NODE_ENV === 'production' ? 'none' : 'lax',
+  sameSite: 'lax',
   secure: NODE_ENV === 'production',
   path: '/api/auth',
   maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -22,26 +22,26 @@ function setRefreshCookie(res, user, role, tokenVersion) {
 
 // No session until the email is confirmed; the client shows "check your inbox".
 async function register(req, res) {
-  const result = await authService.register(req.body)
+  const result = await authService.register(req.body, req.ip)
   return sendSuccess(res, result, 202)
 }
 
 async function resendVerification(req, res) {
-  return sendSuccess(res, await authService.resendVerification(req.body))
+  return sendSuccess(res, await authService.resendVerification(req.body, req.ip))
 }
 
 async function forgotPassword(req, res) {
-  return sendSuccess(res, authService.forgotPassword(req.body))
+  return sendSuccess(res, authService.forgotPassword(req.body, req.ip))
 }
 
 async function resetPassword(req, res) {
-  const result = await authService.resetPassword(req.body)
+  const result = await authService.resetPassword(req.body, req.ip)
   res.clearCookie('refreshToken', { ...COOKIE_OPTS, maxAge: undefined })
   return sendSuccess(res, result)
 }
 
 async function login(req, res) {
-  const { session, role, tokenVersion } = await authService.login(req.body)
+  const { session, role, tokenVersion } = await authService.login(req.body, req.ip)
   setRefreshCookie(res, session.user, role, tokenVersion)
   return sendSuccess(res, session)
 }
@@ -93,7 +93,7 @@ async function updateMe(req, res) {
 }
 
 async function deleteMe(req, res) {
-  const result = await authService.deleteAccount(req.user.id, req.body.password)
+  const result = await authService.deleteAccount(req.user.id, req.body.password, req.ip)
   res.clearCookie('refreshToken', { ...COOKIE_OPTS, maxAge: undefined })
   return sendSuccess(res, result)
 }
