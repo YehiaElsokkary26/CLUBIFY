@@ -15,7 +15,7 @@ const DETAILS: { key: Exclude<keyof UsheringEvent, 'id' | 'title'>; label: strin
 
 export function Ushering() {
   return (
-    <div className="phone-scroll h-[844px] pb-28 bg-background">
+    <div className="phone-scroll h-[var(--screen-h)] pb-28 bg-background">
       <TopBar title="Ushering" showBack />
       <div className="px-4 space-y-3">
         <p className="px-1 text-sm font-body text-ink-muted">The two main ushering events at GUC.</p>

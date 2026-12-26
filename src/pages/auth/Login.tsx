@@ -6,7 +6,6 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { cn, isGucEmail } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
-import { BACKEND_ENABLED } from '../../lib/backend'
 import { ApiError } from '../../lib/api'
 
 export function Login() {
@@ -45,7 +44,6 @@ export function Login() {
       setError(err instanceof Error ? err.message : 'Could not send the email. Please try again.')
     }
   }
-  const demoEmail = mode === 'student' ? 'youssef.mahmoud@guc.edu.eg' : 'sara.ahmed@guc.edu.eg'
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -82,7 +80,7 @@ export function Login() {
 
   return (
     <div
-      className="min-h-[844px] flex flex-col"
+      className="min-h-[var(--screen-h)] flex flex-col"
       style={{ background: 'var(--background)' }}
     >
       <div className="h-1 w-full bg-brand" />
@@ -120,43 +118,6 @@ export function Login() {
           ))}
         </div>
       </div>
-
-      {/* Demo credentials card */}
-      <motion.div
-        key={`demo-${mode}`}
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="px-6 mb-2"
-      >
-        <div className={cn('rounded-2xl px-4 py-3 border border-dashed', isDark ? 'bg-surface border-brand-text/40' : 'bg-brand-tint/40 border-brand/30')}>
-          <div className="flex items-center justify-between mb-1.5">
-            <span className={cn('text-[10px] font-bold uppercase tracking-wider font-display', 'text-brand-text')}>
-              {BACKEND_ENABLED ? 'Demo Account (local)' : 'Demo Mode'}
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setEmail(demoEmail)
-                // Offline demo mode takes any password; with the API you type yours
-                if (!BACKEND_ENABLED) setPassword('demo')
-              }}
-              className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border active:scale-95 transition-transform font-body', 'text-brand-text border-brand-text/40')}
-            >
-              Autofill
-            </button>
-          </div>
-          <div className="space-y-0.5">
-            <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-              <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Email: </span>
-              {demoEmail}
-            </p>
-            <p className={cn('text-xs font-body', isDark ? 'text-ink-muted' : 'text-ink-muted')}>
-              <span className={cn('font-semibold', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Password: </span>
-              {BACKEND_ENABLED ? 'the DEMO_PASSWORD you chose locally' : 'any password works offline'}
-            </p>
-          </div>
-        </div>
-      </motion.div>
 
       {/* Form */}
       <motion.div

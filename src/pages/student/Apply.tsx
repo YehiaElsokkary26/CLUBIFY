@@ -42,7 +42,7 @@ export function Apply() {
 
   if (!club) {
     return (
-      <div className="min-h-[844px] flex items-center justify-center" style={{ background: 'var(--background)' }}>
+      <div className="min-h-[var(--screen-h)] flex items-center justify-center" style={{ background: 'var(--background)' }}>
         <p className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Club not found</p>
       </div>
     )
@@ -106,7 +106,7 @@ export function Apply() {
 
   if (success) {
     return (
-      <div className="min-h-[844px] flex flex-col items-center justify-center relative px-6"
+      <div className="min-h-[var(--screen-h)] flex flex-col items-center justify-center relative px-6"
         style={{ background: 'var(--background)' }}>
         <Confetti />
         <motion.div
@@ -151,7 +151,7 @@ export function Apply() {
   const existing = user ? getApplication(user.id, club.id) : undefined
   if (existing) {
     return (
-      <div className="min-h-[844px] flex flex-col items-center justify-center px-6 text-center" style={{ background: 'var(--background)' }}>
+      <div className="min-h-[var(--screen-h)] flex flex-col items-center justify-center px-6 text-center" style={{ background: 'var(--background)' }}>
         <h2 className="text-xl font-black font-display tracking-wide mb-2 text-ink">You've already applied to {club.name}</h2>
         <span className={cn('px-3 py-1 rounded-full text-xs font-bold font-body', APPLICATION_STATUS[existing.status].className)}>
           {APPLICATION_STATUS[existing.status].label}
@@ -166,7 +166,7 @@ export function Apply() {
   return (
     // No taller than what is visible (42px is the frame above the page), so the
     // button stays on screen and the step content scrolls instead
-    <div className="h-[min(844px,calc(100dvh-42px))] flex flex-col" style={{ background: 'var(--background)' }}>
+    <div className="h-[var(--flow-h)] flex flex-col" style={{ background: 'var(--background)' }}>
       {/* Header */}
       <div className={cn('pt-12 pb-4 px-5', isDark ? 'bg-background' : 'bg-background')}>
         <button onClick={() => navigate(-1)} className={cn('w-9 h-9 rounded-full flex items-center justify-center mb-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>

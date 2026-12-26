@@ -95,8 +95,8 @@ export function Home() {
     : []
 
   return (
-    <div className="relative h-[844px]">
-      <div ref={scrollRef} className="phone-scroll h-[844px] pb-28 bg-background">
+    <div className="relative h-[var(--screen-h)]">
+      <div ref={scrollRef} className="phone-scroll h-[var(--screen-h)] pb-28 bg-background">
         {/* Top bar */}
         <header className="sticky top-0 z-20 px-5 pt-12 pb-2 bg-background">
           <div className="flex items-center justify-between">

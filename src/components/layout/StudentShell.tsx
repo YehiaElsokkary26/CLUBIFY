@@ -7,7 +7,7 @@ export function StudentShell() {
 
   return (
     <div
-      className="relative flex flex-col h-full min-h-[844px]"
+      className="relative flex flex-col h-full min-h-[var(--screen-h)]"
       style={{ background: 'var(--background)' }}
     >
       <div className="flex-1 overflow-hidden">

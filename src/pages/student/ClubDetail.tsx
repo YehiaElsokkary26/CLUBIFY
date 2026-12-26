@@ -68,7 +68,7 @@ export function ClubDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[844px] flex items-center justify-center" style={{ background: 'var(--background)' }}>
+      <div className="min-h-[var(--screen-h)] flex items-center justify-center" style={{ background: 'var(--background)' }}>
         <div className="w-8 h-8 rounded-full border-2 border-brand border-t-transparent animate-spin" />
       </div>
     )
@@ -76,14 +76,14 @@ export function ClubDetail() {
 
   if (!club) {
     return (
-      <div className="min-h-[844px] flex items-center justify-center" style={{ background: 'var(--background)' }}>
+      <div className="min-h-[var(--screen-h)] flex items-center justify-center" style={{ background: 'var(--background)' }}>
         <p className={cn('font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Club not found</p>
       </div>
     )
   }
 
   return (
-    <div className="phone-scroll h-[844px] pb-24" style={{ background: 'var(--background)' }}>
+    <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       {/* Cover */}
       <div className="relative h-64 overflow-hidden">
         <div className={`w-full h-full bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>

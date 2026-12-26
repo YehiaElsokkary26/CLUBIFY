@@ -77,7 +77,7 @@ export function Onboarding() {
   const recommended = getRecommendedClubs()
 
   return (
-    <div className="min-h-[844px] flex flex-col" style={{ background: 'var(--background)' }}>
+    <div className="min-h-[var(--screen-h)] flex flex-col" style={{ background: 'var(--background)' }}>
       {!showResults ? (
         <>
           {/* Header */}
