@@ -3,6 +3,16 @@ const { toPost } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
 const { notifyClubAudience } = require('./notifications.service')
 const { removeAllFiles } = require('./postFiles.service')
+const { removePicture } = require('./pictures.service')
+
+/** Deletes a post's uploaded photo, unless another post still shows it. */
+async function removeUnusedPhoto(clubId, url) {
+  if (!url) return
+  const { count, error } = await supabase
+    .from('announcements').select('id', { count: 'exact', head: true }).eq('image_url', url)
+  // Only this club's post photos are ever deleted, whatever the link says
+  if (!error && count === 0) await removePicture(`clubs/${clubId}/posts`, url)
+}
 
 // ── Club posts (stored in the announcements table) ────────────────────────
 async function listPosts() {
@@ -50,23 +60,30 @@ async function addPost(clubId, body, user) {
 }
 
 async function updatePost(clubId, postId, body) {
+  const row = postRow(body)
+  const before = row.image_url === undefined
+    ? null
+    : (await supabase.from('announcements').select('image_url').eq('id', postId).eq('club_id', clubId).maybeSingle()).data
   const { data, error } = await supabase
     .from('announcements')
-    .update({ ...postRow(body), updated_at: new Date().toISOString() })
+    .update({ ...row, updated_at: new Date().toISOString() })
     .eq('id', postId)
     .eq('club_id', clubId)
     .select()
     .maybeSingle()
   if (error) throw dbError(error)
   if (!data) throw httpError(404, 'Post not found')
+  if (before && before.image_url !== data.image_url) await removeUnusedPhoto(clubId, before.image_url)
   return toPost(data)
 }
 
 async function deletePost(clubId, postId) {
   // Stored under the club's folder, so another club's files can't be touched
   await removeAllFiles(clubId, postId)
-  const { error } = await supabase.from('announcements').delete().eq('id', postId).eq('club_id', clubId)
+  const { data, error } = await supabase
+    .from('announcements').delete().eq('id', postId).eq('club_id', clubId).select('image_url').maybeSingle()
   if (error) throw dbError(error)
+  await removeUnusedPhoto(clubId, data?.image_url)
   return { deleted: true }
 }
 

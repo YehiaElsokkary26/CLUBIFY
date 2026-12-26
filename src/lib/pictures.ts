@@ -52,10 +52,21 @@ function toDataUrl(blob: Blob): Promise<string> {
   })
 }
 
+export interface PickedPicture { blob: Blob; preview: string }
+
+/** Shrinks a picked picture now, ready to show and to send later. */
+export async function preparePicture(file: File, maxSide: number): Promise<PickedPicture> {
+  const blob = await shrink(file, maxSide)
+  return { blob, preview: await toDataUrl(blob) }
+}
+
 /** `path` is the upload address, such as `avatar/<user id>`. */
-export async function uploadPicture(path: string, file: File, maxSide: number): Promise<string> {
-  const picture = await shrink(file, maxSide)
-  if (!BACKEND_ENABLED || !getToken()) return toDataUrl(picture)
-  const { url } = await authedRequest<{ url: string }>(`/upload/${path}`, { method: 'POST', body: picture })
+export async function sendPicture(path: string, picture: PickedPicture): Promise<string> {
+  if (!BACKEND_ENABLED || !getToken()) return picture.preview
+  const { url } = await authedRequest<{ url: string }>(`/upload/${path}`, { method: 'POST', body: picture.blob })
   return url
+}
+
+export async function uploadPicture(path: string, file: File, maxSide: number): Promise<string> {
+  return sendPicture(path, await preparePicture(file, maxSide))
 }
