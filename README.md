@@ -77,6 +77,11 @@ How it fits together:
 - New accounts must confirm their email before signing in. Locally no email leaves your
   machine: the confirmation emails land in Mailpit at http://localhost:54324. Open the
   link there, and you're sent back to the sign-in page. Demo accounts are already confirmed.
+- Forgot your password? The sign-in screen emails a link (in Mailpit locally) that opens a
+  page for choosing a new one. The link works once, and changing the password signs the
+  account out everywhere. Supabase limits how many emails it sends per hour; if local links
+  stop arriving after a lot of testing, run `docker restart clubify-supabase-auth-1`. A
+  hosted project must list `<app address>/reset-password` as an allowed redirect URL.
 - Not yet stored in the database: onboarding answers, settings and which notifications
   you have read. These still live in the browser in both modes.
 - Students are notified about their applications. New posts don't notify them yet.

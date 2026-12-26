@@ -14,6 +14,8 @@ import { Login } from './pages/auth/Login'
 import { Signup } from './pages/auth/Signup'
 import { Onboarding } from './pages/auth/Onboarding'
 import { Terms } from './pages/auth/Terms'
+import { ForgotPassword } from './pages/auth/ForgotPassword'
+import { ResetPassword } from './pages/auth/ResetPassword'
 
 // Student pages
 import { Home } from './pages/student/Home'
@@ -63,6 +65,8 @@ function AppRoutes() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/terms" element={<Terms />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Student */}
       <Route path="/student" element={<StudentShell />}>

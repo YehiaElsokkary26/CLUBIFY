@@ -24,6 +24,14 @@ const resendValidator = [
   body('email').trim().notEmpty().withMessage('Email is required').isEmail().withMessage('Must be a valid email'),
 ]
 
+const resetPasswordValidator = [
+  body('token').isString().notEmpty().isLength({ max: 4000 }).withMessage('This link is not valid'),
+  body('password')
+    .isString().withMessage('Password is required')
+    // Supabase can't store more than 72 characters
+    .isLength({ min: 8, max: 72 }).withMessage('Password must be 8 to 72 characters'),
+]
+
 const updateMeValidator = [
   body('name').optional().trim().notEmpty().isLength({ max: 120 }),
   body('nickname').optional({ values: 'null' }).isString().isLength({ max: 60 }),
@@ -34,4 +42,4 @@ const updateMeValidator = [
   body('avatar').optional().isString().isLength({ max: 2000 }),
 ]
 
-module.exports = { registerValidator, loginValidator, resendValidator, updateMeValidator }
+module.exports = { registerValidator, loginValidator, resendValidator, resetPasswordValidator, updateMeValidator }
