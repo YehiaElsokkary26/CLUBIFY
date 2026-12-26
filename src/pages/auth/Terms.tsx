@@ -31,23 +31,19 @@ const SECTIONS = [
     body: 'We collect minimal data necessary to provide our services — including your name, GUC email, and activity within the app. Your data is never sold to third parties. You may request deletion of your account at any time.',
   },
   {
-    title: '6. Club of the Week',
-    body: 'The "Club of the Week" feature is determined algorithmically based on objective performance metrics including member count, event activity, and recruitment engagement. It cannot be manually overridden by any user or admin.',
-  },
-  {
-    title: '7. Content & Announcements',
+    title: '6. Content & Announcements',
     body: 'Club administrators are responsible for the accuracy of announcements and event information posted on Clubify. GUC and Clubify are not liable for errors in club-posted content.',
   },
   {
-    title: '8. Notifications',
+    title: '7. Notifications',
     body: 'You may opt out of notifications at any time via Settings. Disabling notifications will not affect your club memberships or application statuses.',
   },
   {
-    title: '9. Changes to Terms',
+    title: '8. Changes to Terms',
     body: 'We reserve the right to update these Terms at any time. Continued use of Clubify after changes constitutes acceptance of the updated terms. We will notify users of significant changes.',
   },
   {
-    title: '10. Contact',
+    title: '9. Contact',
     body: 'For questions or concerns regarding these Terms, please contact us at clubify@guc.edu.eg.',
   },
 ]
@@ -98,7 +94,7 @@ export function Terms({ onAccept, showAcceptButton = false }: TermsProps) {
           </div>
           <div>
             <h2 className="text-white font-black text-base">Clubify User Agreement</h2>
-            <p className="text-white/70 text-xs mt-0.5">Last updated: May 2026 · GUC Community Platform</p>
+            <p className="text-white/70 text-xs mt-0.5">Last updated: December 2026 · GUC Community Platform</p>
           </div>
         </motion.div>
 
