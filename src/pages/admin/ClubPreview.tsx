@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/shared/Toast'
 import { StatusBadge } from '../../components/shared/StatusBadge'
 import { getClub, updateClub } from '../../lib/db'
+import { PICTURE_SIZE, uploadPicture } from '../../lib/pictures'
 import { cn } from '../../lib/utils'
 import type { SocialLinks, ClubCategory } from '../../data/types'
 
@@ -85,11 +86,24 @@ export function AdminClub() {
   const [socialLinks, setSocialLinks] = useState<SocialLinks>(loaded.socialLinks)
   const [newTag, setNewTag] = useState('')
 
-  const handleImageFile = (file: File | null | undefined, target: 'logo' | 'coverImage') => {
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => setProfile((p) => ({ ...p, [target]: reader.result as string }))
-    reader.readAsDataURL(file)
+  // Pictures still on their way up; Save waits for them
+  const [uploading, setUploading] = useState(0)
+
+  const handleImageFile = async (input: HTMLInputElement, target: 'logo' | 'coverImage') => {
+    const file = input.files?.[0]
+    input.value = '' // so the same file can be picked again
+    if (!file || !adminClub) return
+    setUploading((n) => n + 1)
+    try {
+      const url = target === 'logo'
+        ? await uploadPicture(`club-logo/${adminClub.id}`, file, PICTURE_SIZE.logo)
+        : await uploadPicture(`club-cover/${adminClub.id}`, file, PICTURE_SIZE.cover)
+      setProfile((p) => ({ ...p, [target]: url }))
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Couldn’t upload that picture.', 'error')
+    } finally {
+      setUploading((n) => n - 1)
+    }
   }
 
   const update = <K extends keyof ClubProfileEdit>(key: K, value: ClubProfileEdit[K]) => {
@@ -259,19 +273,20 @@ export function AdminClub() {
                 <p className={cn('text-xs font-bold font-body', isDark ? 'text-white' : 'text-ink')}>Logo</p>
                 <p className={cn('text-[10px] font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Tap to change</p>
               </div>
-              <input ref={logoRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageFile(e.target.files?.[0], 'logo')} />
+              <input ref={logoRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageFile(e.target, 'logo')} />
             </div>
 
             <div>
               <button onClick={() => coverRef.current?.click()} className="relative w-full h-32 rounded-2xl overflow-hidden group">
                 {profile.coverImage && <img src={profile.coverImage} alt="cover" className="w-full h-full object-cover" />}
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                {/* Always shown while there is no cover: phones have no hover */}
+                <div className={cn('absolute inset-0 bg-black/30 flex items-center justify-center group-hover:opacity-100 transition-opacity', profile.coverImage && 'opacity-0')}>
                   <div className="flex items-center gap-2 text-white text-sm font-bold font-body">
-                    <Camera size={16} /> Change cover
+                    <Camera size={16} /> {profile.coverImage ? 'Change cover' : 'Add a cover picture'}
                   </div>
                 </div>
               </button>
-              <input ref={coverRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageFile(e.target.files?.[0], 'coverImage')} />
+              <input ref={coverRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageFile(e.target, 'coverImage')} />
             </div>
           </div>
 
@@ -383,9 +398,10 @@ export function AdminClub() {
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={saveAll}
-            className="w-full py-4 rounded-2xl bg-brand text-white font-bold font-body text-sm flex items-center justify-center gap-2 shadow-lg"
+            disabled={uploading > 0}
+            className="w-full py-4 rounded-2xl bg-brand text-white font-bold font-body text-sm flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
           >
-            <Save size={16} /> Save Club Profile
+            <Save size={16} /> {uploading > 0 ? 'Uploading picture…' : 'Save Club Profile'}
           </motion.button>
         </motion.div>
       )}

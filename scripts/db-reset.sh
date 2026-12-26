@@ -16,6 +16,16 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 
+# roles.sql only runs for a new database, so set this here for older ones
+$COMPOSE exec -T db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -qc \
+  "ALTER USER supabase_storage_admin WITH PASSWORD 'postgres'"
+
+echo "Waiting for Storage to create its tables..."
+for _ in $(seq 1 60); do
+  if $PSQL -tAc "select 1 from information_schema.columns where table_schema='storage' and table_name='buckets' and column_name='allowed_mime_types'" 2>/dev/null | grep -q 1; then break; fi
+  sleep 1
+done
+
 echo "Waiting for Auth to create its tables..."
 for _ in $(seq 1 60); do
   if $PSQL -tAc "select to_regclass('auth.identities') is not null" 2>/dev/null | grep -q t; then break; fi
@@ -41,6 +51,9 @@ done
 
 echo "Loading supabase/seed.sql"
 { echo "SET client_min_messages = warning;"; cat supabase/seed.sql; } | $PSQL -f -
+
+# Pick up gateway settings added since the gateway was started
+$COMPOSE exec -T gateway nginx -s reload >/dev/null 2>&1 || true
 
 # Tell the REST API to reload the schema
 $PSQL -c "NOTIFY pgrst, 'reload schema';"

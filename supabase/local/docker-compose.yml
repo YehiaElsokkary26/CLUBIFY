@@ -1,9 +1,10 @@
 # Local Supabase for CLUBIFY development: Postgres, Auth (GoTrue), the REST API
-# (PostgREST) and a small gateway that serves them on one URL, the way a hosted
-# Supabase project does:
+# (PostgREST), file Storage and a small gateway that serves them on one URL, the
+# way a hosted Supabase project does:
 #
 #   http://localhost:54321/auth/v1  -> Auth
 #   http://localhost:54321/rest/v1  -> REST API
+#   http://localhost:54321/storage/v1 -> Storage (uploaded pictures)
 #   postgres://postgres:postgres@localhost:54322/postgres
 #
 # Start:  npm run db:up      (from the repo root)
@@ -103,10 +104,30 @@ services:
       PGRST_JWT_SECRET: *jwt_secret
       PGRST_DB_USE_LEGACY_GUCS: "false"
 
+  storage:
+    # Uploaded pictures (club logos, covers, profile photos), kept in a volume
+    image: supabase/storage-api:v1.101.4
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://supabase_storage_admin:postgres@db:5432/postgres
+      AUTH_JWT_SECRET: *jwt_secret
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      FILE_SIZE_LIMIT: 2097152
+      TENANT_ID: stub
+      REGION: local
+      GLOBAL_S3_BUCKET: stub
+      ENABLE_IMAGE_TRANSFORMATION: "false"
+    volumes:
+      - clubify-storage:/var/lib/storage
+
   gateway:
     image: nginx:1.27-alpine
     restart: unless-stopped
-    depends_on: [auth, rest]
+    depends_on: [auth, rest, storage]
     ports:
       - "54321:8000"
     volumes:
@@ -114,3 +135,4 @@ services:
 
 volumes:
   clubify-db:
+  clubify-storage:

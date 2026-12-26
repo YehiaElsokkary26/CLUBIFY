@@ -29,11 +29,12 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
       credentials: 'include',
       ...rest,
       headers: {
-        'Content-Type': 'application/json',
+        // A file (an uploaded picture) is sent as it is; everything else as JSON
+        'Content-Type': body instanceof Blob ? body.type : 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body instanceof Blob ? body : body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch {
     throw new ApiError('Could not reach the server. Please try again.', 0)

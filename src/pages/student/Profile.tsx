@@ -11,6 +11,7 @@ import { dayLabel } from '../../components/discover/cardHelpers'
 import { daysUntil } from '../../lib/discover'
 import { getUpcomingEvents } from '../../data/events'
 import { MyApplications } from '../../components/student/MyApplications'
+import { PICTURE_SIZE, uploadPicture } from '../../lib/pictures'
 
 function clubEmoji(category: string): string {
   const map: Record<string, string> = {
@@ -96,15 +97,15 @@ export function Profile() {
     toast('Info updated!', 'success')
   }
 
-  const handlePhotoFile = (file: File | null | undefined) => {
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      updateUser({ avatar: reader.result as string })
-      toast('Photo updated!', 'success')
-    }
-    reader.readAsDataURL(file)
+  const handlePhotoFile = async (file: File | null | undefined) => {
+    if (!file || !user) return
     setShowPhotoMenu(false)
+    try {
+      updateUser({ avatar: await uploadPicture(`avatar/${user.id}`, file, PICTURE_SIZE.avatar) })
+      toast('Photo updated!', 'success')
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Couldn’t upload that photo.', 'error')
+    }
   }
 
   const removePhoto = () => {
@@ -329,7 +330,7 @@ export function Profile() {
           type="file"
           accept="image/*"
           className="hidden"
-          onChange={(e) => handlePhotoFile(e.target.files?.[0])}
+          onChange={(e) => { void handlePhotoFile(e.target.files?.[0]); e.target.value = '' }}
         />
         <input
           ref={cameraInputRef}
@@ -337,7 +338,7 @@ export function Profile() {
           accept="image/*"
           capture="user"
           className="hidden"
-          onChange={(e) => handlePhotoFile(e.target.files?.[0])}
+          onChange={(e) => { void handlePhotoFile(e.target.files?.[0]); e.target.value = '' }}
         />
 
         {/* Terms & Conditions */}

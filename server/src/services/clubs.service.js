@@ -2,6 +2,7 @@ const { notifyClubAudience } = require('./notifications.service')
 const supabase = require('../config/supabase')
 const { toClub, toEvent, toSlot, fromClubUpdates, fromEventUpdates } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
+const { removePicture } = require('./pictures.service')
 
 function groupBy(rows, key) {
   const map = new Map()
@@ -47,9 +48,17 @@ async function updateClub(id, body) {
   const row = fromClubUpdates(body)
   if (!Object.keys(row).length) throw httpError(400, 'Nothing to update')
   row.updated_at = new Date().toISOString()
-  const { data, error } = await supabase.from('clubs').update(row).eq('id', id).select('id').maybeSingle()
+  // Remember the pictures being replaced, so their files can be deleted
+  const changesPictures = row.logo !== undefined || row.cover_image !== undefined
+  const before = changesPictures
+    ? (await supabase.from('clubs').select('logo, cover_image').eq('id', id).maybeSingle()).data
+    : null
+  const { data, error } = await supabase.from('clubs').update(row).eq('id', id).select('logo, cover_image').maybeSingle()
   if (error) throw dbError(error)
   if (!data) throw httpError(404, 'Club not found')
+  for (const old of before ? [before.logo, before.cover_image] : []) {
+    if (old !== data.logo && old !== data.cover_image) await removePicture(`clubs/${id}`, old)
+  }
   return getClub(id)
 }
 
