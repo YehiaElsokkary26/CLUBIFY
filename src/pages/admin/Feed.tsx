@@ -8,6 +8,7 @@ import { useToast } from '../../components/shared/Toast'
 import { pushNotification } from '../../hooks/useNotifications'
 import { BACKEND_ENABLED } from '../../lib/backend'
 import { savePostFiles } from '../../lib/postFiles'
+import { PICTURE_SIZE, preparePicture, sendPicture, type PickedPicture } from '../../lib/pictures'
 import { cn } from '../../lib/utils'
 import { addPost, getClub, getPosts, newId, removePost, updatePost } from '../../lib/db'
 import { DiscoverCard } from '../../components/discover/DiscoverCard'
@@ -32,7 +33,13 @@ export function AdminFeed() {
   const [editId, setEditId] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
+  // The post's photo: the link it already has, or one just picked and not yet sent
   const [imageUrl, setImageUrl] = useState('')
+  const [photo, setPhoto] = useState<PickedPicture | null>(null)
+  const [preparing, setPreparing] = useState(false)
+  const photoRef = useRef<HTMLInputElement>(null)
+  const latestPick = useRef(0)
+  const shownPhoto = photo?.preview || imageUrl
   const [audience, setAudience] = useState<'All' | 'Members'>('All')
   const [attachments, setAttachments] = useState<PostAttachment[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
@@ -40,7 +47,29 @@ export function AdminFeed() {
   const picked = useRef(new Map<string, File>())
   const [saving, setSaving] = useState(false)
 
+  // Also forgets a photo that is still being prepared
+  const clearPickedPhoto = () => {
+    latestPick.current += 1
+    setPhoto(null); setPreparing(false)
+  }
+
+  const handlePhoto = async (input: HTMLInputElement) => {
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    const pick = ++latestPick.current
+    setPreparing(true)
+    try {
+      const picked = await preparePicture(file, PICTURE_SIZE.cover)
+      if (pick === latestPick.current) setPhoto(picked)
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Couldn’t read that picture.', 'error')
+    }
+    if (pick === latestPick.current) setPreparing(false)
+  }
+
   const resetForm = () => {
+    clearPickedPhoto()
     setTitle(''); setBody(''); setImageUrl(''); setAudience('All')
     setAttachments([]); setEditId(null); setShowForm(false)
     picked.current.clear()
@@ -103,10 +132,23 @@ export function AdminFeed() {
     const files = listed.length ? listed : undefined
     const postId = editId ?? newId()
 
+    let cover = imageUrl
+    if (photo) {
+      setSaving(true)
+      try {
+        cover = await sendPicture(`post-cover/${clubId}`, photo)
+      } catch (err) {
+        // Nothing is saved yet, so the form stays open to try again
+        setSaving(false)
+        toast(`Couldn’t upload the photo: ${err instanceof Error ? err.message : 'please try again'}`, 'error')
+        return
+      }
+    }
+
     if (editId) {
       updatePost(editId, {
         title, body,
-        imageUrl: imageUrl || '',
+        imageUrl: cover,
         attachments: files,
         targetAudience: audience,
       })
@@ -114,7 +156,7 @@ export function AdminFeed() {
       const newPost: Announcement = {
         id: postId,
         title, body,
-        imageUrl: imageUrl || undefined,
+        imageUrl: cover || undefined,
         attachments: files,
         targetAudience: audience,
         clubId,
@@ -133,8 +175,8 @@ export function AdminFeed() {
     if (BACKEND_ENABLED && (added.length || removed.length)) {
       setSaving(true)
       problem = await savePostFiles(clubId, postId, added, removed)
-      setSaving(false)
     }
+    setSaving(false)
     if (problem) toast(problem, 'error')
     else toast(editId ? 'Post updated!' : 'Post published!', 'success')
     refresh()
@@ -142,6 +184,7 @@ export function AdminFeed() {
   }
 
   const handleEdit = (post: Announcement) => {
+    clearPickedPhoto()
     setTitle(post.title); setBody(post.body)
     setImageUrl(post.imageUrl || '')
     setAudience(post.targetAudience)
@@ -197,7 +240,7 @@ export function AdminFeed() {
               <h3 className={cn('text-base font-black font-display tracking-wide', isDark ? 'text-white' : 'text-ink')}>
                 {editId ? 'Edit Post' : 'New Post'}
               </h3>
-              <button onClick={resetForm} className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-surface-2' : 'bg-surface-2')}>
+              <button onClick={resetForm} disabled={saving} aria-label="Close" className={cn('w-8 h-8 rounded-full flex items-center justify-center', isDark ? 'bg-surface-2' : 'bg-surface-2')}>
                 <X size={14} className={isDark ? 'text-ink-muted' : 'text-ink-muted'} />
               </button>
             </div>
@@ -241,22 +284,30 @@ export function AdminFeed() {
                 />
               </div>
 
-              {/* COVER IMAGE URL (optional) */}
+              {/* COVER PHOTO (optional) */}
               <div>
                 <label className={cn('type-label mb-1.5 flex items-center gap-1.5', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
-                  <ImageIcon size={11} /> Cover image URL <span className="font-normal lowercase">(optional)</span>
+                  <ImageIcon size={11} /> Cover photo <span className="font-normal lowercase">(optional)</span>
                 </label>
-                <input
-                  value={imageUrl}
-                  onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://..."
-                  className={cn(
-                    'w-full px-4 py-3 rounded-xl text-sm font-body outline-none border-2',
-                    isDark
-                      ? 'bg-surface-2 border-border-strong text-white placeholder:text-ink-muted focus:border-brand'
-                      : 'bg-[#FFFFFF] border-border text-ink placeholder:text-ink-subtle focus:border-brand'
+                <input ref={photoRef} type="file" accept="image/*" className="hidden" onChange={(e) => handlePhoto(e.target)} />
+                {shownPhoto && <img src={shownPhoto} alt="Cover" className="w-full h-36 object-cover rounded-xl mb-2" />}
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => photoRef.current?.click()}
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-border-strong text-ink-muted text-sm font-semibold font-body"
+                  >
+                    <ImageIcon size={14} />
+                    {preparing ? 'Preparing…' : shownPhoto ? 'Change photo' : 'Choose a photo'}
+                  </button>
+                  {shownPhoto && (
+                    <button
+                      onClick={() => { clearPickedPhoto(); setImageUrl('') }}
+                      className="px-4 rounded-xl bg-red-100 text-red-600 text-sm font-semibold font-body"
+                    >
+                      Remove
+                    </button>
                   )}
-                />
+                </div>
               </div>
 
               {/* ATTACHMENTS */}
@@ -332,7 +383,7 @@ export function AdminFeed() {
               </div>
 
               {/* How the post will look on students' Discover feed */}
-              {club && (title.trim() || imageUrl) && (
+              {club && (title.trim() || shownPhoto) && (
                 <div>
                   <p className={cn('type-label mb-1.5 block', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Preview on Discover</p>
                   <div className="w-1/2">
@@ -343,7 +394,7 @@ export function AdminFeed() {
                       onOpen={() => {}}
                       item={{
                         kind: 'post', id: editId ?? 'preview', club, score: 0,
-                        post: { id: 'preview', title: title || 'Your heading', body, imageUrl: imageUrl || undefined, targetAudience: audience, clubId, createdAt: new Date().toISOString(), author: user?.name || '' },
+                        post: { id: 'preview', title: title || 'Your heading', body, imageUrl: shownPhoto || undefined, targetAudience: audience, clubId, createdAt: new Date().toISOString(), author: user?.name || '' },
                       }}
                     />
                   </div>
@@ -353,11 +404,11 @@ export function AdminFeed() {
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={handleSubmit}
-                disabled={saving}
+                disabled={saving || preparing}
                 className="w-full py-3.5 rounded-2xl bg-brand text-white font-bold font-body text-sm flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <Check size={16} />
-                {saving ? 'Uploading files…' : editId ? 'Update Post' : 'Publish Post'}
+                {saving ? 'Uploading…' : editId ? 'Update Post' : 'Publish Post'}
               </motion.button>
             </div>
           </motion.div>

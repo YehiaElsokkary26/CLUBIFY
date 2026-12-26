@@ -18,12 +18,13 @@ const readFile = express.raw({ type: () => true, limit: '2mb' })
 const upload = (folder) => async (req, res) =>
   sendSuccess(res, { url: await savePicture(folder(req), req.body) }, 201)
 
-const clubRoute = (path) => router.post(
+const clubRoute = (path, subfolder = '') => router.post(
   `/${path}/:clubId`, auth, limiter, param('clubId').isUUID().withMessage('Invalid club id'), validate,
-  requireClubAdmin('clubId'), readFile, upload((req) => `clubs/${req.params.clubId}`)
+  requireClubAdmin('clubId'), readFile, upload((req) => `clubs/${req.params.clubId}${subfolder}`)
 )
 clubRoute('club-logo')
 clubRoute('club-cover')
+clubRoute('post-cover', '/posts')
 
 router.post(
   '/avatar/:userId', auth, limiter, param('userId').isUUID().withMessage('Invalid user id'), validate,
