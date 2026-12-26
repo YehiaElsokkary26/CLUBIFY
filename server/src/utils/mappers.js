@@ -157,8 +157,14 @@ function fromProfileUpdates(body) {
   return row
 }
 
+// A file attached to a post (post_files row). Where it's stored stays on the server.
+function toPostFile(r) {
+  return { id: r.id, name: r.name, type: r.mime_type === 'application/pdf' ? 'pdf' : 'image', mimeType: r.mime_type, size: r.size }
+}
+
 // Club post (announcements row) in the app's Announcement shape
 function toPost(r) {
+  const files = [...(r.post_files || [])].sort((a, b) => a.created_at.localeCompare(b.created_at))
   return {
     id: r.id,
     clubId: r.club_id,
@@ -168,11 +174,12 @@ function toPost(r) {
     targetAudience: r.audience === 'members' ? 'Members' : 'All',
     createdAt: r.created_at,
     author: r.author_name || r.club_name || '',
+    ...(files.length ? { attachments: files.map(toPostFile) } : {}),
   }
 }
 
 module.exports = {
-  toPost,
+  toPost, toPostFile,
   toClub, toCommittee, toEvent, toMember, toSlot, toApplication, toUser,
   fromClubUpdates, fromEventUpdates, fromProfileUpdates, CLUB_WRITABLE,
 }

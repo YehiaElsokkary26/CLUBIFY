@@ -127,7 +127,8 @@ export interface PostAttachment {
   name: string
   type: 'pdf' | 'image'
   mimeType: string
-  dataUrl: string
+  // Only offline, where the file itself is kept in the post
+  dataUrl?: string
   size: number
 }
 

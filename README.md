@@ -82,6 +82,9 @@ How it fits together:
   account out everywhere. Supabase limits how many emails it sends per hour; if local links
   stop arriving after a lot of testing, run `docker restart clubify-supabase-auth-1`. A
   hosted project must list `<app address>/reset-password` as an allowed redirect URL.
+- Club admins can attach up to 5 PDF, PNG or JPG files (8 MB each) to a post. Students
+  open them from the post. A members-only post's files are only for the club's followers
+  and admins. After pulling this, run `npm run db:up` and then `npm run db:reset`.
 - Students can delete their account in Settings after entering their password. It removes
   their profile, photo, follows, applications and saved posts, and frees any interview slot
   they booked. Club admin accounts can't be deleted in the app. Supabase's own sign-in log

@@ -1,4 +1,4 @@
-const { body, param } = require('express-validator')
+const { body, param, query } = require('express-validator')
 
 const CATEGORIES = ['Technology', 'Business', 'Arts', 'Sports', 'Academic', 'Media', 'Community']
 const EVENT_TYPES = ['Workshop', 'Social', 'Competition', 'Meeting', 'Talk']
@@ -63,9 +63,14 @@ const postFields = (required) => [
 const addPostValidator = [clubId, body('id').optional().isUUID(), ...postFields(true)]
 const updatePostValidator = [clubId, param('postId').isUUID(), ...postFields(false)]
 const postIdValidator = [clubId, param('postId').isUUID()]
+const addFileValidator = [
+  ...postIdValidator,
+  query('name').isString().isLength({ min: 1, max: 200 }).withMessage('The file needs a name of at most 200 characters'),
+]
+const fileIdValidator = [...postIdValidator, param('fileId').isUUID()]
 
 module.exports = {
-  addPostValidator, updatePostValidator, postIdValidator,
+  addPostValidator, updatePostValidator, postIdValidator, addFileValidator, fileIdValidator,
   clubId, updateClubValidator, recruitingValidator,
   addEventValidator, updateEventValidator, eventIdValidator,
   addSlotValidator, slotIdValidator,

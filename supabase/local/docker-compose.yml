@@ -116,7 +116,8 @@ services:
       AUTH_JWT_SECRET: *jwt_secret
       STORAGE_BACKEND: file
       FILE_STORAGE_BACKEND_PATH: /var/lib/storage
-      FILE_SIZE_LIMIT: 2097152
+      # The largest any bucket allows (post files); pictures stay at 2 MB
+      FILE_SIZE_LIMIT: 8388608
       TENANT_ID: stub
       REGION: local
       GLOBAL_S3_BUCKET: stub

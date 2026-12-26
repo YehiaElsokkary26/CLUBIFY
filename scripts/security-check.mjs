@@ -248,6 +248,38 @@ await check('pictures: signed-out user lists the files', async () => {
   return (data || []).length > 0
 })
 
+// Files on posts: private, and reached only through links the server hands out
+const fileBytes = Buffer.from('%PDF-1.4 security check')
+const { data: filePost } = await admin.from('announcements')
+  .insert({ club_id: ieee.id, title: 'Security check', body: 'files', audience: 'members' }).select('id').single()
+const filePath = `${ieee.id}/${filePost.id}/check.pdf`
+await admin.storage.from('post-files').upload(filePath, fileBytes, { contentType: 'application/pdf', upsert: true })
+await admin.from('post_files').insert({ post_id: filePost.id, name: 'check.pdf', mime_type: 'application/pdf', size: fileBytes.length, path: filePath })
+
+await check('post files: signed-out user downloads one', async () => {
+  const { data } = await anon.storage.from('post-files').download(filePath)
+  return !!data
+})
+
+await check('post files: student downloads one straight from storage', async () => {
+  const { data } = await student.client.storage.from('post-files').download(filePath)
+  return !!data
+})
+
+await check('post files: student reads the list of files', async () => {
+  const { data } = await student.client.from('post_files').select('path')
+  return (data || []).length > 0
+})
+
+await check('post files: club admin points a record at any stored file', async () => {
+  const { error } = await ieeeAdmin.client.from('post_files')
+    .insert({ post_id: filePost.id, name: 'x', mime_type: 'application/pdf', size: 1, path: `${mun.id}/x.pdf` })
+  return !error
+})
+
+await admin.storage.from('post-files').remove([filePath])
+await admin.from('announcements').delete().eq('id', filePost.id)
+
 // Normal use that the fixes must not break. These print WORKS (good).
 const normal = []
 async function works(name, action) {

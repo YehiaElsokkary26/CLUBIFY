@@ -2,10 +2,12 @@ const supabase = require('../config/supabase')
 const { toPost } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
 const { notifyClubAudience } = require('./notifications.service')
+const { removeAllFiles } = require('./postFiles.service')
 
 // ── Club posts (stored in the announcements table) ────────────────────────
 async function listPosts() {
-  const { data, error } = await supabase.from('announcements').select('*').order('created_at', { ascending: false })
+  const { data, error } = await supabase
+    .from('announcements').select('*, post_files(*)').order('created_at', { ascending: false })
   if (error) throw dbError(error)
   return data.map(toPost)
 }
@@ -61,6 +63,8 @@ async function updatePost(clubId, postId, body) {
 }
 
 async function deletePost(clubId, postId) {
+  // Stored under the club's folder, so another club's files can't be touched
+  await removeAllFiles(clubId, postId)
   const { error } = await supabase.from('announcements').delete().eq('id', postId).eq('club_id', clubId)
   if (error) throw dbError(error)
   return { deleted: true }

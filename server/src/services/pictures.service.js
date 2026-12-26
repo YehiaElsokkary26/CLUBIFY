@@ -4,6 +4,7 @@
 const { randomUUID } = require('crypto')
 const supabase = require('../config/supabase')
 const { httpError } = require('../utils/httpError')
+const { emptyFolder } = require('../utils/storage')
 
 const BUCKET = 'pictures'
 
@@ -39,17 +40,7 @@ async function removePicture(folder, url) {
   if (error) console.error('[pictures] could not delete an old picture:', error.message)
 }
 
-/** Deletes every picture in `folder`. Throws if any can't be removed. */
-async function removeAllPictures(folder) {
-  const bucket = supabase.storage.from(BUCKET)
-  for (;;) {
-    const { data, error } = await bucket.list(folder, { limit: 100 })
-    if (error) throw httpError(502, `Could not delete the pictures: ${error.message}`)
-    if (!data.length) return
-    const { data: removed, error: removeErr } = await bucket.remove(data.map((f) => `${folder}/${f.name}`))
-    // Removing nothing would loop for ever
-    if (removeErr || !removed.length) throw httpError(502, 'Could not delete the pictures')
-  }
-}
+/** Deletes every picture in `folder`. */
+const removeAllPictures = (folder) => emptyFolder(BUCKET, folder)
 
 module.exports = { savePicture, removePicture, removeAllPictures }
