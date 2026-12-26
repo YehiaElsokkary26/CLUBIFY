@@ -47,7 +47,7 @@ function Section({ id, title, expanded, onExpand, children }: {
   )
 }
 
-function Field({ label, value, onChange, textarea }: { label: string; value: string; onChange: (v: string) => void; textarea?: boolean }) {
+function Field({ label, value, onChange, textarea, type = 'text' }: { label: string; value: string; onChange: (v: string) => void; textarea?: boolean; type?: string }) {
   const { isDark } = useTheme()
   return (
     <div>
@@ -61,6 +61,7 @@ function Field({ label, value, onChange, textarea }: { label: string; value: str
         />
       ) : (
         <input
+          type={type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className={cn('w-full px-3 py-2.5 rounded-xl text-sm font-body outline-none border', isDark ? 'bg-surface-2 border-border-strong text-white' : 'bg-[#FFFFFF] border-border text-ink')}
@@ -153,6 +154,8 @@ export function AdminManage() {
                   <Field
                     key={f}
                     label={f.charAt(0).toUpperCase() + f.slice(1)}
+                    // The server only takes a real date, so offer a date picker
+                    type={f === 'date' ? 'date' : 'text'}
                     value={(newEvent as Record<string, string>)[f] || ''}
                     onChange={(v) => setNewEvent((e) => ({ ...e, [f]: v }))}
                   />
@@ -170,7 +173,7 @@ export function AdminManage() {
                 </div>
                 <button
                   onClick={() => {
-                    if (!newEvent.title || !newEvent.date) { toast('Title and date required', 'error'); return }
+                    if (!newEvent.title?.trim() || !newEvent.date) { toast('Title and date required', 'error'); return }
                     const ev: ClubEvent = { id: newId(), clubId: adminClub?.id ?? '', title: newEvent.title!, date: newEvent.date!, time: newEvent.time || '', location: newEvent.location || '', description: '', type: newEvent.type || 'Workshop' }
                     addEvent(ev)
                     setEvents((prev) => [...prev, ev])
