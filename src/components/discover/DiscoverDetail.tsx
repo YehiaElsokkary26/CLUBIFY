@@ -7,6 +7,7 @@ import { DiscoverCard } from './DiscoverCard'
 import { categoryEmoji, closesLabel, dayLabel, posterGradient } from './cardHelpers'
 import { cn } from '../../lib/utils'
 import { ClubLogo } from '../shared/ClubLogo'
+import { PostFiles } from '../shared/PostFiles'
 
 interface Props {
   item: DiscoverItem
@@ -141,6 +142,7 @@ export function DiscoverDetail({ item, related, saved, joined, canAct, isSaved, 
         )}
 
         {body && <p className="text-sm leading-relaxed font-body text-ink-muted whitespace-pre-line">{body}</p>}
+        {item.kind === 'post' && <PostFiles key={item.post!.id} post={item.post!} />}
         {item.kind === 'post' && item.post!.author && (
           <p className="text-[11px] font-body text-ink-subtle">
             Posted by {item.post!.author} · {new Date(item.post!.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}

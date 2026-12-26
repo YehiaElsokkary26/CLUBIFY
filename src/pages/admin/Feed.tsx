@@ -7,13 +7,16 @@ import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
 import { pushNotification } from '../../hooks/useNotifications'
 import { BACKEND_ENABLED } from '../../lib/backend'
+import { savePostFiles } from '../../lib/postFiles'
 import { cn } from '../../lib/utils'
 import { addPost, getClub, getPosts, newId, removePost, updatePost } from '../../lib/db'
 import { DiscoverCard } from '../../components/discover/DiscoverCard'
+import { PostFiles } from '../../components/shared/PostFiles'
 import type { Announcement, PostAttachment } from '../../data/types'
 
 const ALLOWED_EXT = ['pdf', 'png', 'jpg', 'jpeg']
 const MAX_FILE_MB = 8
+const MAX_FILES = 5
 
 export function AdminFeed() {
   const { user } = useAuth()
@@ -33,14 +36,19 @@ export function AdminFeed() {
   const [audience, setAudience] = useState<'All' | 'Members'>('All')
   const [attachments, setAttachments] = useState<PostAttachment[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
+  // With the API: files picked in the form and not yet sent, by attachment id
+  const picked = useRef(new Map<string, File>())
+  const [saving, setSaving] = useState(false)
 
   const resetForm = () => {
     setTitle(''); setBody(''); setImageUrl(''); setAudience('All')
     setAttachments([]); setEditId(null); setShowForm(false)
+    picked.current.clear()
   }
 
   const handleFiles = (files: FileList | null) => {
     if (!files) return
+    let room = MAX_FILES - attachments.length
     Array.from(files).forEach((file) => {
       const ext = file.name.split('.').pop()?.toLowerCase() || ''
       if (!ALLOWED_EXT.includes(ext)) {
@@ -51,18 +59,26 @@ export function AdminFeed() {
         toast(`"${file.name}" is over ${MAX_FILE_MB}MB`, 'error')
         return
       }
-      const reader = new FileReader()
-      reader.onload = () => {
-        const att: PostAttachment = {
-          id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          name: file.name,
-          type: ext === 'pdf' ? 'pdf' : 'image',
-          mimeType: file.type,
-          dataUrl: reader.result as string,
-          size: file.size,
-        }
-        setAttachments((prev) => [...prev, att])
+      if (room <= 0) {
+        toast(`A post can have ${MAX_FILES} files at most`, 'error')
+        return
       }
+      room -= 1
+      const att: PostAttachment = {
+        id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: file.name,
+        type: ext === 'pdf' ? 'pdf' : 'image',
+        mimeType: file.type,
+        size: file.size,
+      }
+      if (BACKEND_ENABLED) {
+        // Sent to the server when the post is saved
+        picked.current.set(att.id, file)
+        setAttachments((prev) => [...prev, att])
+        return
+      }
+      const reader = new FileReader()
+      reader.onload = () => setAttachments((prev) => [...prev, { ...att, dataUrl: reader.result as string }])
       reader.readAsDataURL(file)
     })
     if (fileRef.current) fileRef.current.value = ''
@@ -72,25 +88,34 @@ export function AdminFeed() {
     setAttachments((prev) => prev.filter((a) => a.id !== id))
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!title.trim()) { toast('Heading is required', 'error'); return }
     if (!body.trim()) { toast('Description is required', 'error'); return }
+    if (!editId && !clubId) { toast('Your account is not linked to a club', 'error'); return }
+
+    // With the API files are sent after the post, so for now it lists only
+    // those it already had
+    const before = clubPosts.find((p) => p.id === editId)?.attachments ?? []
+    const kept = before.filter((a) => attachments.some((b) => b.id === a.id))
+    const added = attachments.flatMap((a) => picked.current.get(a.id) ?? [])
+    const removed = before.filter((a) => !kept.includes(a)).map((a) => a.id)
+    const listed = BACKEND_ENABLED ? kept : attachments
+    const files = listed.length ? listed : undefined
+    const postId = editId ?? newId()
 
     if (editId) {
       updatePost(editId, {
         title, body,
         imageUrl: imageUrl || '',
-        attachments: attachments.length ? attachments : undefined,
+        attachments: files,
         targetAudience: audience,
       })
-      toast('Post updated!', 'success')
     } else {
-      if (!clubId) { toast('Your account is not linked to a club', 'error'); return }
       const newPost: Announcement = {
-        id: newId(),
+        id: postId,
         title, body,
         imageUrl: imageUrl || undefined,
-        attachments: attachments.length ? attachments : undefined,
+        attachments: files,
         targetAudience: audience,
         clubId,
         createdAt: new Date().toISOString(),
@@ -102,8 +127,16 @@ export function AdminFeed() {
       if (!BACKEND_ENABLED) {
         pushNotification({ type: 'announcement', title: newPost.title, body: newPost.body, timestamp: newPost.createdAt })
       }
-      toast('Post published!', 'success')
     }
+
+    let problem: string | null = null
+    if (BACKEND_ENABLED && (added.length || removed.length)) {
+      setSaving(true)
+      problem = await savePostFiles(clubId, postId, added, removed)
+      setSaving(false)
+    }
+    if (problem) toast(problem, 'error')
+    else toast(editId ? 'Post updated!' : 'Post published!', 'success')
     refresh()
     resetForm()
   }
@@ -320,10 +353,11 @@ export function AdminFeed() {
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={handleSubmit}
-                className="w-full py-3.5 rounded-2xl bg-brand text-white font-bold font-body text-sm flex items-center justify-center gap-2"
+                disabled={saving}
+                className="w-full py-3.5 rounded-2xl bg-brand text-white font-bold font-body text-sm flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <Check size={16} />
-                {editId ? 'Update Post' : 'Publish Post'}
+                {saving ? 'Uploading files…' : editId ? 'Update Post' : 'Publish Post'}
               </motion.button>
             </div>
           </motion.div>
@@ -353,21 +387,7 @@ export function AdminFeed() {
             </div>
             <p className={cn('text-xs leading-relaxed mb-2 font-body', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>{post.body}</p>
             {post.imageUrl && <img src={post.imageUrl} alt="post" className="w-full h-32 object-cover rounded-xl mb-2" loading="lazy" />}
-            {post.attachments && post.attachments.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-2">
-                {post.attachments.map((a) => (
-                  <a
-                    key={a.id}
-                    href={a.dataUrl}
-                    download={a.name}
-                    className={cn('flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold font-body', isDark ? 'bg-surface-2 text-ink-muted' : 'bg-surface-2 text-ink-muted')}
-                  >
-                    {a.type === 'pdf' ? <FileText size={11} /> : <FileImage size={11} />}
-                    <span className="truncate max-w-[120px]">{a.name}</span>
-                  </a>
-                ))}
-              </div>
-            )}
+            <PostFiles post={post} className="mb-2" />
             <div className="flex items-center gap-2">
               <span className={cn('px-2 py-0.5 rounded-full text-[10px] font-semibold font-body', post.targetAudience === 'All' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700')}>
                 {post.targetAudience}

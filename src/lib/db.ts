@@ -7,7 +7,7 @@
  * API through syncWrite.
  */
 
-import type { Announcement, Club, ClubEvent, Notification } from '../data/types'
+import type { Announcement, Club, ClubEvent, Notification, PostAttachment } from '../data/types'
 import { clubs as SEED_CLUBS } from '../data/clubs'
 import { announcementPool as SEED_POSTS } from '../data/announcements'
 import { BACKEND_ENABLED, authedRequest, getToken, syncWrite, writesSettled } from './backend'
@@ -420,6 +420,13 @@ export function updatePost(postId: string, updates: Partial<Announcement>): void
   posts[idx] = { ...posts[idx], ...updates }
   write(K.posts, posts)
   syncWrite('PATCH', `/clubs/${posts[idx].clubId}/posts/${postId}`, postBody(updates))
+}
+
+/** Records a post's files in the cache; the server already has them. */
+export function setPostFiles(postId: string, attachments: PostAttachment[]): void {
+  write(K.posts, read<Announcement[]>(K.posts, SEED_POSTS).map((p) =>
+    p.id === postId ? { ...p, attachments: attachments.length ? attachments : undefined } : p
+  ))
 }
 
 export function removePost(postId: string): void {
