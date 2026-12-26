@@ -109,6 +109,7 @@ One server serves both the app and the API, so they share one address.
 In the Supabase dashboard:
 
 - Set up the database as in "Using a hosted Supabase project" above.
+- Give each club its admin: [docs/club-admins.md](docs/club-admins.md).
 - Authentication → URL Configuration: set the Site URL to the public address, and allow
   `<address>/login?verified=1` and `<address>/reset-password`.
 - Authentication → SMTP: add your email sender.
