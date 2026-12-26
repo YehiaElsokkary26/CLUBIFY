@@ -152,7 +152,7 @@ public IP (any "what is my IP" site shows it). If it isn't, set `TRUST_PROXY` on
 
 ### Admin Shell (Club Officer)
 - **Feed Manager** — Create/edit/delete club announcements with image support
-- **Manage** — Edit Club of the Week, events, interview times, and social links
+- **Manage** — Edit events, interview times, and social links
 - **Club Preview** — Toggle between student view and edit mode
 - **Stats** — Quick stat cards, monthly activity bar chart, application funnel
 

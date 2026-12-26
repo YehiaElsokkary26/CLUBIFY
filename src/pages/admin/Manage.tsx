@@ -10,13 +10,6 @@ import { getClub, updateClub, addEvent, getEvents, removeEvent, newId } from '..
 import { cn } from '../../lib/utils'
 import type { ClubEvent } from '../../data/types'
 
-interface SpotlightEdit {
-  title: string
-  subtitle: string
-  description: string
-  image: string
-}
-
 function Section({ id, title, expanded, onExpand, children }: {
   id: string; title: string; expanded: string | null; onExpand: (id: string | null) => void; children: React.ReactNode
 }) {
@@ -77,17 +70,9 @@ export function AdminManage() {
   const { user } = useAuth()
   const adminClub = getClub(user?.managedClubId ?? '') ?? undefined
 
-  // Not kept in the browser: the next admin to sign in would get this club's text
-  const [spotlight, setSpotlight] = useState<SpotlightEdit>({
-    title: adminClub?.spotlightContent.clubOfWeek?.title || 'Club of the Week',
-    subtitle: adminClub?.spotlightContent.clubOfWeek?.subtitle || adminClub?.name || '',
-    description: adminClub?.spotlightContent.clubOfWeek?.description || adminClub?.description || '',
-    image: adminClub?.spotlightContent.clubOfWeek?.image || adminClub?.coverImage || '',
-  })
-
   const [events, setEvents] = useState<ClubEvent[]>(() => getEvents(adminClub?.id))
   const [socialLinks, setSocialLinks] = useState(adminClub?.socialLinks ?? {})
-  const [expandedSection, setExpandedSection] = useState<string | null>('spotlight')
+  const [expandedSection, setExpandedSection] = useState<string | null>('events')
 
   const [newEvent, setNewEvent] = useState<Partial<ClubEvent>>({ type: 'Workshop', clubId: adminClub?.id ?? '' })
   const [showEventForm, setShowEventForm] = useState(false)
@@ -100,31 +85,6 @@ export function AdminManage() {
       </div>
 
       <div className="px-5 space-y-3">
-        {/* Club of the Week */}
-        <Section id="spotlight" title="⭐ Club of the Week" expanded={expandedSection} onExpand={setExpandedSection}>
-          <div className="space-y-3">
-            <Field label="Title" value={spotlight.title} onChange={(v) => setSpotlight((s) => ({ ...s, title: v }))} />
-            <Field label="Subtitle" value={spotlight.subtitle} onChange={(v) => setSpotlight((s) => ({ ...s, subtitle: v }))} />
-            <Field label="Description" value={spotlight.description} onChange={(v) => setSpotlight((s) => ({ ...s, description: v }))} textarea />
-            <Field label="Image URL" value={spotlight.image} onChange={(v) => setSpotlight((s) => ({ ...s, image: v }))} />
-            {spotlight.image && <img src={spotlight.image} alt="preview" className="w-full h-32 object-cover rounded-xl" loading="lazy" />}
-            <motion.button whileTap={{ scale: 0.97 }} onClick={() => {
-              if (adminClub) {
-                updateClub(adminClub.id, {
-                  spotlightContent: {
-                    ...adminClub.spotlightContent,
-                    clubOfWeek: { title: spotlight.title, subtitle: spotlight.subtitle, description: spotlight.description, image: spotlight.image },
-                  },
-                })
-              }
-              toast('Club spotlight saved!', 'success')
-            }}
-              className="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold font-body flex items-center justify-center gap-2">
-              <Save size={14} /> Save Changes
-            </motion.button>
-          </div>
-        </Section>
-
         {/* Events */}
         <Section id="events" title="📅 Events" expanded={expandedSection} onExpand={setExpandedSection}>
           <div className="space-y-3">
