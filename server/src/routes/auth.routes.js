@@ -1,7 +1,7 @@
 const router = require('express').Router()
 const rateLimit = require('express-rate-limit')
 const c = require('../controllers/auth.controller')
-const { registerValidator, loginValidator, resendValidator, updateMeValidator } = require('../validators/auth.validators')
+const { registerValidator, loginValidator, resendValidator, resetPasswordValidator, updateMeValidator } = require('../validators/auth.validators')
 const validate = require('../middleware/validate')
 const auth = require('../middleware/auth')
 
@@ -17,6 +17,8 @@ const credentialLimiter = rateLimit({
 
 router.post('/register', credentialLimiter, registerValidator, validate, c.register)
 router.post('/resend-verification', credentialLimiter, resendValidator, validate, c.resendVerification)
+router.post('/forgot-password', credentialLimiter, resendValidator, validate, c.forgotPassword)
+router.post('/reset-password', credentialLimiter, resetPasswordValidator, validate, c.resetPassword)
 router.post('/login', credentialLimiter, loginValidator, validate, c.login)
 router.post('/logout', c.logout)
 router.post('/refresh', c.refresh)

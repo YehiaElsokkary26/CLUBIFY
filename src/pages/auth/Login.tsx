@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, Link, useSearchParams } from 'react-router-dom'
+import { useNavigate, Link, useSearchParams, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -7,11 +7,14 @@ import { useTheme } from '../../context/ThemeContext'
 import { cn, isGucEmail } from '../../lib/utils'
 import { Logo } from '../../components/shared/Logo'
 import { ApiError } from '../../lib/api'
+import { BACKEND_ENABLED } from '../../lib/backend'
 
 export function Login() {
   const navigate = useNavigate()
   const { login, loginAsGuest, loginAsAdmin, resendVerification } = useAuth()
   const [params] = useSearchParams()
+  // Just back from choosing a new password
+  const passwordChanged = useLocation().state?.passwordChanged === true
   const { isDark } = useTheme()
 
   const [email, setEmail] = useState('')
@@ -145,7 +148,14 @@ export function Login() {
 
           {/* Password */}
           <div>
-            <label className="type-label mb-1.5 block">Password</label>
+            <div className="flex items-baseline justify-between">
+              <label className="type-label mb-1.5 block">Password</label>
+              {BACKEND_ENABLED && (
+                <Link to="/forgot-password" state={{ email }} className="text-xs font-semibold font-body text-brand-text mb-1.5">
+                  Forgot password?
+                </Link>
+              )}
+            </div>
             <div className={cn('flex items-center gap-3 px-4 py-3.5 rounded-2xl border-[1.5px] transition-colors focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(157,140,255,0.35)]', isDark ? 'bg-surface border-surface-2' : 'bg-[#FFFFFF] border-border')}>
               <Lock size={18} className="text-ink-subtle" />
               <input
@@ -161,6 +171,13 @@ export function Login() {
               </button>
             </div>
           </div>
+
+          {passwordChanged && !error && (
+            <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border bg-success/10 border-success/20">
+              <CheckCircle size={14} className="text-success flex-shrink-0" />
+              <p className="text-xs font-body text-success">Password changed. Sign in with the new one.</p>
+            </div>
+          )}
 
           {verified && !error && (
             <div className={cn('flex items-center gap-2 px-3 py-2.5 rounded-xl border', verified === 'ok' ? 'bg-success/10 border-success/20' : 'bg-danger/10 border-danger/20')}>

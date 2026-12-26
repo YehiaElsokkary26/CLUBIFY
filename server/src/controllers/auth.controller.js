@@ -30,6 +30,16 @@ async function resendVerification(req, res) {
   return sendSuccess(res, await authService.resendVerification(req.body))
 }
 
+async function forgotPassword(req, res) {
+  return sendSuccess(res, authService.forgotPassword(req.body))
+}
+
+async function resetPassword(req, res) {
+  const result = await authService.resetPassword(req.body)
+  res.clearCookie('refreshToken', { ...COOKIE_OPTS, maxAge: undefined })
+  return sendSuccess(res, result)
+}
+
 async function login(req, res) {
   const { session, role, tokenVersion } = await authService.login(req.body)
   setRefreshCookie(res, session.user, role, tokenVersion)
@@ -82,4 +92,4 @@ async function updateMe(req, res) {
   return sendSuccess(res, { user })
 }
 
-module.exports = { register, resendVerification, login, logout, refresh, me, updateMe }
+module.exports = { register, resendVerification, forgotPassword, resetPassword, login, logout, refresh, me, updateMe }

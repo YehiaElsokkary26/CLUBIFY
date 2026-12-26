@@ -92,6 +92,64 @@ async function resendVerification({ email }) {
   return { sent: true }
 }
 
+// How long after clicking the emailed link the new password may be chosen
+const RESET_WINDOW_SECONDS = 60 * 60
+
+// Addresses that asked for a reset link in the last minute. Supabase has its own
+// limit, but two requests at the same moment get past it: two emails go out and
+// only the newer link works.
+const recentlyEmailed = new Set()
+
+// Emails a link for choosing a new password. It doesn't wait for Supabase and
+// always answers the same way, so it can't be used to find out who has an
+// account (Supabase's errors and timing differ for real addresses).
+function forgotPassword({ email }) {
+  email = String(email).trim().toLowerCase()
+  if (recentlyEmailed.has(email)) return { sent: true }
+  recentlyEmailed.add(email)
+  setTimeout(() => recentlyEmailed.delete(email), 60 * 1000).unref()
+  createAuthClient().auth
+    .resetPasswordForEmail(email, { redirectTo: `${CLIENT_URL[0]}/reset-password` })
+    .then(({ error }) => { if (error) console.error('[auth] reset email', error.message) })
+    .catch((err) => console.error('[auth] reset email', err.message))
+  return { sent: true }
+}
+
+// True if the token came from clicking an emailed link a short while ago.
+// Call only after Supabase has verified the token.
+function fromEmailLink(token) {
+  const { amr = [] } = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString())
+  const oldest = Date.now() / 1000 - RESET_WINDOW_SECONDS
+  return amr.some((a) => (a.method === 'otp' || a.method === 'recovery') && a.timestamp >= oldest)
+}
+
+// Sets a new password for whoever opened the emailed link. A token from an
+// ordinary sign-in is refused: it must not be enough to take over the account.
+async function resetPassword({ token, password }) {
+  const expired = () => httpError(401, 'This link has expired or was already used. Ask for a new one.')
+  const { data, error } = await createAuthClient().auth.getUser(token)
+  if (error || !data?.user || !fromEmailLink(token)) throw expired()
+  const { id } = data.user
+
+  const { error: setErr } = await supabase.auth.admin.updateUserById(id, { password })
+  if (setErr) {
+    if (setErr.status === 422) throw httpError(422, setErr.message)
+    throw httpError(502, 'Could not change the password. Please try again.')
+  }
+
+  // End the link's session (so it can't be used twice) and every other one.
+  // Supabase normally does this itself on a password change, and then reports
+  // that there is no session left.
+  const { error: outErr } = await supabase.auth.admin.signOut(token, 'global')
+  if (outErr && outErr.name !== 'AuthSessionMissingError') console.error('[auth] sign out after reset', outErr.message)
+  const { data: profile } = await supabase.from('profiles').select('token_version').eq('id', id).maybeSingle()
+  if (profile) {
+    const { error: verErr } = await supabase.from('profiles').update({ token_version: (profile.token_version ?? 0) + 1 }).eq('id', id)
+    if (verErr) throw dbError(verErr)
+  }
+  return { changed: true }
+}
+
 async function login({ email, password }) {
   const { data, error } = await createAuthClient().auth.signInWithPassword({
     email: String(email).trim().toLowerCase(),
@@ -122,4 +180,4 @@ async function updateMe(userId, body) {
   return (await getUser(userId)).user
 }
 
-module.exports = { register, resendVerification, login, getUser, updateMe }
+module.exports = { register, resendVerification, forgotPassword, resetPassword, login, getUser, updateMe }
