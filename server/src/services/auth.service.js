@@ -46,11 +46,11 @@ function verifyRedirect() {
 // returned: the user signs in once they've confirmed. The answer is the same
 // whether or not the address already had an account, so sign-up can't be
 // used to find out who has one.
-async function register({ name, email, password, studentId, faculty, year }) {
+async function register({ name, email, password, studentId, faculty, year }, ip) {
   email = String(email).trim().toLowerCase()
   if (!GUC_EMAIL_RE.test(email)) throw httpError(400, 'Only GUC email addresses are allowed')
 
-  const { data, error } = await createAuthClient().auth.signUp({
+  const { data, error } = await createAuthClient(ip).auth.signUp({
     email,
     password,
     options: { data: { name }, emailRedirectTo: verifyRedirect() },
@@ -80,9 +80,9 @@ async function register({ name, email, password, studentId, faculty, year }) {
 }
 
 // Sends the confirmation email again. Always answers the same way.
-async function resendVerification({ email }) {
+async function resendVerification({ email }, ip) {
   email = String(email).trim().toLowerCase()
-  const { error } = await createAuthClient().auth.resend({
+  const { error } = await createAuthClient(ip).auth.resend({
     type: 'signup',
     email,
     options: { emailRedirectTo: verifyRedirect() },
@@ -103,12 +103,12 @@ const recentlyEmailed = new Set()
 // Emails a link for choosing a new password. It doesn't wait for Supabase and
 // always answers the same way, so it can't be used to find out who has an
 // account (Supabase's errors and timing differ for real addresses).
-function forgotPassword({ email }) {
+function forgotPassword({ email }, ip) {
   email = String(email).trim().toLowerCase()
   if (recentlyEmailed.has(email)) return { sent: true }
   recentlyEmailed.add(email)
   setTimeout(() => recentlyEmailed.delete(email), 60 * 1000).unref()
-  createAuthClient().auth
+  createAuthClient(ip).auth
     .resetPasswordForEmail(email, { redirectTo: `${CLIENT_URL[0]}/reset-password` })
     .then(({ error }) => { if (error) console.error('[auth] reset email', error.message) })
     .catch((err) => console.error('[auth] reset email', err.message))
@@ -125,9 +125,9 @@ function fromEmailLink(token) {
 
 // Sets a new password for whoever opened the emailed link. A token from an
 // ordinary sign-in is refused: it must not be enough to take over the account.
-async function resetPassword({ token, password }) {
+async function resetPassword({ token, password }, ip) {
   const expired = () => httpError(401, 'This link has expired or was already used. Ask for a new one.')
-  const { data, error } = await createAuthClient().auth.getUser(token)
+  const { data, error } = await createAuthClient(ip).auth.getUser(token)
   if (error || !data?.user || !fromEmailLink(token)) throw expired()
   const { id } = data.user
 
@@ -150,8 +150,8 @@ async function resetPassword({ token, password }) {
   return { changed: true }
 }
 
-async function login({ email, password }) {
-  const { data, error } = await createAuthClient().auth.signInWithPassword({
+async function login({ email, password }, ip) {
+  const { data, error } = await createAuthClient(ip).auth.signInWithPassword({
     email: String(email).trim().toLowerCase(),
     password,
   })
@@ -182,7 +182,7 @@ async function updateMe(userId, body) {
 
 // Removes a student's account and everything stored about them. The password is
 // asked for again, so an unlocked phone or a stolen token isn't enough.
-async function deleteAccount(userId, password) {
+async function deleteAccount(userId, password, ip) {
   const { profile, user } = await getUser(userId)
   // A club admin account runs a club: removing it would leave the club with no one
   if (profile.role !== 'student' || user.managedClubId) {
@@ -191,7 +191,7 @@ async function deleteAccount(userId, password) {
 
   const { data: found, error: findErr } = await supabase.auth.admin.getUserById(userId)
   if (findErr || !found?.user) throw httpError(404, 'User not found')
-  const { error } = await createAuthClient().auth.signInWithPassword({ email: found.user.email, password })
+  const { error } = await createAuthClient(ip).auth.signInWithPassword({ email: found.user.email, password })
   if (error?.status === 429) throw httpError(429, 'Too many attempts. Please wait a few minutes and try again.')
   // Not 401: that would tell the app its sign-in ran out
   if (error) throw httpError(403, 'That password isn’t right.')

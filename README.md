@@ -53,7 +53,7 @@ npm run dev
 **Using a hosted Supabase project instead:** in the Supabase SQL editor run the files in
 `supabase/migrations/` in order, then `supabase/seed.sql`. Don't create the demo accounts
 there: `scripts/create-demo-accounts.mjs` only runs against `localhost`. Put the project's URL and
-`service_role` key (Project Settings → API) in `server/.env`. The service role key is a
+secret key (Project Settings → API Keys) in `server/.env` as `SUPABASE_SERVICE_ROLE_KEY`. It is a
 server secret: never put it in the app's `.env` or commit it. Under Authentication, keep
 "Confirm email" on, set up an email sender (SMTP), and add the app's `/login` URL to the
 allowed redirect URLs; Supabase's built-in sender is only meant for testing.
@@ -92,6 +92,31 @@ How it fits together:
 - Not yet stored in the database: onboarding answers, settings and which notifications
   you have read. These still live in the browser in both modes.
 - Students are notified about their applications. New posts don't notify them yet.
+
+## Put it online
+
+One server serves both the app and the API, so they share one address.
+
+| Setting on the host | Value |
+|---|---|
+| Build command | `npm ci --include=dev && npm ci --prefix server && npm run build:host` |
+| Start command | `npm start` |
+| `CLIENT_URL` | the public address, such as `https://clubify.example.com` |
+| `SUPABASE_URL` | from the Supabase project |
+| `SUPABASE_SERVICE_ROLE_KEY` | a **secret** key (`sb_secret_…`), typed into the host only |
+| `JWT_SECRET`, `JWT_REFRESH_SECRET` | two different random strings, 32 characters or more |
+
+In the Supabase dashboard:
+
+- Set up the database as in "Using a hosted Supabase project" above.
+- Authentication → URL Configuration: set the Site URL to the public address, and allow
+  `<address>/login?verified=1` and `<address>/reset-password`.
+- Authentication → SMTP: add your email sender.
+- Authentication → Rate Limits: turn on **IP address forwarding**, or every student counts
+  as the server. Raise the emails-per-hour and sign-up limits before recruitment opens.
+
+Once it is live, open `<address>/api/health` on a phone: `yourAddress` should be the phone's
+public IP (any "what is my IP" site shows it). If it isn't, set `TRUST_PROXY` one higher.
 
 ## Demo Credentials
 
