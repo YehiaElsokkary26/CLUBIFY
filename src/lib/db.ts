@@ -7,7 +7,7 @@
  * API through syncWrite.
  */
 
-import type { Announcement, Club, ClubEvent, Notification, PostAttachment } from '../data/types'
+import type { Announcement, Club, ClubEvent, Notification, PostAttachment, UniversityEvent } from '../data/types'
 import { clubs as SEED_CLUBS } from '../data/clubs'
 import { announcementPool as SEED_POSTS } from '../data/announcements'
 import { BACKEND_ENABLED, authedRequest, getToken, syncWrite, writesSettled } from './backend'
@@ -55,6 +55,8 @@ const K = {
   saves:        'clubify_db_saves',
   seeded:       'clubify_db_seeded_v10',
   notifications: 'clubify_db_notifications',
+  campusEvents: 'clubify_db_campus_events',
+  canEditEvents: 'clubify_db_can_edit_events',
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -130,6 +132,8 @@ export function replaceAll(data: {
   applications: Application[]
   posts?: unknown[]
   saves?: string[]
+  universityEvents?: unknown[]
+  canEditEvents?: boolean
 }): void {
   write(K.clubs, data.clubs)
   write(K.events, data.events)
@@ -137,14 +141,18 @@ export function replaceAll(data: {
   write(K.applications, data.applications)
   write(K.posts, (data.posts ?? []) as Announcement[])
   write(K.saves, data.saves ?? [])
+  write(K.campusEvents, data.universityEvents ?? [])
+  write(K.canEditEvents, data.canEditEvents === true)
   localStorage.setItem(K.seeded, '1')
 }
 
-/** Drops cached applications (on sign-out, so the next user can't see them). */
+/** Drops what belongs to the signed-in user (on sign-out, so the next one can't see it). */
 export function clearPrivateData(): void {
   write(K.applications, [] as Application[])
   write(K.saves, [] as string[])
   localStorage.removeItem(K.notifications)
+  localStorage.removeItem(K.campusEvents)
+  localStorage.removeItem(K.canEditEvents)
 }
 
 // ─── Clubs ────────────────────────────────────────────────────────────────────
@@ -228,6 +236,32 @@ export function updateEvent(eventId: string, updates: Partial<ClubEvent>): void 
   events[idx] = { ...events[idx], ...updates }
   write(K.events, events)
   syncWrite('PATCH', `/clubs/${events[idx].clubId}/events/${eventId}`, eventBody(updates))
+}
+
+// ─── University events ───────────────────────────────────────────────────────
+// Signed-in accounts only, so they exist only with a server.
+
+export function getCampusEvents(): UniversityEvent[] {
+  return read<UniversityEvent[]>(K.campusEvents, [])
+}
+
+export function canEditCampusEvents(): boolean {
+  return read<boolean>(K.canEditEvents, false)
+}
+
+/** Adds an event, or changes the one with this id. Throws if the server refuses. */
+export async function saveCampusEvent(event: Omit<UniversityEvent, 'id'>, id?: string): Promise<void> {
+  const { event: saved } = await authedRequest<{ event: UniversityEvent }>(
+    id ? `/events/${id}` : '/events',
+    { method: id ? 'PATCH' : 'POST', body: event }
+  )
+  const others = getCampusEvents().filter((e) => e.id !== saved.id)
+  write(K.campusEvents, [...others, saved].sort((a, b) => a.date.localeCompare(b.date)))
+}
+
+export async function deleteCampusEvent(id: string): Promise<void> {
+  await authedRequest(`/events/${id}`, { method: 'DELETE' })
+  write(K.campusEvents, getCampusEvents().filter((e) => e.id !== id))
 }
 
 // ─── Interview Slots ──────────────────────────────────────────────────────────

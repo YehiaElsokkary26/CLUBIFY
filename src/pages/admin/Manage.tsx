@@ -120,8 +120,8 @@ export function AdminManage() {
                     onChange={(v) => setNewEvent((e) => ({ ...e, [f]: v }))}
                   />
                 ))}
-                <div className="flex gap-2">
-                  {(['Workshop', 'Social', 'Competition', 'Talk'] as const).map((t) => (
+                <div className="flex flex-wrap gap-2">
+                  {(['Workshop', 'Social', 'Competition', 'Talk', 'Bazaar'] as const).map((t) => (
                     <button
                       key={t}
                       onClick={() => setNewEvent((e) => ({ ...e, type: t }))}

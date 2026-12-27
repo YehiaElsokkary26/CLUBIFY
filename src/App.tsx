@@ -27,6 +27,7 @@ import { Profile } from './pages/student/Profile'
 import { Settings } from './pages/student/Settings'
 import { Notifications } from './pages/student/Notifications'
 import { Ushering } from './pages/student/Ushering'
+import { UniversityEvents } from './pages/student/UniversityEvents'
 
 // Admin pages
 import { AdminFeed } from './pages/admin/Feed'
@@ -75,6 +76,7 @@ function AppRoutes() {
         <Route path="clubs/:slug" element={<ClubDetail />} />
         <Route path="recruit" element={<Recruit />} />
         <Route path="ushering" element={<Ushering />} />
+        <Route path="university-events" element={<UniversityEvents />} />
         <Route path="apply/:clubId" element={<Apply />} />
         <Route path="profile" element={<Profile />} />
         <Route path="settings" element={<Settings />} />
