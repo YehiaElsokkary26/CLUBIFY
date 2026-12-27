@@ -20,6 +20,8 @@ function toEvent(r) {
     ...(r.image ? { image: r.image } : {}),
     ...(r.genre ? { genre: r.genre } : {}),
     ...(r.sport ? { sport: r.sport } : {}),
+    ...(r.end_date ? { endDate: r.end_date } : {}),
+    ...Object.fromEntries(['price', 'included', 'organiser', 'licence', 'whatsapp'].filter((k) => r[k]).map((k) => [k, r[k]])),
     ...(r.team ? { team: r.team } : {}),
     ...(r.signup_deadline ? { signupDeadline: r.signup_deadline } : {}),
     ...(r.link ? { link: r.link } : {}),
