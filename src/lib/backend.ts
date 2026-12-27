@@ -81,6 +81,9 @@ export interface BootstrapData<TClub, TEvent, TSlot, TApp, TUser> {
   // Club posts (Announcement shape) and saved card keys ("event:<id>")
   posts?: unknown[]
   saves?: string[]
+  // University events, and whether this account may change them
+  universityEvents?: unknown[]
+  canEditEvents?: boolean
   user: TUser | null
 }
 

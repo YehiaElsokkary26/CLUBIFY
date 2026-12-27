@@ -37,8 +37,24 @@ export interface ClubEvent {
   time: string
   location: string
   description: string
-  type: 'Workshop' | 'Social' | 'Competition' | 'Meeting' | 'Talk'
+  type: 'Workshop' | 'Social' | 'Competition' | 'Meeting' | 'Talk' | 'Bazaar' | 'Career' | 'Concert'
   image?: string
+}
+
+export type UniversityEventType =
+  | 'Bazaar' | 'Talk' | 'Workshop' | 'Career' | 'Concert' | 'Social' | 'Competition' | 'Tryout'
+
+/** An event of the university's own: it belongs to no club. */
+export interface UniversityEvent {
+  id: string
+  title: string
+  type: UniversityEventType
+  date: string
+  time: string
+  location: string
+  description: string
+  signupDeadline?: string
+  link?: string
 }
 
 export interface SpotlightContent {

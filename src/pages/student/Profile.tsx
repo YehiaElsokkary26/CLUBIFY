@@ -1,12 +1,12 @@
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Edit3, Check, X, AlertTriangle, Calendar, Settings, Camera, Upload, Trash2, FileText, CheckCircle, UserCog } from 'lucide-react'
+import { Edit3, Check, X, AlertTriangle, Calendar, Settings, Camera, Upload, Trash2, FileText, CheckCircle, UserCog, CalendarPlus, ChevronRight } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../../components/shared/Toast'
 import { cn } from '../../lib/utils'
-import { getClubs, getSaves, getEvents, getPosts, resolveClubId } from '../../lib/db'
+import { getClubs, getSaves, getEvents, getPosts, resolveClubId, canEditCampusEvents } from '../../lib/db'
 import { dayLabel } from '../../components/discover/cardHelpers'
 import { daysUntil } from '../../lib/discover'
 import { getUpcomingEvents } from '../../data/events'
@@ -226,6 +226,21 @@ export function Profile() {
             </div>
           </div>
         </motion.div>
+
+        {canEditCampusEvents() && (
+          <button
+            type="button"
+            onClick={() => navigate('/student/university-events')}
+            className="w-full flex items-center gap-3 rounded-2xl p-4 bg-brand text-on-brand text-left shadow-sm"
+          >
+            <CalendarPlus size={20} className="flex-shrink-0" />
+            <span className="flex-1 min-w-0">
+              <span className="block text-sm font-bold font-body">University events</span>
+              <span className="block text-xs font-body">Add or change events</span>
+            </span>
+            <ChevronRight size={16} className="flex-shrink-0" />
+          </button>
+        )}
 
         <MyApplications studentId={user.id} />
 
