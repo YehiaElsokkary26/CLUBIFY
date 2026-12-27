@@ -376,6 +376,34 @@ await works('anyone with a picture\'s link can view it', async () => {
   return res.ok
 })
 
+// ── University events (no club): signed-in only, added through the server ──
+const { data: campus } = await admin.from('events')
+  .insert({ title: 'security-check campus', date: '2030-01-01', type: 'Bazaar' }).select('id').single()
+
+await check('signed-out user reads university events', async () => {
+  const { data } = await anon.from('events').select('id').is('club_id', null)
+  return (data || []).length > 0
+})
+
+await check('student adds a university event directly', async () => {
+  await student.client.from('events').insert({ title: 'security-check direct', date: '2030-01-01', type: 'Bazaar' })
+  const { data } = await admin.from('events').select('id').eq('title', 'security-check direct')
+  return (data || []).length > 0
+})
+
+await check('student makes themselves an event editor', async () => {
+  await student.client.from('event_editors').insert({ user_id: student.id })
+  const { data } = await admin.from('event_editors').select('user_id').eq('user_id', student.id)
+  return (data || []).length > 0
+})
+
+await works('signed-in student reads university events', async () => {
+  const { data } = await student.client.from('events').select('id').eq('id', campus.id)
+  return (data || []).length === 1
+})
+
+await admin.from('events').delete().is('club_id', null).like('title', 'security-check%')
+
 // Remove the fixtures
 await pictures(admin).remove([picture, `clubs/${ieee.id}/anon.png`, `clubs/${ieee.id}/student.png`])
 await admin.from('club_follows').delete().eq('club_id', ieee.id).eq('user_id', other.id)

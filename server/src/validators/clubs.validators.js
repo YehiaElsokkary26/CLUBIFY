@@ -1,7 +1,8 @@
 const { body, param, query } = require('express-validator')
 
 const CATEGORIES = ['Technology', 'Business', 'Arts', 'Sports', 'Academic', 'Media', 'Community']
-const EVENT_TYPES = ['Workshop', 'Social', 'Competition', 'Meeting', 'Talk']
+// Tryouts are for the university's teams, so clubs don't have them
+const EVENT_TYPES = ['Workshop', 'Social', 'Competition', 'Meeting', 'Talk', 'Bazaar', 'Career', 'Concert']
 
 const str = (field, max) => body(field).optional({ values: 'null' }).isString().isLength({ max }).withMessage(`${field} is too long`)
 
