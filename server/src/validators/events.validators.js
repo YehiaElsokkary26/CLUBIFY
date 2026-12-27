@@ -2,6 +2,8 @@ const { body, param } = require('express-validator')
 
 const UNIVERSITY_EVENT_TYPES = ['Bazaar', 'Fair', 'Talk', 'Workshop', 'Career', 'Concert', 'Social', 'Competition', 'Tryout']
 const GENRES = ['Technical', 'Fun', 'Career', 'Sports', 'Other']
+const SPORTS = ['Football', 'Basketball', 'Other']
+const TEAMS = ['Men', 'Women']
 
 const str = (field, max) => body(field).optional({ values: 'null' }).isString().isLength({ max }).withMessage(`${field} is too long`)
 const day = (chain, message) => chain.matches(/^\d{4}-\d{2}-\d{2}$/).withMessage(message).bail().isISO8601({ strict: true }).withMessage(message)
@@ -15,6 +17,8 @@ const eventFields = (required) => {
     day(need('date'), 'Date is required (YYYY-MM-DD)'),
     need('type').isIn(UNIVERSITY_EVENT_TYPES).withMessage('Choose a type'),
     need('genre').isIn(GENRES).withMessage('Choose a genre'),
+    body('sport').optional({ values: 'falsy' }).isIn(SPORTS).withMessage('Unknown sport'),
+    body('team').optional({ values: 'falsy' }).isIn(TEAMS).withMessage('Unknown team'),
     str('time', 40), str('location', 200), str('description', 5000), str('image', 2000),
     day(body('signupDeadline').optional({ values: 'falsy' }), 'Registration date must look like YYYY-MM-DD'),
     // Only web links: the app will show this as a button
@@ -25,6 +29,7 @@ const eventFields = (required) => {
 }
 
 module.exports = {
+  SPORTS,
   addEventValidator: [body('id').optional().isUUID(), ...eventFields(true)],
   updateEventValidator: [eventId, ...eventFields(false)],
   eventIdValidator: [eventId],

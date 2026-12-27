@@ -19,6 +19,8 @@ function toEvent(r) {
     type: r.type || 'Workshop',
     ...(r.image ? { image: r.image } : {}),
     ...(r.genre ? { genre: r.genre } : {}),
+    ...(r.sport ? { sport: r.sport } : {}),
+    ...(r.team ? { team: r.team } : {}),
     ...(r.signup_deadline ? { signupDeadline: r.signup_deadline } : {}),
     ...(r.link ? { link: r.link } : {}),
   }

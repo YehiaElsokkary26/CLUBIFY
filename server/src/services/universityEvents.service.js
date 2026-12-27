@@ -3,6 +3,7 @@
 const supabase = require('../config/supabase')
 const { toEvent, fromEventUpdates } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
+const { announceTryout } = require('./tryouts.service')
 
 // The database refuses a sign-up date after the event; say so in words
 function writeError(error) {
@@ -17,6 +18,10 @@ function toRow(body) {
   if (body.genre !== undefined) row.genre = body.genre
   if (body.signupDeadline !== undefined) row.signup_deadline = body.signupDeadline || null
   if (body.link !== undefined) row.link = body.link || null
+  if (body.sport !== undefined) row.sport = body.sport || null
+  if (body.team !== undefined) row.team = body.team || null
+  // Only tryouts have a sport or a team
+  if (row.type && row.type !== 'Tryout') Object.assign(row, { sport: null, team: null })
   return row
 }
 
@@ -28,9 +33,11 @@ async function list() {
 
 async function add(body) {
   const row = { ...toRow(body), club_id: null }
+  if (row.type === 'Tryout' && !row.sport) row.sport = 'Other'
   if (body.id) row.id = body.id
   const { data, error } = await supabase.from('events').insert(row).select().single()
   if (error) throw writeError(error)
+  if (data.type === 'Tryout') await announceTryout(data)
   return toEvent(data)
 }
 
