@@ -18,6 +18,8 @@ function toEvent(r) {
     description: r.description || '',
     type: r.type || 'Workshop',
     ...(r.image ? { image: r.image } : {}),
+    ...(r.signup_deadline ? { signupDeadline: r.signup_deadline } : {}),
+    ...(r.link ? { link: r.link } : {}),
   }
 }
 

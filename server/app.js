@@ -20,6 +20,7 @@ const adminRoutes = require('./src/routes/admin.routes')
 const uploadRoutes = require('./src/routes/upload.routes')
 const feedRoutes = require('./src/routes/feed.routes')
 const bootstrapRoutes = require('./src/routes/bootstrap.routes')
+const eventsRoutes = require('./src/routes/events.routes')
 
 const app = express()
 
@@ -45,6 +46,7 @@ app.get('/api/health', (req, res) => res.json({ success: true, data: { ok: true,
 app.use('/api/bootstrap', bootstrapRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/clubs', clubsRoutes)
+app.use('/api/events', eventsRoutes)
 app.use('/api/volunteer', volunteerRoutes)
 app.use('/api/applications', applicationsRoutes)
 app.use('/api/notifications', notificationsRoutes)

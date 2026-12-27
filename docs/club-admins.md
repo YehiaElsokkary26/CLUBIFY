@@ -57,3 +57,19 @@ A club with an empty email has no admin yet.
 | "There is no account for …" | Do step 2, or check the spelling. |
 | "… is not confirmed yet" | They signed up but haven't opened the emailed link. Ask them to. |
 | "… already runs …" | One account runs one club. Remove it from the other one first. |
+
+## Who can add university events
+
+Bazaars, career fairs, concerts and tryouts belong to no club. Only the people you name
+can add them; it gives no rights over any club. They sign up and confirm their email in the
+app first, then you run this in the **SQL Editor**:
+
+```sql
+select admin_tools.add_event_editor('name@student.guc.edu.eg');
+```
+
+To take it back:
+
+```sql
+select admin_tools.remove_event_editor('name@student.guc.edu.eg');
+```

@@ -3,12 +3,15 @@ const clubsService = require('./clubs.service')
 const applicationsService = require('./applications.service')
 const authService = require('./auth.service')
 const postsService = require('./posts.service')
+const universityEvents = require('./universityEvents.service')
+const { isEventEditor } = require('../middleware/requireEventEditor')
 const { toSlot } = require('../utils/mappers')
 const { dbError } = require('../utils/httpError')
 
 // Everything the app reads at start-up, in one request: clubs (with
 // committees, events, leadership boards), all events, interview slots, and
-// the applications this user may see. Guests get the public parts only.
+// the applications this user may see. Guests get the public parts only:
+// university events are for signed-in accounts.
 async function getBootstrap(reqUser) {
   const [clubs, posts, slotsRes, me] = await Promise.all([
     clubsService.listClubs(),
@@ -42,12 +45,17 @@ async function getBootstrap(reqUser) {
   })
 
   const saves = me ? await postsService.listSaves(me.profile.id) : []
+  const [campusEvents, canEditEvents] = me
+    ? await Promise.all([universityEvents.list(), isEventEditor(me.profile)])
+    : [[], false]
 
   return {
     clubs,
     posts: posts.filter((p) => p.targetAudience === 'All' || managedClubIds.includes(p.clubId) || (me?.user?.joinedClubs || []).includes(p.clubId)),
     saves,
     events: clubs.flatMap((c) => c.events),
+    universityEvents: campusEvents,
+    canEditEvents,
     slots,
     applications,
     user: me?.user || null,
