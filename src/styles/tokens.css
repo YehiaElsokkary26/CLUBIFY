@@ -16,16 +16,21 @@
   --ink-muted: #4A4660;
   --ink-fixed: #15122B;
   --on-brand: #FFFFFF;
-  --background: #F6F5F0;
+  --background: #E9E5FD; /* Lilac, a soft step of the brand indigo. */
   --surface: #FFFFFF;
-  --border: #E4E2EC;
+  --border: #D6D1EF; /* Darker than before so outlines still show on lilac. */
   --success: #1E7A44;
   --danger: #C42B2B;
-  --ink-subtle: #6B6785; /* app: Placeholders, inactive icons, tertiary meta. */
+  --ink-subtle: #635F7D; /* app: Placeholders, inactive icons, tertiary meta. */
   --surface-2: #EFEDF5; /* app: Inputs, inactive chips, quiet fills inside cards. */
   --border-strong: #CFCBDD; /* app: Input outlines and dividers that need more weight. */
   --accent-tint: #EEFBC4; /* app: Soft lime ground for your clubs and joined rows. Text on it uses ink. */
   --page: #E7E5EF; /* app: Behind the phone frame on desktop. */
+  --band: var(--brand); /* app: Indigo top of the main screens. */
+  --on-band: #FFFFFF;
+  --band-eyebrow: var(--accent);
+  --chip-on: var(--accent); /* app: Selected filter on the band. */
+  --chip-on-text: var(--ink-fixed);
   --shadow-card: 0 1px 2px rgba(21,18,43,0.06), 0 8px 24px rgba(21,18,43,0.08);
   --space-1: 4px;
   --space-2: 8px;
@@ -66,6 +71,11 @@
   --border-strong: #4A4373;
   --accent-tint: #2E3A10;
   --page: #07060F;
+  --band: var(--background);
+  --on-band: var(--ink);
+  --band-eyebrow: var(--brand-text);
+  --chip-on: var(--ink);
+  --chip-on-text: var(--background);
   --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
   color-scheme: dark;
 }

@@ -16,10 +16,7 @@ export function EmptyState({ icon, title, description, action, className }: Empt
     <div className={cn('flex flex-col items-center justify-center py-16 px-8 text-center', className)}>
       {icon && (
         <div
-          className={cn(
-            'w-20 h-20 rounded-3xl flex items-center justify-center mb-5',
-            isDark ? 'bg-surface' : 'bg-background'
-          )}
+          className="w-20 h-20 rounded-3xl flex items-center justify-center mb-5 bg-surface"
         >
           {icon}
         </div>

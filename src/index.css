@@ -21,6 +21,11 @@
   --color-ink-fixed:    var(--ink-fixed);
   --color-on-brand:     var(--on-brand);
   --color-background:   var(--background);
+  --color-band:         var(--band);
+  --color-on-band:      var(--on-band);
+  --color-band-eyebrow: var(--band-eyebrow);
+  --color-chip-on:      var(--chip-on);
+  --color-chip-on-text: var(--chip-on-text);
   --color-surface:      var(--surface);
   --color-surface-2:    var(--surface-2);
   --color-border:       var(--border);
