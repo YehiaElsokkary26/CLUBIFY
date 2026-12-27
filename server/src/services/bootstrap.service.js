@@ -4,6 +4,7 @@ const applicationsService = require('./applications.service')
 const authService = require('./auth.service')
 const postsService = require('./posts.service')
 const universityEvents = require('./universityEvents.service')
+const tryouts = require('./tryouts.service')
 const { isEventEditor } = require('../middleware/requireEventEditor')
 const { toSlot } = require('../utils/mappers')
 const { dbError } = require('../utils/httpError')
@@ -48,6 +49,7 @@ async function getBootstrap(reqUser) {
   const [campusEvents, canEditEvents] = me
     ? await Promise.all([universityEvents.list(), isEventEditor(me.profile)])
     : [[], false]
+  const mine = me ? await tryouts.listFor(me.profile.id) : { followedSports: [], reminders: [] }
 
   return {
     clubs,
@@ -56,6 +58,7 @@ async function getBootstrap(reqUser) {
     events: clubs.flatMap((c) => c.events),
     universityEvents: campusEvents,
     canEditEvents,
+    ...mine,
     slots,
     applications,
     user: me?.user || null,
