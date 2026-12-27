@@ -50,9 +50,9 @@ export function Clubs() {
   return (
     <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       {/* Header */}
-      <div className={cn('sticky top-0 z-20 pt-12 pb-2 px-5', isDark ? 'bg-background' : 'bg-background')}>
+      <div className="sticky top-0 z-20 pt-12 pb-4 dark:pb-2 px-5 bg-band rounded-b-[28px] dark:rounded-none">
         <div className="flex items-center justify-between mb-3">
-          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-ink')}>Discover Clubs</h1>
+          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-on-band')}>Discover Clubs</h1>
           <div className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold', isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm')}>
             <SlidersHorizontal size={12} />
             {filtered.length} clubs
@@ -68,7 +68,7 @@ export function Clubs() {
               key={cat} whileTap={{ scale: 0.95 }} onClick={() => setCategory(cat)}
               className={cn(
                 'flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all',
-                category === cat ? 'bg-ink text-background shadow-sm' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
+                category === cat ? 'bg-chip-on text-chip-on-text shadow-sm' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
               )}
             >
               {cat}
@@ -78,14 +78,14 @@ export function Clubs() {
 
         {/* Sort pills */}
         <div className="flex items-center gap-2">
-          <ArrowUpDown size={12} className={isDark ? 'text-ink-muted' : 'text-ink-subtle'} />
-          <span className={cn('text-xs font-semibold', isDark ? 'text-ink-muted' : 'text-ink-subtle')}>Sort:</span>
+          <ArrowUpDown size={12} className={isDark ? 'text-ink-muted' : 'text-on-band'} />
+          <span className={cn('text-xs font-semibold', isDark ? 'text-ink-muted' : 'text-on-band')}>Sort:</span>
           {(['A–Z', 'Members', 'Recruiting'] as SortOption[]).map((s) => (
             <button
               key={s} onClick={() => setSort(s)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
-                sort === s ? 'bg-ink text-background' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
+                sort === s ? 'bg-chip-on text-chip-on-text' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
               )}
             >
               {s}
@@ -94,7 +94,7 @@ export function Clubs() {
         </div>
       </div>
 
-      <div className="px-5 pt-3">
+      <div className="px-5 pt-4 dark:pt-3">
         {isLoading ? (
           <div className="grid grid-cols-2 gap-3">
             {Array.from({ length: 6 }).map((_, i) => <ClubCardSkeleton key={i} />)}

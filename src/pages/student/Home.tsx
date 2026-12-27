@@ -98,11 +98,11 @@ export function Home() {
     <div className="relative h-[var(--screen-h)]">
       <div ref={scrollRef} className="phone-scroll h-[var(--screen-h)] pb-28 bg-background">
         {/* Top bar */}
-        <header className="sticky top-0 z-20 px-5 pt-12 pb-2 bg-background">
+        <header className="sticky top-0 z-20 px-5 pt-12 pb-3 dark:pb-2 bg-band rounded-b-[28px] dark:rounded-none">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest font-body text-brand-text">Clubify</p>
-              <h1 className="text-2xl font-black font-display leading-tight text-ink">Discover GUC</h1>
+              <p className="text-[11px] font-semibold uppercase tracking-widest font-body text-band-eyebrow">Clubify</p>
+              <h1 className="text-2xl font-black font-display leading-tight text-on-band">Discover GUC</h1>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -140,7 +140,7 @@ export function Home() {
                 onClick={() => pickFilter(f.id)}
                 className={cn(
                   'px-3.5 py-1.5 rounded-full text-xs font-bold font-body whitespace-nowrap transition-colors flex-shrink-0',
-                  filter === f.id ? 'bg-ink text-background' : 'bg-surface text-ink-muted border border-border'
+                  filter === f.id ? 'bg-chip-on text-chip-on-text' : 'bg-surface text-ink-muted border border-border'
                 )}
               >
                 {f.label}
@@ -149,7 +149,7 @@ export function Home() {
           </div>
         </header>
 
-        <div className="px-4 space-y-3">
+        <div className="px-4 pt-3 dark:pt-0 space-y-3">
           {/* Happening today strip (orange = happening now) */}
           {live.length > 0 && filter !== 'today' && (
             <motion.button

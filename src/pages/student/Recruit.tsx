@@ -66,28 +66,28 @@ export function Recruit() {
   return (
     <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       {/* Header */}
-      <div className={cn('sticky top-0 z-20 pt-12 pb-3 px-5', isDark ? 'bg-background' : 'bg-background')}>
+      <div className="sticky top-0 z-20 pt-12 pb-3 px-5 bg-band rounded-b-[28px] dark:rounded-none">
         <div className="flex items-center justify-between mb-1">
-          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-ink')}>Open Recruitments</h1>
+          <h1 className={cn('text-2xl font-black', isDark ? 'text-white' : 'text-on-band')}>Open Recruitments</h1>
           <span className={cn('px-3 py-1 rounded-full text-xs font-bold', 'bg-signal text-ink-fixed')}>
             {filtered.length} open
           </span>
         </div>
-        <p className={cn('text-xs mb-4', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>
+        <p className={cn('text-xs mb-4', isDark ? 'text-ink-subtle' : 'text-on-band')}>
           Clubs taking applications now.
         </p>
         <SearchBar value={search} onChange={setSearch} placeholder="Search clubs..." className="mb-3" />
 
         {/* Sort pills */}
         <div className="flex gap-2 mb-2">
-          <span className={cn('text-xs font-semibold self-center', isDark ? 'text-ink-subtle' : 'text-ink-muted')}>Sort:</span>
+          <span className={cn('text-xs font-semibold self-center', isDark ? 'text-ink-subtle' : 'text-on-band')}>Sort:</span>
           {(['Deadline', 'Spots', 'Category'] as SortOption[]).map((s) => (
             <button
               key={s}
               onClick={() => setSort(s)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
-                sort === s ? 'bg-ink text-background' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
+                sort === s ? 'bg-chip-on text-chip-on-text' : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
               )}
             >
               {s}
@@ -110,7 +110,7 @@ export function Recruit() {
                 className={cn(
                   'flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
                   categoryFilter === cat
-                    ? 'bg-brand text-white'
+                    ? isDark ? 'bg-brand text-white' : 'bg-chip-on text-chip-on-text'
                     : isDark ? 'bg-surface text-ink-subtle' : 'bg-[#FFFFFF] text-ink-muted shadow-sm'
                 )}
               >
@@ -121,7 +121,7 @@ export function Recruit() {
         )}
       </div>
 
-      <div className="px-5 space-y-3 pt-2">
+      <div className="px-5 space-y-3 pt-4 dark:pt-2">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => <RecruitmentCardSkeleton key={i} />)
         ) : filtered.length === 0 ? (
