@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import { X, MapPin, Clock, Heart, Check, CalendarPlus, Users } from 'lucide-react'
 import type { DiscoverItem } from '../../lib/discover'
 import { DiscoverCard } from './DiscoverCard'
-import { categoryEmoji, closesLabel, dayLabel, posterGradient } from './cardHelpers'
+import { categoryEmoji, closesLabel, dayLabel } from './cardHelpers'
+import { clubGradient } from '../../lib/clubColors'
 import { cn } from '../../lib/utils'
 import { ClubLogo } from '../shared/ClubLogo'
 import { PostFiles } from '../shared/PostFiles'
@@ -57,7 +58,7 @@ export function DiscoverDetail({ item, related, saved, joined, canAct, isSaved, 
       className="absolute inset-0 z-40 phone-scroll bg-background"
     >
       {/* Hero */}
-      <div className="relative h-[340px]" style={{ background: posterGradient(club.category) }}>
+      <div className="relative h-[340px]" style={{ background: clubGradient(club) }}>
         {photo && !imgFailed ? (
           <img src={photo} alt="" onError={() => setImgFailed(true)} className="absolute inset-0 w-full h-full object-cover" />
         ) : item.kind !== 'event' && (
@@ -65,7 +66,7 @@ export function DiscoverDetail({ item, related, saved, joined, canAct, isSaved, 
             <ClubLogo src={club.logo} alt="" className="w-24 h-24 rounded-3xl shadow-lg" fallback={null} />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+        {photo && !imgFailed && <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />}
         <button
           type="button"
           onClick={onClose}
@@ -81,7 +82,7 @@ export function DiscoverDetail({ item, related, saved, joined, canAct, isSaved, 
           {item.kind === 'event' && (
             <span className={cn(
               'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold font-body uppercase tracking-wide mb-2',
-              item.daysAway === 0 ? 'bg-signal text-ink-fixed' : 'bg-white/20'
+              item.daysAway === 0 ? 'bg-signal text-ink-fixed ring-2 ring-white' : 'bg-white/20'
             )}>
               {dayLabel(item.event!.date, item.daysAway)} · {item.event!.type}
             </span>

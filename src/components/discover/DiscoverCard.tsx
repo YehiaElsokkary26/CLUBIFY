@@ -3,13 +3,14 @@ import { motion } from 'framer-motion'
 import { Heart, MapPin, Clock, Users } from 'lucide-react'
 import type { DiscoverItem } from '../../lib/discover'
 import { cn } from '../../lib/utils'
-import { cardRatio, categoryEmoji, closesLabel, dayLabel, posterGradient } from './cardHelpers'
+import { cardRatio, categoryEmoji, closesLabel, dayLabel } from './cardHelpers'
+import { clubGradient } from '../../lib/clubColors'
 import { ClubLogo } from '../shared/ClubLogo'
 
-function Photo({ src, alt, category, logo }: { src?: string; alt: string; category: string; logo?: string }) {
+function Photo({ src, alt, background, logo }: { src?: string; alt: string; background: string; logo?: string }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className="absolute inset-0" style={{ background: posterGradient(category) }}>
+    <div className="absolute inset-0" style={{ background }}>
       {src && !failed ? (
         <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className="w-full h-full object-cover" />
       ) : (
@@ -87,11 +88,11 @@ export function DiscoverCard({ item, saved, joined, onOpen, onSave, index }: Car
           <div className="relative overflow-hidden rounded-2xl shadow-sm" style={{ aspectRatio: cardRatio(item) }}>
             {item.kind === 'event' ? (
               // Event poster: big day, title, place
-              <div className="absolute inset-0 flex flex-col p-3.5 text-white" style={{ background: posterGradient(club.category) }}>
+              <div className="absolute inset-0 flex flex-col p-3.5 text-white" style={{ background: clubGradient(club) }}>
                 <div className="flex items-start justify-between gap-2">
                   <span className={cn(
                     'px-2 py-0.5 rounded-full text-[10px] font-bold font-body uppercase tracking-wide',
-                    item.daysAway === 0 ? 'bg-signal text-ink-fixed' : 'bg-white/20 text-white'
+                    item.daysAway === 0 ? 'bg-signal text-ink-fixed ring-2 ring-white' : 'bg-white/20 text-white'
                   )}>
                     {dayLabel(item.event!.date, item.daysAway)}
                   </span>
@@ -106,8 +107,9 @@ export function DiscoverCard({ item, saved, joined, onOpen, onSave, index }: Car
               </div>
             ) : (
               <>
-                <Photo src={item.post?.imageUrl || club.coverImage} alt="" category={club.category} logo={club.logo} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <Photo src={item.post?.imageUrl || club.coverImage} alt="" background={clubGradient(club)} logo={club.logo} />
+                {/* Shade only over photos, so a club's colour stays true */}
+                {(item.post?.imageUrl || club.coverImage) && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />}
                 <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
                   {item.kind === 'club' ? (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-body bg-accent text-ink-fixed">

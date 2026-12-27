@@ -10,6 +10,7 @@ import { getClub, updateClub } from '../../lib/db'
 import { PICTURE_SIZE, uploadPicture } from '../../lib/pictures'
 import { cn } from '../../lib/utils'
 import type { SocialLinks, ClubCategory } from '../../data/types'
+import { clubGradient } from '../../lib/clubColors'
 
 interface ClubProfileEdit {
   name: string
@@ -165,9 +166,9 @@ export function AdminClub() {
       {mode === 'preview' ? (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           {/* Cover */}
-          <div className="relative h-56 overflow-hidden">
+          <div className="relative h-56 overflow-hidden" style={{ background: adminClub ? clubGradient(adminClub) : undefined }}>
             {profile.coverImage && <img src={profile.coverImage} alt={profile.name} className="w-full h-full object-cover" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            {profile.coverImage && <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />}
             <div className="absolute bottom-4 left-5 flex items-end gap-3">
               <img src={profile.logo} alt={profile.name} className="w-16 h-16 rounded-2xl border-2 border-white object-cover shadow-lg" />
               <div>

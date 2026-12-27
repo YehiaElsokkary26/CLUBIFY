@@ -5,6 +5,7 @@ import { StatusBadge } from '../shared/StatusBadge'
 import { useTheme } from '../../context/ThemeContext'
 import { useToast } from '../shared/Toast'
 import { cn } from '../../lib/utils'
+import { clubGradient } from '../../lib/clubColors'
 import type { Club } from '../../data/types'
 import { ClubLogo } from '../shared/ClubLogo'
 
@@ -21,25 +22,12 @@ const CATEGORY_EMOJI: Record<string, string> = {
   Science: '🔬', Health: '🏃', Environment: '🌱', Gaming: '🎮',
 }
 
-const CATEGORY_GRADIENT: Record<string, string> = {
-  Technology: 'from-[#1A3A5C] to-[#2A5E70]',
-  Sports: 'from-[#226B45] to-[#2E7D52]',
-  Academic: 'from-[#4A3870] to-[#7B6EBC]',
-  Community: 'from-[#2A5E70] to-[#3A7CB8]',
-  Media: 'from-[#5C2A3A] to-[#D63B52]',
-  Arts: 'from-[#7B6EBC] to-[#4A3870]',
-  Music: 'from-[#E05030] to-[#C09A28]',
-  Engineering: 'from-border to-brand',
-  Business: 'from-[#1A3A5C] to-border',
-}
-
 export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: ClubCardProps) {
   const navigate = useNavigate()
   const { isDark } = useTheme()
   const { toast } = useToast()
 
   const emoji = CATEGORY_EMOJI[club.category] ?? '🎓'
-  const gradient = CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'
 
   const handleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -64,7 +52,7 @@ export function ClubCard({ club, isFavorited, onToggleFavorite, index = 0 }: Clu
       )}
     >
       {/* Cover — gradient + emoji */}
-      <div className={cn('relative h-28 overflow-hidden bg-gradient-to-br', gradient)}>
+      <div className="relative h-28 overflow-hidden" style={{ background: clubGradient(club) }}>
         <div className="absolute inset-0 flex items-center justify-center text-5xl">
           <ClubLogo src={club.logo} alt={club.name} className="w-20 h-20 rounded-2xl shadow-md" fallback={emoji} />
         </div>
