@@ -9,26 +9,29 @@ import { ArrowLeft, CalendarPlus, Pencil, Trash2 } from 'lucide-react'
 import { canEditCampusEvents, deleteCampusEvent, getCampusEvents, saveCampusEvent } from '../../lib/db'
 import { useToast } from '../../components/shared/Toast'
 import { daysUntil } from '../../lib/discover'
+import { GENRES } from '../../lib/eventList'
 import { cn } from '../../lib/utils'
-import type { UniversityEvent, UniversityEventType } from '../../data/types'
+import type { EventGenre, UniversityEvent, UniversityEventType } from '../../data/types'
 
-const TYPES: UniversityEventType[] = ['Bazaar', 'Talk', 'Workshop', 'Career', 'Concert', 'Social', 'Competition', 'Tryout']
+const TYPES: UniversityEventType[] = ['Bazaar', 'Fair', 'Talk', 'Workshop', 'Career', 'Concert', 'Social', 'Competition', 'Tryout']
 
-type Draft = Omit<UniversityEvent, 'id' | 'type' | 'signupDeadline' | 'link'> & {
+type Draft = Omit<UniversityEvent, 'id' | 'type' | 'genre' | 'signupDeadline' | 'link'> & {
   type: UniversityEventType | ''
+  genre: EventGenre | ''
   signupDeadline: string
   link: string
 }
 
-const EMPTY: Draft = { title: '', type: '', date: '', time: '', location: '', description: '', signupDeadline: '', link: '' }
+const EMPTY: Draft = { title: '', type: '', genre: '', date: '', time: '', location: '', description: '', signupDeadline: '', link: '' }
 
 /** The first thing wrong with the form, in words; the server checks again. */
 function problemWith(d: Draft): string | null {
   if (!d.title.trim()) return 'Give the event a title.'
   if (!d.type) return 'Choose a type.'
+  if (!d.genre) return 'Choose a genre.'
   if (!d.date) return 'Choose a date.'
-  if (d.signupDeadline && d.signupDeadline > d.date) return 'Sign-up must close on or before the day of the event.'
-  if (d.link && !/^https?:\/\//i.test(d.link.trim())) return 'The sign-up link must start with http:// or https://'
+  if (d.signupDeadline && d.signupDeadline > d.date) return 'Registration must close on or before the day of the event.'
+  if (d.link && !/^https?:\/\//i.test(d.link.trim())) return 'The registration link must start with http:// or https://'
   return null
 }
 
@@ -68,13 +71,13 @@ export function UniversityEvents() {
 
   const save = async () => {
     const wrong = problemWith(draft)
-    if (wrong || !draft.type) return setProblem(wrong)
+    if (wrong || !draft.type || !draft.genre) return setProblem(wrong)
     setBusy(true)
     setProblem(null)
     try {
       await saveCampusEvent(
         {
-          title: draft.title.trim(), type: draft.type, date: draft.date, time: draft.time.trim(),
+          title: draft.title.trim(), type: draft.type, genre: draft.genre, date: draft.date, time: draft.time.trim(),
           location: draft.location.trim(), description: draft.description.trim(),
           signupDeadline: draft.signupDeadline, link: draft.link.trim(),
         },
@@ -165,7 +168,7 @@ export function UniversityEvents() {
             <Field id="ue-title" label="Title">
               <input id="ue-title" className={inputClass} value={draft.title} onChange={set('title')} maxLength={200} />
             </Field>
-            <div>
+            <div role="group" aria-label="Type">
               <p className="text-[10px] font-bold uppercase tracking-widest font-body text-ink-muted mb-1">Type</p>
               <div className="flex flex-wrap gap-2">
                 {TYPES.map((t) => (
@@ -181,6 +184,22 @@ export function UniversityEvents() {
                 ))}
               </div>
             </div>
+            <div role="group" aria-label="Genre">
+              <p className="text-[10px] font-bold uppercase tracking-widest font-body text-ink-muted mb-1">Genre</p>
+              <div className="flex flex-wrap gap-2">
+                {GENRES.map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={draft.genre === g}
+                    onClick={() => setDraft((d) => ({ ...d, genre: g }))}
+                    className={cn('px-3 py-1.5 rounded-full text-xs font-bold font-body', draft.genre === g ? 'bg-accent text-ink-fixed' : 'bg-surface-2 text-ink-muted')}
+                  >
+                    {g}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <Field id="ue-date" label="Date">
                 <input id="ue-date" type="date" className={inputClass} value={draft.date} onChange={set('date')} />
@@ -192,10 +211,11 @@ export function UniversityEvents() {
             <Field id="ue-place" label="Place">
               <input id="ue-place" className={inputClass} value={draft.location} onChange={set('location')} maxLength={200} />
             </Field>
-            <Field id="ue-signup" label="Sign up by">
+            <p className="text-[11px] font-body text-ink-muted">Fill the next two only if people must register to come.</p>
+            <Field id="ue-signup" label="Register by">
               <input id="ue-signup" type="date" className={inputClass} value={draft.signupDeadline} onChange={set('signupDeadline')} />
             </Field>
-            <Field id="ue-link" label="Sign-up link">
+            <Field id="ue-link" label="Registration link">
               <input id="ue-link" type="url" className={inputClass} value={draft.link} onChange={set('link')} placeholder="https://" maxLength={2000} />
             </Field>
             <Field id="ue-details" label="Details">

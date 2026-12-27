@@ -7,13 +7,14 @@ const { httpError, dbError } = require('../utils/httpError')
 // The database refuses a sign-up date after the event; say so in words
 function writeError(error) {
   if (error.message?.includes('events_signup_before_date')) {
-    return httpError(400, 'Sign-up must close on or before the day of the event')
+    return httpError(400, 'Registration must close on or before the day of the event')
   }
   return dbError(error, 'An event with this id already exists')
 }
 
 function toRow(body) {
   const row = fromEventUpdates(body)
+  if (body.genre !== undefined) row.genre = body.genre
   if (body.signupDeadline !== undefined) row.signup_deadline = body.signupDeadline || null
   if (body.link !== undefined) row.link = body.link || null
   return row

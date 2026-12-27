@@ -2,6 +2,7 @@ import { MapPin, Clock } from 'lucide-react'
 import { cn, formatDateShort } from '../../lib/utils'
 import type { ClubEvent } from '../../data/types'
 import { getClub } from '../../lib/db'
+import { isOver } from '../../lib/eventList'
 
 const typeCardBg: Record<string, string> = {
   Meeting:     'bg-[#7B2D33]',
@@ -38,13 +39,14 @@ export function EventCard({ event, compact }: EventCardProps) {
   const accentText = typeTextAccent[event.type] ?? 'text-[#e8a0a6]'
 
   const dateObj = new Date(event.date)
+  const over = isOver(event.date)
   const day = dateObj.getDate()
   const year = dateObj.getFullYear()
   const month = dateObj.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
 
   if (compact) {
     return (
-      <div className={cn('flex-shrink-0 w-48 rounded-2xl p-4 overflow-hidden relative', cardBg)}>
+      <div className={cn('flex-shrink-0 w-48 rounded-2xl p-4 overflow-hidden relative', cardBg, over && 'event-over')}>
         {/* Decorative circle */}
         <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/5" />
 
@@ -71,7 +73,7 @@ export function EventCard({ event, compact }: EventCardProps) {
   }
 
   return (
-    <div className={cn('rounded-2xl overflow-hidden relative', cardBg)}>
+    <div className={cn('rounded-2xl overflow-hidden relative', cardBg, over && 'event-over')}>
       {/* Decorative circle */}
       <div className="absolute -top-8 -right-8 w-36 h-36 rounded-full bg-white/5 pointer-events-none" />
 
@@ -101,6 +103,7 @@ export function EventCard({ event, compact }: EventCardProps) {
             <MapPin size={11} className="flex-shrink-0" />
             <span className="truncate">{event.location}</span>
           </div>
+          {over && <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-white">Ended</p>}
         </div>
 
         {/* Club logo */}

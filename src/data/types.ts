@@ -42,13 +42,16 @@ export interface ClubEvent {
 }
 
 export type UniversityEventType =
-  | 'Bazaar' | 'Talk' | 'Workshop' | 'Career' | 'Concert' | 'Social' | 'Competition' | 'Tryout'
+  | 'Bazaar' | 'Fair' | 'Talk' | 'Workshop' | 'Career' | 'Concert' | 'Social' | 'Competition' | 'Tryout'
+
+export type EventGenre = 'Technical' | 'Fun' | 'Career' | 'Sports' | 'Other'
 
 /** An event of the university's own: it belongs to no club. */
 export interface UniversityEvent {
   id: string
   title: string
   type: UniversityEventType
+  genre?: EventGenre
   date: string
   time: string
   location: string
