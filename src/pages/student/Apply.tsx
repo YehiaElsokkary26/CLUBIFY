@@ -10,6 +10,7 @@ import { APPLICATION_STATUS } from '../../lib/applicationStatus'
 import type { InterviewSlot } from '../../lib/db'
 import { cn, formatDate } from '../../lib/utils'
 import type { Committee } from '../../data/types'
+import { clubGradient } from '../../lib/clubColors'
 
 function slotDate(slot: InterviewSlot) {
   return new Date(slot.datetime).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
@@ -173,7 +174,7 @@ export function Apply() {
           <ArrowLeft size={18} className={isDark ? 'text-white' : 'text-ink'} />
         </button>
         <div className="flex items-center gap-3 mb-4">
-          <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]', Music: 'from-[#E05030] to-[#C09A28]', Engineering: 'from-border to-brand', Business: 'from-[#1A3A5C] to-border' } as Record<string,string>)[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
+          <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: clubGradient(club) }}>
             <span className="text-xl select-none">{{ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨', Music: '🎸', Engineering: '⚙️', Business: '💼' }[club.category] ?? '🎓'}</span>
           </div>
           <div>
@@ -273,7 +274,7 @@ export function Apply() {
               <h2 className={cn('text-base font-bold font-body mb-4', isDark ? 'text-white' : 'text-ink')}>Confirm your application</h2>
               <div className={cn('rounded-2xl p-5 space-y-4', isDark ? 'bg-surface' : 'bg-[#FFFFFF] shadow-sm')}>
                 <div className="flex items-center gap-3">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]', Music: 'from-[#E05030] to-[#C09A28]', Engineering: 'from-border to-brand', Business: 'from-[#1A3A5C] to-border' } as Record<string,string>)[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: clubGradient(club) }}>
                     <span className="text-xl select-none">{{ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨', Music: '🎸', Engineering: '⚙️', Business: '💼' }[club.category] ?? '🎓'}</span>
                   </div>
                   <div>

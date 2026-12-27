@@ -15,6 +15,7 @@ import { cn, formatDate } from '../../lib/utils'
 import { ClubLogo } from '../../components/shared/ClubLogo'
 import { getApplication } from '../../lib/db'
 import { APPLICATION_STATUS } from '../../lib/applicationStatus'
+import { clubGradient } from '../../lib/clubColors'
 
 type Tab = 'About' | 'Events' | 'Members'
 
@@ -22,18 +23,6 @@ const CATEGORY_EMOJI: Record<string, string> = {
   Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝',
   Media: '📸', Arts: '🎨', Music: '🎸', Engineering: '⚙️', Business: '💼',
   Science: '🔬', Health: '🏃', Environment: '🌱', Gaming: '🎮',
-}
-
-const CATEGORY_GRADIENT: Record<string, string> = {
-  Technology: 'from-[#1A3A5C] to-[#2A5E70]',
-  Sports: 'from-[#226B45] to-[#2E7D52]',
-  Academic: 'from-[#4A3870] to-[#7B6EBC]',
-  Community: 'from-[#2A5E70] to-[#3A7CB8]',
-  Media: 'from-[#5C2A3A] to-[#D63B52]',
-  Arts: 'from-[#7B6EBC] to-[#4A3870]',
-  Music: 'from-[#E05030] to-[#C09A28]',
-  Engineering: 'from-border to-brand',
-  Business: 'from-[#1A3A5C] to-border',
 }
 
 export function ClubDetail() {
@@ -86,11 +75,11 @@ export function ClubDetail() {
     <div className="phone-scroll h-[var(--screen-h)] pb-24" style={{ background: 'var(--background)' }}>
       {/* Cover */}
       <div className="relative h-64 overflow-hidden">
-        <div className={`w-full h-full bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center`}>
+        <div className="w-full h-full flex items-center justify-center" style={{ background: clubGradient(club) }}>
           <span className="text-7xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
         </div>
         {club.coverImage && <img src={club.coverImage} alt="" className="absolute inset-0 w-full h-full object-cover" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        {club.coverImage && <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />}
 
         {/* Back button */}
         <button
@@ -115,7 +104,7 @@ export function ClubDetail() {
             alt={`${club.name} logo`}
             className="w-16 h-16 rounded-2xl border-2 border-white shadow-lg flex-shrink-0"
             fallback={
-              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${CATEGORY_GRADIENT[club.category] ?? 'from-brand to-brand-strong'} flex items-center justify-center border-2 border-white shadow-lg`}>
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center border-2 border-white shadow-lg" style={{ background: clubGradient(club) }}>
                 <span className="text-2xl select-none">{CATEGORY_EMOJI[club.category] ?? '🎓'}</span>
               </div>
             }

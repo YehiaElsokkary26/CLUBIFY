@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext'
 import { getClubs } from '../../lib/db'
 import { cn } from '../../lib/utils'
 import { ClubLogo } from '../../components/shared/ClubLogo'
+import { clubGradient } from '../../lib/clubColors'
 
 type Interest = string
 
@@ -224,7 +225,7 @@ export function Onboarding() {
                   alt=""
                   className="w-12 h-12 rounded-xl flex-shrink-0 border border-border"
                   fallback={
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${({ Technology: 'from-[#1A3A5C] to-[#2A5E70]', Sports: 'from-[#226B45] to-[#2E7D52]', Academic: 'from-[#4A3870] to-[#7B6EBC]', Community: 'from-[#2A5E70] to-[#3A7CB8]', Media: 'from-[#5C2A3A] to-[#D63B52]', Arts: 'from-[#7B6EBC] to-[#4A3870]' } as Record<string, string>)[club.category] ?? 'from-brand to-brand-strong'} select-none`}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl select-none" style={{ background: clubGradient(club) }}>
                       {({ Technology: '💻', Sports: '🏀', Academic: '📚', Community: '🤝', Media: '📸', Arts: '🎨' } as Record<string, string>)[club.category] ?? '🎓'}
                     </div>
                   }
