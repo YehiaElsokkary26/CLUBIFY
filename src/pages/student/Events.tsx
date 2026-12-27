@@ -3,7 +3,7 @@
  * The view and filter live in the address, so Back returns to them.
  */
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronRight, GraduationCap, Lock } from 'lucide-react'
+import { ChevronRight, GraduationCap, Lock, Trophy } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { BACKEND_ENABLED } from '../../lib/backend'
 import { allEvents, comingUp, fullDate, genreGradient, isOver, missed, GENRES, type ListedEvent } from '../../lib/eventList'
@@ -99,6 +99,19 @@ export function Events() {
       </header>
 
       <div className="px-4 pt-4 space-y-3">
+        {!past && (genre === 'All' || genre === 'Sports') && (
+          <button type="button" onClick={() => navigate('/student/tryouts')} className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-border text-left">
+            <span className="w-10 h-10 rounded-xl bg-brand-tint text-brand-text flex items-center justify-center flex-shrink-0">
+              <Trophy size={20} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-sm font-black font-display uppercase tracking-wide text-ink">Tryouts</span>
+              <span className="block text-xs font-body text-ink-muted truncate">Football, basketball and more</span>
+            </span>
+            <ChevronRight size={16} className="text-ink-muted flex-shrink-0" />
+          </button>
+        )}
+
         {!past && genre === 'All' && (
           <button type="button" onClick={() => navigate('/student/ushering')} className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-border text-left">
             <span className="w-10 h-10 rounded-xl bg-brand-tint text-brand-text flex items-center justify-center flex-shrink-0">

@@ -28,6 +28,7 @@ import { Settings } from './pages/student/Settings'
 import { Notifications } from './pages/student/Notifications'
 import { Ushering } from './pages/student/Ushering'
 import { Events } from './pages/student/Events'
+import { Tryouts } from './pages/student/Tryouts'
 import { EventDetail } from './pages/student/EventDetail'
 import { UniversityEvents } from './pages/student/UniversityEvents'
 
@@ -79,6 +80,7 @@ function AppRoutes() {
         <Route path="recruit" element={<Recruit />} />
         <Route path="ushering" element={<Ushering />} />
         <Route path="events" element={<Events />} />
+        <Route path="tryouts" element={<Tryouts />} />
         <Route path="events/:eventId" element={<EventDetail />} />
         <Route path="university-events" element={<UniversityEvents />} />
         <Route path="apply/:clubId" element={<Apply />} />

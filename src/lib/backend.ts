@@ -84,6 +84,7 @@ export interface BootstrapData<TClub, TEvent, TSlot, TApp, TUser> {
   // University events, and whether this account may change them
   universityEvents?: unknown[]
   canEditEvents?: boolean
+  followedSports?: string[]
   user: TUser | null
 }
 

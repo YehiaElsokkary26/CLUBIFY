@@ -7,7 +7,7 @@
  * API through syncWrite.
  */
 
-import type { Announcement, Club, ClubEvent, Notification, PostAttachment, UniversityEvent } from '../data/types'
+import type { Announcement, Club, ClubEvent, Notification, PostAttachment, Sport, UniversityEvent } from '../data/types'
 import { clubs as SEED_CLUBS } from '../data/clubs'
 import { announcementPool as SEED_POSTS } from '../data/announcements'
 import { BACKEND_ENABLED, authedRequest, getToken, syncWrite, writesSettled } from './backend'
@@ -57,6 +57,7 @@ const K = {
   notifications: 'clubify_db_notifications',
   campusEvents: 'clubify_db_campus_events',
   canEditEvents: 'clubify_db_can_edit_events',
+  sports: 'clubify_db_followed_sports',
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -134,6 +135,7 @@ export function replaceAll(data: {
   saves?: string[]
   universityEvents?: unknown[]
   canEditEvents?: boolean
+  followedSports?: string[]
 }): void {
   write(K.clubs, data.clubs)
   write(K.events, data.events)
@@ -143,6 +145,7 @@ export function replaceAll(data: {
   write(K.saves, data.saves ?? [])
   write(K.campusEvents, data.universityEvents ?? [])
   write(K.canEditEvents, data.canEditEvents === true)
+  write(K.sports, data.followedSports ?? [])
   localStorage.setItem(K.seeded, '1')
 }
 
@@ -153,6 +156,7 @@ export function clearPrivateData(): void {
   localStorage.removeItem(K.notifications)
   localStorage.removeItem(K.campusEvents)
   localStorage.removeItem(K.canEditEvents)
+  localStorage.removeItem(K.sports)
 }
 
 // ─── Clubs ────────────────────────────────────────────────────────────────────
@@ -262,6 +266,18 @@ export async function saveCampusEvent(event: Omit<UniversityEvent, 'id'>, id?: s
 export async function deleteCampusEvent(id: string): Promise<void> {
   await authedRequest(`/events/${id}`, { method: 'DELETE' })
   write(K.campusEvents, getCampusEvents().filter((e) => e.id !== id))
+}
+
+// ─── Followed sports ─────────────────────────────────────────────────────────
+
+export function getFollowedSports(): Sport[] {
+  return read<Sport[]>(K.sports, [])
+}
+
+export async function setSportFollow(sport: Sport, on: boolean): Promise<void> {
+  await authedRequest(`/sports/${sport}/follow`, { method: on ? 'POST' : 'DELETE' })
+  const others = getFollowedSports().filter((s) => s !== sport)
+  write(K.sports, on ? [...others, sport] : others)
 }
 
 // ─── Interview Slots ──────────────────────────────────────────────────────────

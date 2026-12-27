@@ -2,7 +2,7 @@
  * What the Events tab shows: university events and club events in one list.
  * Nothing is filled in here: a detail the source didn't give stays empty.
  */
-import type { Club, EventGenre } from '../data/types'
+import type { Club, EventGenre, Sport, Team } from '../data/types'
 import { getCampusEvents, getClub, getEvents, resolveClubId } from './db'
 import { daysUntil } from './discover'
 
@@ -14,11 +14,15 @@ export interface ListedEvent {
   location: string
   description: string
   genre?: EventGenre
+  sport?: Sport
+  team?: Team
   signupDeadline?: string
   link?: string
   /** Set for a club's event; university events have none */
   club?: Club
 }
+
+export const SPORTS: Sport[] = ['Football', 'Basketball', 'Other']
 
 export const GENRES: EventGenre[] = ['Technical', 'Fun', 'Career', 'Sports', 'Other']
 
