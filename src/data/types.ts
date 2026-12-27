@@ -46,12 +46,18 @@ export type UniversityEventType =
 
 export type EventGenre = 'Technical' | 'Fun' | 'Career' | 'Sports' | 'Other'
 
+export type Sport = 'Football' | 'Basketball' | 'Other'
+export type Team = 'Men' | 'Women'
+
 /** An event of the university's own: it belongs to no club. */
 export interface UniversityEvent {
   id: string
   title: string
   type: UniversityEventType
   genre?: EventGenre
+  /** Tryouts only; a team is set only when the announcement names one */
+  sport?: Sport
+  team?: Team
   date: string
   time: string
   location: string

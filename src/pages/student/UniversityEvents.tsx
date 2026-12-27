@@ -9,26 +9,29 @@ import { ArrowLeft, CalendarPlus, Pencil, Trash2 } from 'lucide-react'
 import { canEditCampusEvents, deleteCampusEvent, getCampusEvents, saveCampusEvent } from '../../lib/db'
 import { useToast } from '../../components/shared/Toast'
 import { daysUntil } from '../../lib/discover'
-import { GENRES } from '../../lib/eventList'
+import { GENRES, SPORTS } from '../../lib/eventList'
 import { cn } from '../../lib/utils'
-import type { EventGenre, UniversityEvent, UniversityEventType } from '../../data/types'
+import type { EventGenre, Sport, Team, UniversityEvent, UniversityEventType } from '../../data/types'
 
 const TYPES: UniversityEventType[] = ['Bazaar', 'Fair', 'Talk', 'Workshop', 'Career', 'Concert', 'Social', 'Competition', 'Tryout']
 
-type Draft = Omit<UniversityEvent, 'id' | 'type' | 'genre' | 'signupDeadline' | 'link'> & {
+type Draft = Omit<UniversityEvent, 'id' | 'type' | 'genre' | 'sport' | 'team' | 'signupDeadline' | 'link'> & {
   type: UniversityEventType | ''
   genre: EventGenre | ''
+  sport: Sport | ''
+  team: Team | ''
   signupDeadline: string
   link: string
 }
 
-const EMPTY: Draft = { title: '', type: '', genre: '', date: '', time: '', location: '', description: '', signupDeadline: '', link: '' }
+const EMPTY: Draft = { title: '', type: '', genre: '', sport: '', team: '', date: '', time: '', location: '', description: '', signupDeadline: '', link: '' }
 
 /** The first thing wrong with the form, in words; the server checks again. */
 function problemWith(d: Draft): string | null {
   if (!d.title.trim()) return 'Give the event a title.'
   if (!d.type) return 'Choose a type.'
   if (!d.genre) return 'Choose a genre.'
+  if (d.type === 'Tryout' && !d.sport) return 'Choose the sport.'
   if (!d.date) return 'Choose a date.'
   if (d.signupDeadline && d.signupDeadline > d.date) return 'Registration must close on or before the day of the event.'
   if (d.link && !/^https?:\/\//i.test(d.link.trim())) return 'The registration link must start with http:// or https://'
@@ -42,6 +45,21 @@ function Field({ id, label, children }: { id: string; label: string; children: R
     <div className="min-w-0">
       <label htmlFor={id} className="block text-[10px] font-bold uppercase tracking-widest font-body text-ink-muted mb-1">{label}</label>
       {children}
+    </div>
+  )
+}
+
+function Choice({ label, options, value, onPick }: { label: string; options: string[][]; value: string; onPick: (value: string) => void }) {
+  return (
+    <div role="group" aria-label={label}>
+      <p className="text-[10px] font-bold uppercase tracking-widest font-body text-ink-muted mb-1">{label}</p>
+      <div className="flex flex-wrap gap-2">
+        {options.map(([option, name]) => (
+          <button key={name} type="button" aria-pressed={value === option} onClick={() => onPick(option)} className={cn('px-3 py-1.5 rounded-full text-xs font-bold font-body', value === option ? 'bg-accent text-ink-fixed' : 'bg-surface-2 text-ink-muted')}>
+            {name}
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
@@ -77,7 +95,9 @@ export function UniversityEvents() {
     try {
       await saveCampusEvent(
         {
-          title: draft.title.trim(), type: draft.type, genre: draft.genre, date: draft.date, time: draft.time.trim(),
+          title: draft.title.trim(), type: draft.type, genre: draft.genre, date: draft.date,
+          // Blank clears them; other types have neither
+          sport: (draft.type === 'Tryout' ? draft.sport : '') as Sport, team: (draft.type === 'Tryout' ? draft.team : '') as Team, time: draft.time.trim(),
           location: draft.location.trim(), description: draft.description.trim(),
           signupDeadline: draft.signupDeadline, link: draft.link.trim(),
         },
@@ -200,6 +220,12 @@ export function UniversityEvents() {
                 ))}
               </div>
             </div>
+            {draft.type === 'Tryout' && (
+              <>
+                <Choice label="Sport" options={SPORTS.map((s) => [s, s])} value={draft.sport} onPick={(sport) => setDraft((d) => ({ ...d, sport: sport as Sport }))} />
+                <Choice label="Team" options={[['', 'Not said'], ['Men', 'Men'], ['Women', 'Women']]} value={draft.team} onPick={(team) => setDraft((d) => ({ ...d, team: team as Team | '' }))} />
+              </>
+            )}
             <div className="grid grid-cols-2 gap-3">
               <Field id="ue-date" label="Date">
                 <input id="ue-date" type="date" className={inputClass} value={draft.date} onChange={set('date')} />

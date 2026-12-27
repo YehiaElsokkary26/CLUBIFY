@@ -27,7 +27,7 @@ export function EventDetail() {
   const over = isOver(event.date)
 
   const colour = event.club ? clubGradient(event.club) : genreGradient(event.genre)
-  const facts = [['Date', fullDate(event.date)], ['Time', event.time], ['Place', event.location]].filter(([, v]) => v)
+  const facts = [['Date', fullDate(event.date)], ['Time', event.time], ['Place', event.location], ['Team', event.team ?? '']].filter(([, v]) => v)
   // A link means the event needs registration; a finished one takes none
   const link = !over && event.link && /^https?:\/\//i.test(event.link) ? event.link : undefined
   const deadline = over ? undefined : event.signupDeadline
