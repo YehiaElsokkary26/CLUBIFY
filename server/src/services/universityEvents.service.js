@@ -5,8 +5,16 @@ const { toEvent, fromEventUpdates } = require('../utils/mappers')
 const { httpError, dbError } = require('../utils/httpError')
 const { announceTryout } = require('./tryouts.service')
 
-// The database refuses a sign-up date after the event; say so in words
+const TRIP_FIELDS = { endDate: 'end_date', price: 'price', included: 'included', organiser: 'organiser', licence: 'licence', whatsapp: 'whatsapp' }
+const RULES = {
+  events_trip_has_organiser: 'A trip needs its organiser',
+  events_trip_ends_after_start: 'A trip cannot end before it starts',
+}
+
+// The database holds the rules; say them in words
 function writeError(error) {
+  const rule = Object.keys(RULES).find((name) => error.message?.includes(name))
+  if (rule) return httpError(400, RULES[rule])
   if (error.message?.includes('events_signup_before_date')) {
     return httpError(400, 'Registration must close on or before the day of the event')
   }
@@ -20,6 +28,11 @@ function toRow(body) {
   if (body.link !== undefined) row.link = body.link || null
   if (body.sport !== undefined) row.sport = body.sport || null
   if (body.team !== undefined) row.team = body.team || null
+  for (const [key, column] of Object.entries(TRIP_FIELDS)) {
+    if (body[key] !== undefined) row[column] = String(body[key] ?? '').trim() || null
+  }
+  // Only trips have these
+  if (row.type && row.type !== 'Trip') for (const column of Object.values(TRIP_FIELDS)) row[column] = null
   // Only tryouts have a sport or a team
   if (row.type && row.type !== 'Tryout') Object.assign(row, { sport: null, team: null })
   return row
