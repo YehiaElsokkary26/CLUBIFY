@@ -1,10 +1,21 @@
 /** One event, with everything that is known about it and nothing more. */
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ChevronRight, Lock } from 'lucide-react'
+import { ArrowLeft, CalendarPlus, ChevronRight, Lock, Smartphone } from 'lucide-react'
 import { ClubLogo } from '../../components/shared/ClubLogo'
 import { allEvents, fullDate, genreGradient, isGone, isOver } from '../../lib/eventList'
 import { clubGradient } from '../../lib/clubColors'
 import { cn } from '../../lib/utils'
+import { calendarFile, googleCalendarUrl, type CalendarEvent } from '../../lib/calendar'
+
+// Hands the phone a calendar file, which its calendar app opens
+function saveToPhone(event: CalendarEvent) {
+  const url = URL.createObjectURL(new Blob([calendarFile(event)], { type: 'text/calendar;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${event.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'event'}.ics`
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 
 export function EventDetail() {
   const { eventId } = useParams()
@@ -71,6 +82,17 @@ export function EventDetail() {
                 Register to attend
               </a>
             )}
+          </div>
+        )}
+
+        {!over && (
+          <div className="rounded-2xl p-4 bg-surface border border-border space-y-2">
+            <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold font-body bg-brand-tint text-ink">
+              <CalendarPlus size={17} /> Add to Google Calendar
+            </a>
+            <button type="button" onClick={() => saveToPhone(event)} className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold font-body bg-surface-2 text-ink">
+              <Smartphone size={17} /> Add to my phone's calendar
+            </button>
           </div>
         )}
 
