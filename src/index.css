@@ -51,6 +51,12 @@
   --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
 }
 
+/* A finished event: faded and grey, as if locked */
+.event-over {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
 /* ── Global reset & body ────────────────────────────────────────────────── */
 * {
   box-sizing: border-box;

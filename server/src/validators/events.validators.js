@@ -1,6 +1,7 @@
 const { body, param } = require('express-validator')
 
-const UNIVERSITY_EVENT_TYPES = ['Bazaar', 'Talk', 'Workshop', 'Career', 'Concert', 'Social', 'Competition', 'Tryout']
+const UNIVERSITY_EVENT_TYPES = ['Bazaar', 'Fair', 'Talk', 'Workshop', 'Career', 'Concert', 'Social', 'Competition', 'Tryout']
+const GENRES = ['Technical', 'Fun', 'Career', 'Sports', 'Other']
 
 const str = (field, max) => body(field).optional({ values: 'null' }).isString().isLength({ max }).withMessage(`${field} is too long`)
 const day = (chain, message) => chain.matches(/^\d{4}-\d{2}-\d{2}$/).withMessage(message).bail().isISO8601({ strict: true }).withMessage(message)
@@ -13,11 +14,12 @@ const eventFields = (required) => {
     need('title').trim().notEmpty().withMessage('Title is required').isLength({ max: 200 }),
     day(need('date'), 'Date is required (YYYY-MM-DD)'),
     need('type').isIn(UNIVERSITY_EVENT_TYPES).withMessage('Choose a type'),
+    need('genre').isIn(GENRES).withMessage('Choose a genre'),
     str('time', 40), str('location', 200), str('description', 5000), str('image', 2000),
-    day(body('signupDeadline').optional({ values: 'falsy' }), 'Sign-up date must look like YYYY-MM-DD'),
+    day(body('signupDeadline').optional({ values: 'falsy' }), 'Registration date must look like YYYY-MM-DD'),
     // Only web links: the app will show this as a button
     body('link').optional({ values: 'falsy' })
-      .isURL({ protocols: ['http', 'https'], require_protocol: true }).withMessage('Link must start with http:// or https://')
+      .isURL({ protocols: ['http', 'https'], require_protocol: true }).withMessage('Registration link must start with http:// or https://')
       .isLength({ max: 2000 }),
   ]
 }

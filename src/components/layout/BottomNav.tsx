@@ -1,11 +1,12 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { Home, Search, Users, User, LayoutDashboard, Settings, Building2, BarChart3 } from 'lucide-react'
+import { CalendarDays, Home, Search, Users, User, LayoutDashboard, Settings, Building2, BarChart3 } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { cn } from '../../lib/utils'
 
 const studentItems = [
   { to: '/student/home', icon: Home, label: 'Home' },
   { to: '/student/clubs', icon: Search, label: 'Clubs' },
+  { to: '/student/events', icon: CalendarDays, label: 'Events' },
   { to: '/student/recruit', icon: Users, label: 'Recruit' },
   { to: '/student/profile', icon: User, label: 'Profile' },
 ]
